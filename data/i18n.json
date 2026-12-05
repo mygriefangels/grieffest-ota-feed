@@ -86,7 +86,8 @@
    "elsewhereBody": "These services are free and need no subscription, and they carry films and programs about grief, loss and caregiving. Searching a title on one of them is often quicker than waiting for a broadcast. Kanopy and Hoopla are free with a public library card, which most US libraries will give you the same day. Catalogues change constantly, so we cannot promise any particular title is there today, and we are not affiliated with any of them.",
    "findOn": "Find it free on",
    "noteFreeAds": "Free with ads. These catalogues change often, so search the title.",
-   "noteLibrary": "Free with a public library card, through Kanopy or Hoopla. Most US public libraries offer one or both."
+   "noteLibrary": "Free with a public library card, through Kanopy or Hoopla. Most US public libraries offer one or both.",
+   "antennaNote": "Any TV antenna works. There is no such thing as a “digital” or “HDTV” antenna — those are marketing words and the hardware is identical, so do not pay extra for one. An antenna is metal tuned to the VHF and UHF bands, and those frequencies did not change when American broadcasts went digital in 2009. Old rabbit ears still work. What does have to be digital is the tuner, and every television sold since about 2007 has one built in; for an older set, an inexpensive converter box does the job. The one thing worth checking is that the antenna covers both VHF and UHF, because local channels are usually spread across both."
   },
   "es": {
    "langLabel": "Idioma",
@@ -146,7 +147,8 @@
    "elsewhereBody": "Estos servicios son gratuitos y no requieren suscripción, y ofrecen películas y programas sobre el duelo, la pérdida y el cuidado. Buscar un título en ellos suele ser más rápido que esperar a una emisión. Kanopy y Hoopla son gratuitos con el carné de la biblioteca pública, que la mayoría de las bibliotecas entregan el mismo día. Sus catálogos cambian constantemente, así que no podemos prometer que un título concreto esté hoy disponible, y no tenemos vínculo con ninguno de ellos.",
    "findOn": "Búsquelo gratis en",
    "noteFreeAds": "Gratis con anuncios. Estos catálogos cambian a menudo, así que busque el título.",
-   "noteLibrary": "Gratis con el carné de la biblioteca pública, a través de Kanopy o Hoopla. La mayoría de las bibliotecas públicas de EE. UU. ofrecen alguno de los dos."
+   "noteLibrary": "Gratis con el carné de la biblioteca pública, a través de Kanopy o Hoopla. La mayoría de las bibliotecas públicas de EE. UU. ofrecen alguno de los dos.",
+   "antennaNote": "Cualquier antena de televisión sirve. No existe la antena “digital” ni la “HDTV”: son palabras de marketing y el aparato es idéntico, así que no pague de más por una. Una antena es metal sintonizado a las bandas VHF y UHF, y esas frecuencias no cambiaron cuando la emisión estadounidense pasó a digital en 2009. Las antiguas antenas de conejo siguen funcionando. Lo que sí debe ser digital es el sintonizador, y todos los televisores vendidos desde 2007 lo llevan incorporado; para un aparato más antiguo basta un conversor barato. Lo único que conviene comprobar es que la antena cubra VHF y UHF, porque los canales locales suelen repartirse entre ambas."
   },
   "fr": {
    "langLabel": "Langue",
@@ -206,7 +208,8 @@
    "elsewhereBody": "Ces services sont gratuits et sans abonnement, et ils proposent des films et des programmes sur le deuil, la perte et l'accompagnement. Y chercher un titre est souvent plus rapide que d'attendre une diffusion. Kanopy et Hoopla sont gratuits avec une carte de bibliothèque publique, délivrée le jour même par la plupart des bibliothèques. Leurs catalogues changent sans cesse : nous ne pouvons pas garantir qu'un titre précis s'y trouve aujourd'hui, et nous ne sommes liés à aucun d'eux.",
    "findOn": "À trouver gratuitement sur",
    "noteFreeAds": "Gratuit avec publicité. Ces catalogues changent souvent : cherchez le titre.",
-   "noteLibrary": "Gratuit avec une carte de bibliothèque publique, via Kanopy ou Hoopla. La plupart des bibliothèques publiques américaines proposent l'un ou l'autre."
+   "noteLibrary": "Gratuit avec une carte de bibliothèque publique, via Kanopy ou Hoopla. La plupart des bibliothèques publiques américaines proposent l'un ou l'autre.",
+   "antennaNote": "N'importe quelle antenne de télévision convient. L'antenne « numérique » ou « HDTV » n'existe pas : ce sont des mots de marketing et le matériel est identique, ne payez donc pas plus cher. Une antenne est du métal accordé aux bandes VHF et UHF, et ces fréquences n'ont pas changé lors du passage au numérique aux États-Unis en 2009. Les vieilles antennes râteau fonctionnent toujours. Ce qui doit être numérique, c'est le tuner, et tous les téléviseurs vendus depuis environ 2007 en ont un ; pour un poste plus ancien, un boîtier convertisseur bon marché suffit. La seule chose à vérifier est que l'antenne couvre VHF et UHF, car les chaînes locales se répartissent souvent sur les deux."
   },
   "pt": {
    "langLabel": "Idioma",
@@ -266,7 +269,8 @@
    "elsewhereBody": "Estes serviços são gratuitos e não exigem assinatura, e oferecem filmes e programas sobre luto, perda e cuidado. Procurar um título neles costuma ser mais rápido do que esperar por uma exibição. Kanopy e Hoopla são gratuitos com a carteirinha da biblioteca pública, que a maioria das bibliotecas entrega no mesmo dia. Seus catálogos mudam o tempo todo, então não podemos garantir que um título específico esteja lá hoje, e não temos vínculo com nenhum deles.",
    "findOn": "Procure de graça em",
    "noteFreeAds": "Gratuito com anúncios. Esses catálogos mudam com frequência, então procure pelo título.",
-   "noteLibrary": "Gratuito com a carteirinha da biblioteca pública, pelo Kanopy ou Hoopla. A maioria das bibliotecas públicas dos EUA oferece um dos dois."
+   "noteLibrary": "Gratuito com a carteirinha da biblioteca pública, pelo Kanopy ou Hoopla. A maioria das bibliotecas públicas dos EUA oferece um dos dois.",
+   "antennaNote": "Qualquer antena de televisão serve. Não existe antena “digital” nem “HDTV”: são palavras de marketing e o aparelho é idêntico, então não pague mais caro por uma. Uma antena é metal sintonizado nas faixas VHF e UHF, e essas frequências não mudaram quando a transmissão nos EUA passou a digital em 2009. As antigas antenas de orelha de coelho continuam funcionando. O que precisa ser digital é o sintonizador, e toda TV vendida desde cerca de 2007 já tem um; para um aparelho mais antigo, um conversor barato resolve. Vale conferir apenas se a antena cobre VHF e UHF, porque os canais locais costumam se dividir entre as duas."
   },
   "zh": {
    "langLabel": "语言",
@@ -326,7 +330,8 @@
    "elsewhereBody": "这些服务免费且无需订阅，其中有关于哀伤、丧失与照护的影片和节目。在其中搜索片名，往往比等待电视播出更快。Kanopy 和 Hoopla 凭公共图书馆借书证免费使用，大多数图书馆当天即可办理。片库不断变化，因此我们无法保证某一片子今天仍在，我们也与它们没有任何关联。",
    "findOn": "可在以下平台免费找到",
    "noteFreeAds": "含广告，免费观看。这些片库经常变动，请直接搜索片名。",
-   "noteLibrary": "凭公共图书馆借书证，通过 Kanopy 或 Hoopla 免费观看。美国大多数公共图书馆都提供其中之一。"
+   "noteLibrary": "凭公共图书馆借书证，通过 Kanopy 或 Hoopla 免费观看。美国大多数公共图书馆都提供其中之一。",
+   "antennaNote": "任何电视天线都可以。并不存在所谓的“数字天线”或“高清天线”——那只是营销用语，硬件完全相同，不必为此多花钱。天线只是调谐到 VHF 与 UHF 频段的金属，而美国广播在 2009 年转为数字时，这些频率并没有改变。老式兔耳天线依然能用。真正需要数字化的是调谐器，2007 年以后出售的电视机都已内置；更老的电视机只需一个便宜的转换盒。唯一值得确认的是天线是否同时覆盖 VHF 和 UHF，因为当地频道通常分布在这两个频段。"
   },
   "hi": {
    "langLabel": "भाषा",
@@ -386,7 +391,8 @@
    "elsewhereBody": "ये सेवाएँ मुफ़्त हैं और इनमें सब्सक्रिप्शन नहीं चाहिए; इन पर शोक, हानि और देखभाल से जुड़ी फ़िल्में और कार्यक्रम उपलब्ध हैं। इन पर खोजना अक्सर प्रसारण का इंतज़ार करने से तेज़ है। Kanopy और Hoopla सार्वजनिक पुस्तकालय कार्ड से मुफ़्त हैं, जो अधिकांश पुस्तकालय उसी दिन दे देते हैं। सूची लगातार बदलती है, इसलिए हम नहीं कह सकते कि कोई खास शीर्षक आज वहाँ है, और हमारा इनमें से किसी से कोई संबंध नहीं है।",
    "findOn": "यहाँ मुफ़्त खोजें",
    "noteFreeAds": "विज्ञापनों के साथ मुफ़्त। इन सेवाओं की सूची अक्सर बदलती है, इसलिए शीर्षक खोजें।",
-   "noteLibrary": "सार्वजनिक पुस्तकालय कार्ड से Kanopy या Hoopla के ज़रिए मुफ़्त। अमेरिका के अधिकांश पुस्तकालय इनमें से कोई एक देते हैं।"
+   "noteLibrary": "सार्वजनिक पुस्तकालय कार्ड से Kanopy या Hoopla के ज़रिए मुफ़्त। अमेरिका के अधिकांश पुस्तकालय इनमें से कोई एक देते हैं।",
+   "antennaNote": "कोई भी टीवी एंटीना काम करता है। “डिजिटल” या “एचडीटीवी” एंटीना जैसी कोई चीज़ नहीं होती — ये सिर्फ़ विज्ञापन के शब्द हैं और उपकरण बिलकुल एक जैसा होता है, इसलिए इसके लिए ज़्यादा पैसे न दें। एंटीना केवल VHF और UHF बैंड पर ट्यून की गई धातु है, और 2009 में अमेरिकी प्रसारण के डिजिटल होने पर ये आवृत्तियाँ नहीं बदलीं। पुराने “रैबिट ईयर” एंटीना आज भी चलते हैं। डिजिटल होना ट्यूनर को चाहिए, और लगभग 2007 के बाद बिका हर टीवी उसे पहले से रखता है; उससे पुराने टीवी के लिए एक सस्ता कनवर्टर बॉक्स काफ़ी है। सिर्फ़ यह देख लें कि एंटीना VHF और UHF दोनों कवर करता हो, क्योंकि स्थानीय चैनल आमतौर पर दोनों में बँटे होते हैं।"
   }
  },
  "themes": {

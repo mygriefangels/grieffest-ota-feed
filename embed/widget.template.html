@@ -254,6 +254,7 @@
     '.gfota[lang="zh"] .gfota-foot h3,.gfota[lang="hi"] .gfota-foot h3{letter-spacing:0;text-transform:none;font-size:.85rem;}',
     '.gfota-foot p+p{margin-top:11px;}',
     '.gfota-foot a{color:var(--gf-accent);text-decoration:underline;text-underline-offset:2px;}',
+    '.gfota-antenna{margin-top:11px;}',
     '.gfota-support{margin-top:14px;background:#F6F0E8;border-radius:10px;padding:12px 15px;',
     'color:var(--gf-chip-ink);}',
 
@@ -640,6 +641,7 @@
         extLink(CHANNEL_FINDER, t("channelLink")),
         document.createTextNode(t("channelPost"))
       ]),
+      el("p", { cls: "gfota-antenna", text: t("antennaNote") }),
       el("p", { cls: "gfota-support", text: t("crisis") }),
       el("h3", { cls: "gfota-elsewhere-h", text: t("elsewhereHead") }),
       el("p", { text: t("elsewhereBody") }),
