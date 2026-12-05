@@ -458,6 +458,153 @@
         }
       ],
       "watch_note": ""
+    },
+    {
+      "id": "ev-good-grief",
+      "title": "Good Grief",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2022,
+      "country": "United Kingdom",
+      "language": "English",
+      "network": "Tubi (free with ads)",
+      "availability": "Free with ads on Tubi.",
+      "runtime_min": 50,
+      "audience": "teens-and-up",
+      "themes": [
+        "Loss of a spouse or partner",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "A vicar speaks openly about the death of his husband of twelve years, and about what grief actually asks of the people living through it.",
+      "why_included": "One person's loss, told plainly and at length. Good company for anyone grieving a partner who has run out of language for it.",
+      "content_notes": [],
+      "source_url": "",
+      "watch": [
+        {
+          "label": "Tubi"
+        }
+      ],
+      "watch_note": "freeads"
+    },
+    {
+      "id": "ev-art-of-grieving",
+      "title": "The Art of Grieving",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2021,
+      "country": "United States",
+      "language": "English",
+      "network": "Tubi / Plex (free with ads)",
+      "availability": "Free with ads on Tubi, Plex and the Roku Channel.",
+      "runtime_min": 70,
+      "audience": "adults",
+      "themes": [
+        "Loss of a sibling",
+        "Rebuilding and finding meaning",
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "After his 35-year-old brother dies, an artist paints every day for a year, turning 365 paintings into a way through the first year of loss.",
+      "why_included": "For people who cannot talk about it yet. It shows grief being worked through with the hands rather than with words.",
+      "content_notes": [
+        "sudden or accidental death"
+      ],
+      "source_url": "",
+      "watch": [
+        {
+          "label": "Tubi"
+        },
+        {
+          "label": "Plex"
+        },
+        {
+          "label": "Roku Channel"
+        }
+      ],
+      "watch_note": "freeads"
+    },
+    {
+      "id": "ev-death-series-about-life",
+      "title": "Death: A Series About Life",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2022,
+      "country": "Norway",
+      "language": "English",
+      "network": "Pluto TV (free)",
+      "availability": "Free on Pluto TV.",
+      "runtime_min": 53,
+      "audience": "teens-and-up",
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Filmed in 25 countries, this series asks how different cultures live alongside death, and finds the subject far less frightening than it is usually made to seem.",
+      "why_included": "Calm, curious and wide-ranging. A good choice when your own loss still feels too close to look at directly.",
+      "content_notes": [
+        "religious ritual depicted"
+      ],
+      "source_url": "",
+      "watch": [
+        {
+          "label": "Pluto TV"
+        }
+      ],
+      "watch_note": "freeads"
+    },
+    {
+      "id": "ev-grief-and-older-people",
+      "title": "Grief and Older People",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2014,
+      "country": "Australia",
+      "language": "English",
+      "network": "Kanopy (library card)",
+      "availability": "Free with a public library card through Kanopy.",
+      "runtime_min": 28,
+      "audience": "adults",
+      "themes": [
+        "Grief in later life",
+        "Loss of a spouse or partner"
+      ],
+      "synopsis": "Later life brings losses that stack up: a partner, friends, health, independence, and the role a person used to hold. This looks at what that accumulation does.",
+      "why_included": "Grief in old age is often treated as expected, and therefore unremarkable. This treats it as the serious thing it is.",
+      "content_notes": [],
+      "source_url": "",
+      "watch": [
+        {
+          "label": "Kanopy"
+        }
+      ],
+      "watch_note": "library"
+    },
+    {
+      "id": "ev-child-perspective",
+      "title": "Divorce, Illness, Grief and Loss: A Child's Perspective",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2014,
+      "country": "Canada",
+      "language": "English",
+      "network": "Kanopy (library card)",
+      "availability": "Free with a public library card through Kanopy.",
+      "runtime_min": 30,
+      "audience": "family",
+      "themes": [
+        "Children and teens grieving",
+        "Loss of a parent"
+      ],
+      "synopsis": "How children actually experience separation, serious illness and death in the family, described in their terms rather than an adult's.",
+      "why_included": "For parents and carers trying to work out what a grieving child needs, and what they are really saying.",
+      "content_notes": [],
+      "source_url": "",
+      "watch": [
+        {
+          "label": "Kanopy"
+        }
+      ],
+      "watch_note": "library"
     }
   ]
 }

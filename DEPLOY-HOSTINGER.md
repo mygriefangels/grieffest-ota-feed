@@ -193,13 +193,32 @@ Drag the element's handles, or use the sizing fields, to:
 
 | View | Width | Height |
 | --- | --- | --- |
-| **Desktop** | Full section width (edge-to-edge of your content column) | **2,600 px** |
-| **Tablet** | Full width | **3,400 px** |
-| **Mobile** | Full width | **4,200 px** |
+| **Desktop** | Full section width (edge-to-edge of your content column) | **5,900 px** |
+| **Tablet** | Full width | **7,800 px** |
+| **Mobile** | Full width | **16,500 px** |
 
 These are measured, not guessed: the widget was rendered in all six languages
-at each width, and the figures above clear the tallest of them (French, which
-runs about 9% longer than English) with room to spare.
+at each width, and the figures clear the tallest of them (French) with room to
+spare.
+
+**They are large because every programme is shown at once, with nothing behind
+a "show more" button.** That is deliberate: a grieving person should not have to
+hunt. The cost is a very long page on a phone, where one column of 20 cards runs
+to roughly 16,500 px.
+
+If that is too long for you, add `pageSize` to the config line and the widget
+goes back to paging, with a *Show more* button:
+
+```html
+<script>window.GFOTA_CONFIG = {
+  feedUrl: "https://YOUR-ACCOUNT.github.io/grieffest-ota-feed/feed/listings.json",
+  pageSize: 8
+};</script>
+```
+
+With `pageSize: 8`, mobile drops to roughly 7,000 px and desktop to about
+2,900 px. Re-measure after any change to the library, since every added title
+makes the page taller.
 
 Hostinger stores desktop and mobile layouts separately, so switch to the mobile
 view in the top toolbar and set the mobile height there as well. Setting only the

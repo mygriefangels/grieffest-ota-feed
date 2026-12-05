@@ -83,7 +83,10 @@
    "noteLatest": "Newest episodes stream free; older ones need PBS Passport, a station donation.",
    "notePassport": "Usually broadcast, or PBS Passport (a station donation), rather than free streaming.",
    "elsewhereHead": "Where else to look, free",
-   "elsewhereBody": "These services are free and need no subscription, and they carry films and programs about grief, loss and caregiving. Searching a title on one of them is often quicker than waiting for a broadcast. Their catalogues change constantly, so we cannot promise any particular title is there today, and we are not affiliated with any of them."
+   "elsewhereBody": "These services are free and need no subscription, and they carry films and programs about grief, loss and caregiving. Searching a title on one of them is often quicker than waiting for a broadcast. Kanopy and Hoopla are free with a public library card, which most US libraries will give you the same day. Catalogues change constantly, so we cannot promise any particular title is there today, and we are not affiliated with any of them.",
+   "findOn": "Find it free on",
+   "noteFreeAds": "Free with ads. These catalogues change often, so search the title.",
+   "noteLibrary": "Free with a public library card, through Kanopy or Hoopla. Most US public libraries offer one or both."
   },
   "es": {
    "langLabel": "Idioma",
@@ -140,7 +143,10 @@
    "noteLatest": "Los episodios más recientes se ven gratis; los antiguos requieren PBS Passport, una donación a la emisora.",
    "notePassport": "Normalmente por antena o con PBS Passport (una donación a la emisora), no en streaming gratuito.",
    "elsewhereHead": "Dónde más buscar, gratis",
-   "elsewhereBody": "Estos servicios son gratuitos y no requieren suscripción, y ofrecen películas y programas sobre el duelo, la pérdida y el cuidado. Buscar un título en ellos suele ser más rápido que esperar a una emisión. Sus catálogos cambian constantemente, así que no podemos prometer que un título concreto esté hoy disponible, y no tenemos vínculo con ninguno de ellos."
+   "elsewhereBody": "Estos servicios son gratuitos y no requieren suscripción, y ofrecen películas y programas sobre el duelo, la pérdida y el cuidado. Buscar un título en ellos suele ser más rápido que esperar a una emisión. Kanopy y Hoopla son gratuitos con el carné de la biblioteca pública, que la mayoría de las bibliotecas entregan el mismo día. Sus catálogos cambian constantemente, así que no podemos prometer que un título concreto esté hoy disponible, y no tenemos vínculo con ninguno de ellos.",
+   "findOn": "Búsquelo gratis en",
+   "noteFreeAds": "Gratis con anuncios. Estos catálogos cambian a menudo, así que busque el título.",
+   "noteLibrary": "Gratis con el carné de la biblioteca pública, a través de Kanopy o Hoopla. La mayoría de las bibliotecas públicas de EE. UU. ofrecen alguno de los dos."
   },
   "fr": {
    "langLabel": "Langue",
@@ -197,7 +203,10 @@
    "noteLatest": "Les épisodes les plus récents sont gratuits ; les plus anciens demandent PBS Passport, un don à la station.",
    "notePassport": "Généralement à l'antenne, ou via PBS Passport (un don à la station), plutôt qu'en streaming gratuit.",
    "elsewhereHead": "Où chercher encore, gratuitement",
-   "elsewhereBody": "Ces services sont gratuits et sans abonnement, et ils proposent des films et des programmes sur le deuil, la perte et l'accompagnement. Y chercher un titre est souvent plus rapide que d'attendre une diffusion. Leurs catalogues changent sans cesse : nous ne pouvons pas garantir qu'un titre précis s'y trouve aujourd'hui, et nous ne sommes liés à aucun d'eux."
+   "elsewhereBody": "Ces services sont gratuits et sans abonnement, et ils proposent des films et des programmes sur le deuil, la perte et l'accompagnement. Y chercher un titre est souvent plus rapide que d'attendre une diffusion. Kanopy et Hoopla sont gratuits avec une carte de bibliothèque publique, délivrée le jour même par la plupart des bibliothèques. Leurs catalogues changent sans cesse : nous ne pouvons pas garantir qu'un titre précis s'y trouve aujourd'hui, et nous ne sommes liés à aucun d'eux.",
+   "findOn": "À trouver gratuitement sur",
+   "noteFreeAds": "Gratuit avec publicité. Ces catalogues changent souvent : cherchez le titre.",
+   "noteLibrary": "Gratuit avec une carte de bibliothèque publique, via Kanopy ou Hoopla. La plupart des bibliothèques publiques américaines proposent l'un ou l'autre."
   },
   "pt": {
    "langLabel": "Idioma",
@@ -254,7 +263,10 @@
    "noteLatest": "Os episódios mais recentes são gratuitos; os antigos exigem o PBS Passport, uma doação à emissora.",
    "notePassport": "Geralmente pela TV aberta, ou com PBS Passport (uma doação à emissora), e não em streaming gratuito.",
    "elsewhereHead": "Onde mais procurar, de graça",
-   "elsewhereBody": "Estes serviços são gratuitos e não exigem assinatura, e oferecem filmes e programas sobre luto, perda e cuidado. Procurar um título neles costuma ser mais rápido do que esperar por uma exibição. Seus catálogos mudam o tempo todo, então não podemos garantir que um título específico esteja lá hoje, e não temos vínculo com nenhum deles."
+   "elsewhereBody": "Estes serviços são gratuitos e não exigem assinatura, e oferecem filmes e programas sobre luto, perda e cuidado. Procurar um título neles costuma ser mais rápido do que esperar por uma exibição. Kanopy e Hoopla são gratuitos com a carteirinha da biblioteca pública, que a maioria das bibliotecas entrega no mesmo dia. Seus catálogos mudam o tempo todo, então não podemos garantir que um título específico esteja lá hoje, e não temos vínculo com nenhum deles.",
+   "findOn": "Procure de graça em",
+   "noteFreeAds": "Gratuito com anúncios. Esses catálogos mudam com frequência, então procure pelo título.",
+   "noteLibrary": "Gratuito com a carteirinha da biblioteca pública, pelo Kanopy ou Hoopla. A maioria das bibliotecas públicas dos EUA oferece um dos dois."
   },
   "zh": {
    "langLabel": "语言",
@@ -311,7 +323,10 @@
    "noteLatest": "最新几集可免费观看；更早的内容需要 PBS Passport（向电视台捐款后获得）。",
    "notePassport": "通常通过电视播出，或需 PBS Passport（向电视台捐款），而非免费流媒体。",
    "elsewhereHead": "其他免费观看渠道",
-   "elsewhereBody": "这些服务免费且无需订阅，其中有关于哀伤、丧失与照护的影片和节目。在其中搜索片名，往往比等待电视播出更快。它们的片库不断变化，因此我们无法保证某一片子今天仍在，我们也与它们没有任何关联。"
+   "elsewhereBody": "这些服务免费且无需订阅，其中有关于哀伤、丧失与照护的影片和节目。在其中搜索片名，往往比等待电视播出更快。Kanopy 和 Hoopla 凭公共图书馆借书证免费使用，大多数图书馆当天即可办理。片库不断变化，因此我们无法保证某一片子今天仍在，我们也与它们没有任何关联。",
+   "findOn": "可在以下平台免费找到",
+   "noteFreeAds": "含广告，免费观看。这些片库经常变动，请直接搜索片名。",
+   "noteLibrary": "凭公共图书馆借书证，通过 Kanopy 或 Hoopla 免费观看。美国大多数公共图书馆都提供其中之一。"
   },
   "hi": {
    "langLabel": "भाषा",
@@ -368,7 +383,10 @@
    "noteLatest": "नए एपिसोड मुफ़्त हैं; पुराने के लिए PBS Passport चाहिए, जो स्टेशन को दिए दान पर मिलता है।",
    "notePassport": "आमतौर पर प्रसारण पर, या PBS Passport (स्टेशन को दान) के ज़रिए — मुफ़्त स्ट्रीमिंग पर नहीं।",
    "elsewhereHead": "और कहाँ मुफ़्त देखें",
-   "elsewhereBody": "ये सेवाएँ मुफ़्त हैं और इनमें सब्सक्रिप्शन नहीं चाहिए; इन पर शोक, हानि और देखभाल से जुड़ी फ़िल्में और कार्यक्रम उपलब्ध हैं। इन पर खोजना अक्सर प्रसारण का इंतज़ार करने से तेज़ है। इनकी सूची लगातार बदलती रहती है, इसलिए हम नहीं कह सकते कि कोई खास शीर्षक आज वहाँ है, और हमारा इनमें से किसी से कोई संबंध नहीं है।"
+   "elsewhereBody": "ये सेवाएँ मुफ़्त हैं और इनमें सब्सक्रिप्शन नहीं चाहिए; इन पर शोक, हानि और देखभाल से जुड़ी फ़िल्में और कार्यक्रम उपलब्ध हैं। इन पर खोजना अक्सर प्रसारण का इंतज़ार करने से तेज़ है। Kanopy और Hoopla सार्वजनिक पुस्तकालय कार्ड से मुफ़्त हैं, जो अधिकांश पुस्तकालय उसी दिन दे देते हैं। सूची लगातार बदलती है, इसलिए हम नहीं कह सकते कि कोई खास शीर्षक आज वहाँ है, और हमारा इनमें से किसी से कोई संबंध नहीं है।",
+   "findOn": "यहाँ मुफ़्त खोजें",
+   "noteFreeAds": "विज्ञापनों के साथ मुफ़्त। इन सेवाओं की सूची अक्सर बदलती है, इसलिए शीर्षक खोजें।",
+   "noteLibrary": "सार्वजनिक पुस्तकालय कार्ड से Kanopy या Hoopla के ज़रिए मुफ़्त। अमेरिका के अधिकांश पुस्तकालय इनमें से कोई एक देते हैं।"
   }
  },
  "themes": {
@@ -628,6 +646,26 @@
    "ev-death-is-our-business": {
     "s": "At Black-owned funeral homes in New Orleans, COVID-19 reshaped the grieving process, and the funeral directors carried a city's losses.",
     "w": "A short, true account of the people who hold other people's grief for a living, and what happens when there is too much of it."
+   },
+   "ev-good-grief": {
+    "s": "A vicar speaks openly about the death of his husband of twelve years, and about what grief actually asks of the people living through it.",
+    "w": "One person's loss, told plainly and at length. Good company for anyone grieving a partner who has run out of language for it."
+   },
+   "ev-art-of-grieving": {
+    "s": "After his 35-year-old brother dies, an artist paints every day for a year, turning 365 paintings into a way through the first year of loss.",
+    "w": "For people who cannot talk about it yet. It shows grief being worked through with the hands rather than with words."
+   },
+   "ev-death-series-about-life": {
+    "s": "Filmed in 25 countries, this series asks how different cultures live alongside death, and finds the subject far less frightening than it is usually made to seem.",
+    "w": "Calm, curious and wide-ranging. A good choice when your own loss still feels too close to look at directly."
+   },
+   "ev-grief-and-older-people": {
+    "s": "Later life brings losses that stack up: a partner, friends, health, independence, and the role a person used to hold. This looks at what that accumulation does.",
+    "w": "Grief in old age is often treated as expected, and therefore unremarkable. This treats it as the serious thing it is."
+   },
+   "ev-child-perspective": {
+    "s": "How children actually experience separation, serious illness and death in the family, described in their terms rather than an adult's.",
+    "w": "For parents and carers trying to work out what a grieving child needs, and what they are really saying."
    }
   },
   "es": {
@@ -690,6 +728,26 @@
    "ev-death-is-our-business": {
     "s": "En funerarias de propietarios negros de Nueva Orleans, la COVID-19 transformó el proceso del duelo, y los directores funerarios cargaron con las pérdidas de toda una ciudad.",
     "w": "Un relato breve y real sobre quienes sostienen el duelo ajeno como oficio, y sobre lo que ocurre cuando hay demasiado."
+   },
+   "ev-good-grief": {
+    "s": "Un párroco habla abiertamente de la muerte de su marido, con quien vivió doce años, y de lo que el duelo exige de verdad a quien lo atraviesa.",
+    "w": "Una pérdida contada con calma y sin prisa. Buena compañía para quien llora a su pareja y se ha quedado sin palabras."
+   },
+   "ev-art-of-grieving": {
+    "s": "Tras la muerte de su hermano de 35 años, un artista pinta cada día durante un año y convierte 365 cuadros en una forma de atravesar el primer año del duelo.",
+    "w": "Para quienes todavía no pueden hablar de ello. Muestra un duelo elaborado con las manos en lugar de con palabras."
+   },
+   "ev-death-series-about-life": {
+    "s": "Rodada en 25 países, esta serie pregunta cómo distintas culturas conviven con la muerte, y descubre un tema mucho menos aterrador de lo que suele parecer.",
+    "w": "Serena, curiosa y de mirada amplia. Buena opción cuando la propia pérdida todavía está demasiado cerca para mirarla de frente."
+   },
+   "ev-grief-and-older-people": {
+    "s": "La vejez trae pérdidas que se acumulan: la pareja, los amigos, la salud, la independencia y el papel que una persona ocupaba. Esto observa qué provoca esa acumulación.",
+    "w": "El duelo en la vejez suele darse por esperado y, por tanto, por poco importante. Aquí se trata con la seriedad que merece."
+   },
+   "ev-child-perspective": {
+    "s": "Cómo viven realmente los niños la separación, la enfermedad grave y la muerte en la familia, contado en sus términos y no en los de un adulto.",
+    "w": "Para madres, padres y cuidadores que intentan entender qué necesita un niño en duelo y qué está diciendo en realidad."
    }
   },
   "fr": {
@@ -752,6 +810,26 @@
    "ev-death-is-our-business": {
     "s": "Dans des maisons funéraires afro-américaines de La Nouvelle-Orléans, la COVID-19 a bouleversé le deuil, et les directeurs de pompes funèbres ont porté les pertes de toute une ville.",
     "w": "Un récit court et vrai sur ceux dont le métier est de porter le deuil des autres, et sur ce qui arrive quand il y en a trop."
+   },
+   "ev-good-grief": {
+    "s": "Un pasteur parle ouvertement de la mort de son mari, après douze ans de vie commune, et de ce que le deuil exige vraiment de ceux qui le traversent.",
+    "w": "Une perte racontée simplement et longuement. Une bonne compagnie pour qui pleure son conjoint et n'a plus de mots."
+   },
+   "ev-art-of-grieving": {
+    "s": "Après la mort de son frère de 35 ans, un artiste peint chaque jour pendant un an et fait de 365 tableaux un chemin à travers la première année du deuil.",
+    "w": "Pour ceux qui ne peuvent pas encore en parler. Le deuil s'y travaille avec les mains plutôt qu'avec des mots."
+   },
+   "ev-death-series-about-life": {
+    "s": "Tournée dans 25 pays, cette série demande comment différentes cultures vivent avec la mort, et trouve le sujet bien moins effrayant qu'on ne le présente d'ordinaire.",
+    "w": "Calme, curieuse et large. Un bon choix quand sa propre perte est encore trop proche pour être regardée en face."
+   },
+   "ev-grief-and-older-people": {
+    "s": "Le grand âge apporte des pertes qui s'accumulent : le conjoint, les amis, la santé, l'autonomie, le rôle que l'on tenait. Ce film observe ce que cette accumulation produit.",
+    "w": "Le deuil au grand âge est souvent jugé attendu, donc banal. Il est ici pris au sérieux."
+   },
+   "ev-child-perspective": {
+    "s": "Comment les enfants vivent réellement la séparation, la maladie grave et la mort dans la famille, dans leurs mots et non dans ceux des adultes.",
+    "w": "Pour les parents et les proches qui cherchent à comprendre ce dont un enfant endeuillé a besoin, et ce qu'il dit vraiment."
    }
   },
   "pt": {
@@ -814,6 +892,26 @@
    "ev-death-is-our-business": {
     "s": "Em funerárias de donos negros em Nova Orleans, a COVID-19 transformou o processo do luto, e os agentes funerários carregaram as perdas de uma cidade inteira.",
     "w": "Um relato curto e verdadeiro sobre quem sustenta o luto alheio como ofício, e sobre o que acontece quando é demais."
+   },
+   "ev-good-grief": {
+    "s": "Um vigário fala abertamente sobre a morte do marido, com quem viveu doze anos, e sobre o que o luto realmente exige de quem o atravessa.",
+    "w": "Uma perda contada com calma e sem pressa. Boa companhia para quem chora o companheiro e ficou sem palavras."
+   },
+   "ev-art-of-grieving": {
+    "s": "Após a morte do irmão de 35 anos, um artista pinta todos os dias durante um ano e transforma 365 quadros em um caminho pelo primeiro ano de luto.",
+    "w": "Para quem ainda não consegue falar sobre isso. Mostra o luto sendo elaborado com as mãos, e não com palavras."
+   },
+   "ev-death-series-about-life": {
+    "s": "Filmada em 25 países, esta série pergunta como diferentes culturas convivem com a morte, e encontra um tema bem menos assustador do que costuma parecer.",
+    "w": "Serena, curiosa e abrangente. Boa escolha quando a própria perda ainda está perto demais para ser olhada de frente."
+   },
+   "ev-grief-and-older-people": {
+    "s": "A velhice traz perdas que se acumulam: o companheiro, os amigos, a saúde, a independência e o papel que a pessoa ocupava. Aqui se observa o que essa soma provoca.",
+    "w": "O luto na velhice costuma ser tratado como esperado e, por isso, pouco importante. Aqui é tratado com a seriedade que merece."
+   },
+   "ev-child-perspective": {
+    "s": "Como as crianças realmente vivem a separação, a doença grave e a morte na família, nos termos delas e não nos de um adulto.",
+    "w": "Para mães, pais e cuidadores que tentam entender do que uma criança enlutada precisa e o que ela está realmente dizendo."
    }
   },
   "zh": {
@@ -876,6 +974,26 @@
    "ev-death-is-our-business": {
     "s": "在新奥尔良由黑人经营的殯仪馆里，新冠疫情改变了人们告别的方式，而殯葬从业者承担起整座城市的丧失。",
     "w": "一段简短而真实的记录：关于那些以承接他人哀伤为业的人，以及当哀伤太多时会发生什么。"
+   },
+   "ev-good-grief": {
+    "s": "一位牧师坦然讲述与他共同生活十二年的丈夫去世的经历，以及哀伤究竟对身处其中的人提出了什么要求。",
+    "w": "一个人的丧失，平实而完整地讲出来。对于失去伴侣、已说不出话的人，是很好的陪伴。"
+   },
+   "ev-art-of-grieving": {
+    "s": "35 岁的弟弟去世后，一位艺术家连续一年每天作画，用 365 幅画走过丧失后的第一年。",
+    "w": "给还说不出口的人。它让人看到，哀伤也可以用双手而不是言语来消化。"
+   },
+   "ev-death-series-about-life": {
+    "s": "本系列在 25 个国家拍摄，追问不同文化如何与死亡共处，并发现这个话题远没有人们惯常渲染的那样可怕。",
+    "w": "平静、好奇、视野开阔。当自己的丧失还太近、无法直视时，这是不错的选择。"
+   },
+   "ev-grief-and-older-people": {
+    "s": "晚年的丧失会层层累积：伴侣、朋友、健康、独立生活的能力，以及一个人曾经承担的角色。本片观察这种累积带来了什么。",
+    "w": "老年人的哀伤常被视为理所当然，因而被轻轻带过。这部片子认真对待它。"
+   },
+   "ev-child-perspective": {
+    "s": "孩子们究竟如何经历家庭中的分离、重病与死亡——用他们自己的说法，而不是大人的说法。",
+    "w": "给正在努力弄清楚一个哀伤的孩子需要什么、又在真正表达什么的父母和照顾者。"
    }
   },
   "hi": {
@@ -938,6 +1056,26 @@
    "ev-death-is-our-business": {
     "s": "न्यू ऑर्लिन्स में अश्वेत-स्वामित्व वाले अंतिम संस्कार गृहों में कोविड-19 ने शोक की प्रक्रिया बदल दी, और संचालकों ने पूरे शहर की हानि अपने कंधों पर उठाई।",
     "w": "उन लोगों पर एक छोटा, सच्चा वृत्तांत जो दूसरों का शोक संभालना अपना पेशा बनाते हैं, और तब क्या होता है जब वह बहुत अधिक हो जाए।"
+   },
+   "ev-good-grief": {
+    "s": "एक पादरी अपने बारह वर्ष के जीवनसाथी की मृत्यु के बारे में खुलकर बात करते हैं, और बताते हैं कि शोक वास्तव में उससे गुज़र रहे लोगों से क्या माँगता है।",
+    "w": "एक व्यक्ति की हानि, सहज और विस्तार से कही गई। अपने साथी के शोक में डूबे और शब्द खो चुके लोगों के लिए अच्छा साथ।"
+   },
+   "ev-art-of-grieving": {
+    "s": "अपने 35 वर्षीय भाई की मृत्यु के बाद एक कलाकार पूरे एक साल हर दिन चित्र बनाता है, और 365 चित्रों को हानि के पहले वर्ष से गुज़रने का रास्ता बना लेता है।",
+    "w": "उनके लिए जो अभी इस बारे में बोल नहीं सकते। यह दिखाता है कि शोक शब्दों के बजाय हाथों से भी संभाला जा सकता है।"
+   },
+   "ev-death-series-about-life": {
+    "s": "25 देशों में फ़िल्माई गई यह शृंखला पूछती है कि अलग-अलग संस्कृतियाँ मृत्यु के साथ कैसे जीती हैं, और पाती है कि यह विषय उतना डरावना नहीं जितना बताया जाता है।",
+    "w": "शांत, जिज्ञासु और व्यापक। जब अपनी हानि अभी इतनी पास हो कि सीधे देखा न जाए, तब यह अच्छा विकल्प है।"
+   },
+   "ev-grief-and-older-people": {
+    "s": "वृद्धावस्था में हानियाँ एक के ऊपर एक जुड़ती जाती हैं: जीवनसाथी, मित्र, स्वास्थ्य, स्वतंत्रता और वह भूमिका जो व्यक्ति निभाता था। यह उसी संचय को देखता है।",
+    "w": "बुढ़ापे के शोक को अक्सर स्वाभाविक मानकर अनदेखा कर दिया जाता है। यह उसे उतनी ही गंभीरता से लेता है जितनी वह माँगता है।"
+   },
+   "ev-child-perspective": {
+    "s": "बच्चे परिवार में अलगाव, गंभीर बीमारी और मृत्यु को वास्तव में कैसे अनुभव करते हैं — उनकी अपनी भाषा में, किसी वयस्क की भाषा में नहीं।",
+    "w": "उन माता-पिता और देखभालकर्ताओं के लिए जो समझना चाहते हैं कि शोक में डूबे बच्चे को क्या चाहिए और वह असल में क्या कह रहा है।"
    }
   }
  }

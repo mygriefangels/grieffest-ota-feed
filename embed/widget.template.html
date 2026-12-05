@@ -38,8 +38,10 @@
 
   /* Cards shown before the "show more" button. Keeps the embed a predictable
      height, which matters because Hostinger's embed element is fixed-height. */
-  var PAGE_SIZE = Number(CONFIG.pageSize) > 0 ? Number(CONFIG.pageSize)
-                : (window.innerWidth && window.innerWidth < 640 ? 3 : 6);
+  /* Everything is shown at once: no "show more", nothing hidden behind a click.
+     A grieving person should not have to hunt. Set pageSize to a number if you
+     would rather page it, which also shortens the Hostinger element. */
+  var PAGE_SIZE = Number(CONFIG.pageSize) > 0 ? Number(CONFIG.pageSize) : Infinity;
 
   /* ------------------------------------------------------------------ */
   /*  2. TRANSLATIONS                                                    */
@@ -229,6 +231,7 @@
     '.gfota[lang="zh"] .gfota-aud,.gfota[lang="hi"] .gfota-aud{letter-spacing:0;text-transform:none;}',
     '.gfota-watch{margin-top:12px;font-size:.82rem;color:var(--gf-soft);}',
     '.gfota-watch .lbl{font-weight:700;color:var(--gf-t1);}',
+    '.gfota-watch .svc{font-weight:650;color:var(--gf-chip-ink);}',
     '.gfota-watch a{color:var(--gf-accent);text-decoration:underline;text-underline-offset:2px;}',
     '.gfota-watchnote{margin-top:6px;font-size:.76rem;color:var(--gf-soft);opacity:.95;}',
     '.gfota-elsewhere-h{margin-top:18px;}',
@@ -470,20 +473,32 @@
 
     /* Where it can be watched free, verified by hand. A title with nothing
        verified gets an honest note instead of a link that may disappoint. */
-    var free = item.watch.filter(function (w) { return safeUrl(w && w.url); });
-    if (free.length) {
+    /* Two kinds of entry. A verified page gets a link. A streaming service
+       gets its name only: those catalogues rotate, so a deep link would send
+       someone to a dead end within weeks. */
+    var linked = item.watch.filter(function (w) { return safeUrl(w && w.url); });
+    var named  = item.watch.filter(function (w) { return w && !safeUrl(w.url) && w.label; });
+
+    if (linked.length) {
       var row = el("p", { cls: "gfota-watch" }, [
         el("span", { cls: "lbl", text: t("watchFree") + ": " })
       ]);
-      free.forEach(function (w, i) {
+      linked.forEach(function (w, i) {
         if (i > 0) row.appendChild(el("span", { "aria-hidden": "true", cls: "sep", text: " \u00B7 " }));
-        row.appendChild(extLink(safeUrl(w.url), String(w.label || w.url)));
+        row.appendChild(extLink(safeUrl(w.url), String(w.label)));
       });
       foot.appendChild(row);
     }
-    if (item.watchNote === "latest" || item.watchNote === "passport") {
-      foot.appendChild(el("p", { cls: "gfota-watchnote",
-        text: t(item.watchNote === "latest" ? "noteLatest" : "notePassport") }));
+    if (named.length) {
+      foot.appendChild(el("p", { cls: "gfota-watch" }, [
+        el("span", { cls: "lbl", text: t("findOn") + ": " }),
+        el("span", { cls: "svc", text: named.map(function (w) { return w.label; }).join(" \u00B7 ") })
+      ]));
+    }
+    var NOTE = { latest: "noteLatest", passport: "notePassport",
+                 freeads: "noteFreeAds", library: "noteLibrary" };
+    if (NOTE[item.watchNote]) {
+      foot.appendChild(el("p", { cls: "gfota-watchnote", text: t(NOTE[item.watchNote]) }));
     }
 
     if (item.url) foot.appendChild(extLink(item.url, t("programInfo"), "gfota-link"));
@@ -761,6 +776,8 @@
     { name: "PBS app", url: "https://www.pbs.org/" },
     { name: "Pluto TV", url: "https://pluto.tv/" },
     { name: "Tubi", url: "https://tubitv.com/" },
+    { name: "Kanopy (library card)", url: "https://www.kanopy.com/" },
+    { name: "Hoopla (library card)", url: "https://www.hoopladigital.com/" },
     { name: "Plex", url: "https://watch.plex.tv/" },
     { name: "Sling Freestream", url: "https://www.sling.com/freestream" }
   ];
