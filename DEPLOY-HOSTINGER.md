@@ -193,9 +193,9 @@ Drag the element's handles, or use the sizing fields, to:
 
 | View | Width | Height |
 | --- | --- | --- |
-| **Desktop** | Full section width (edge-to-edge of your content column) | **2,200 px** |
-| **Tablet** | Full width | **2,800 px** |
-| **Mobile** | Full width | **3,400 px** |
+| **Desktop** | Full section width (edge-to-edge of your content column) | **2,600 px** |
+| **Tablet** | Full width | **3,400 px** |
+| **Mobile** | Full width | **4,200 px** |
 
 These are measured, not guessed: the widget was rendered in all six languages
 at each width, and the figures above clear the tallest of them (French, which

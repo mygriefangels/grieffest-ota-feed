@@ -78,7 +78,12 @@
    "themesLabel": "Themes",
    "weekOf": "Week of {range}",
    "headingLibrary": "Grief on Free TV",
-   "subheadingLibrary": "Films and programs about grief, loss and healing that return to free over-the-air television. No cable. No subscription. Just an antenna."
+   "subheadingLibrary": "Films and programs about grief, loss and healing that return to free over-the-air television. No cable. No subscription. Just an antenna.",
+   "watchFree": "Watch free",
+   "noteLatest": "Newest episodes stream free; older ones need PBS Passport, a station donation.",
+   "notePassport": "Usually broadcast, or PBS Passport (a station donation), rather than free streaming.",
+   "elsewhereHead": "Where else to look, free",
+   "elsewhereBody": "These services are free and need no subscription, and they carry films and programs about grief, loss and caregiving. Searching a title on one of them is often quicker than waiting for a broadcast. Their catalogues change constantly, so we cannot promise any particular title is there today, and we are not affiliated with any of them."
   },
   "es": {
    "langLabel": "Idioma",
@@ -130,7 +135,12 @@
    "themesLabel": "Temas",
    "weekOf": "Semana del {range}",
    "headingLibrary": "El duelo en la TV abierta",
-   "subheadingLibrary": "Películas y programas sobre el duelo, la pérdida y la sanación que vuelven con regularidad a la televisión abierta. Sin cable. Sin suscripción. Solo una antena."
+   "subheadingLibrary": "Películas y programas sobre el duelo, la pérdida y la sanación que vuelven con regularidad a la televisión abierta. Sin cable. Sin suscripción. Solo una antena.",
+   "watchFree": "Ver gratis",
+   "noteLatest": "Los episodios más recientes se ven gratis; los antiguos requieren PBS Passport, una donación a la emisora.",
+   "notePassport": "Normalmente por antena o con PBS Passport (una donación a la emisora), no en streaming gratuito.",
+   "elsewhereHead": "Dónde más buscar, gratis",
+   "elsewhereBody": "Estos servicios son gratuitos y no requieren suscripción, y ofrecen películas y programas sobre el duelo, la pérdida y el cuidado. Buscar un título en ellos suele ser más rápido que esperar a una emisión. Sus catálogos cambian constantemente, así que no podemos prometer que un título concreto esté hoy disponible, y no tenemos vínculo con ninguno de ellos."
   },
   "fr": {
    "langLabel": "Langue",
@@ -182,7 +192,12 @@
    "themesLabel": "Thèmes",
    "weekOf": "Semaine du {range}",
    "headingLibrary": "Le deuil à la télévision gratuite",
-   "subheadingLibrary": "Des films et des programmes sur le deuil, la perte et la reconstruction qui reviennent régulièrement sur la télévision gratuite. Sans câble. Sans abonnement. Une simple antenne."
+   "subheadingLibrary": "Des films et des programmes sur le deuil, la perte et la reconstruction qui reviennent régulièrement sur la télévision gratuite. Sans câble. Sans abonnement. Une simple antenne.",
+   "watchFree": "Regarder gratuitement",
+   "noteLatest": "Les épisodes les plus récents sont gratuits ; les plus anciens demandent PBS Passport, un don à la station.",
+   "notePassport": "Généralement à l'antenne, ou via PBS Passport (un don à la station), plutôt qu'en streaming gratuit.",
+   "elsewhereHead": "Où chercher encore, gratuitement",
+   "elsewhereBody": "Ces services sont gratuits et sans abonnement, et ils proposent des films et des programmes sur le deuil, la perte et l'accompagnement. Y chercher un titre est souvent plus rapide que d'attendre une diffusion. Leurs catalogues changent sans cesse : nous ne pouvons pas garantir qu'un titre précis s'y trouve aujourd'hui, et nous ne sommes liés à aucun d'eux."
   },
   "pt": {
    "langLabel": "Idioma",
@@ -234,7 +249,12 @@
    "themesLabel": "Temas",
    "weekOf": "Semana de {range}",
    "headingLibrary": "O luto na TV aberta",
-   "subheadingLibrary": "Filmes e programas sobre luto, perda e recuperação que voltam com frequência à televisão aberta. Sem cabo. Sem assinatura. Só uma antena."
+   "subheadingLibrary": "Filmes e programas sobre luto, perda e recuperação que voltam com frequência à televisão aberta. Sem cabo. Sem assinatura. Só uma antena.",
+   "watchFree": "Assistir de graça",
+   "noteLatest": "Os episódios mais recentes são gratuitos; os antigos exigem o PBS Passport, uma doação à emissora.",
+   "notePassport": "Geralmente pela TV aberta, ou com PBS Passport (uma doação à emissora), e não em streaming gratuito.",
+   "elsewhereHead": "Onde mais procurar, de graça",
+   "elsewhereBody": "Estes serviços são gratuitos e não exigem assinatura, e oferecem filmes e programas sobre luto, perda e cuidado. Procurar um título neles costuma ser mais rápido do que esperar por uma exibição. Seus catálogos mudam o tempo todo, então não podemos garantir que um título específico esteja lá hoje, e não temos vínculo com nenhum deles."
   },
   "zh": {
    "langLabel": "语言",
@@ -286,7 +306,12 @@
    "themesLabel": "主题",
    "weekOf": "本周：{range}",
    "headingLibrary": "免费电视上的哀伤节目",
-   "subheadingLibrary": "关于哀伤、丧失与疗愈的影片和节目，它们会定期重回免费无线电视。无需有线电视，无需订阅，只需一根天线。"
+   "subheadingLibrary": "关于哀伤、丧失与疗愈的影片和节目，它们会定期重回免费无线电视。无需有线电视，无需订阅，只需一根天线。",
+   "watchFree": "免费观看",
+   "noteLatest": "最新几集可免费观看；更早的内容需要 PBS Passport（向电视台捐款后获得）。",
+   "notePassport": "通常通过电视播出，或需 PBS Passport（向电视台捐款），而非免费流媒体。",
+   "elsewhereHead": "其他免费观看渠道",
+   "elsewhereBody": "这些服务免费且无需订阅，其中有关于哀伤、丧失与照护的影片和节目。在其中搜索片名，往往比等待电视播出更快。它们的片库不断变化，因此我们无法保证某一片子今天仍在，我们也与它们没有任何关联。"
   },
   "hi": {
    "langLabel": "भाषा",
@@ -338,7 +363,12 @@
    "themesLabel": "विषय",
    "weekOf": "{range} का सप्ताह",
    "headingLibrary": "मुफ़्त टीवी पर शोक के कार्यक्रम",
-   "subheadingLibrary": "शोक, हानि और स्वस्थ होने से जुड़ी फ़िल्में और कार्यक्रम, जो मुफ़्त ओवर-द-एयर टेलीविज़न पर नियमित लौटते हैं। केबल नहीं। सब्सक्रिप्शन नहीं। सिर्फ़ एक एंटीना।"
+   "subheadingLibrary": "शोक, हानि और स्वस्थ होने से जुड़ी फ़िल्में और कार्यक्रम, जो मुफ़्त ओवर-द-एयर टेलीविज़न पर नियमित लौटते हैं। केबल नहीं। सब्सक्रिप्शन नहीं। सिर्फ़ एक एंटीना।",
+   "watchFree": "मुफ़्त देखें",
+   "noteLatest": "नए एपिसोड मुफ़्त हैं; पुराने के लिए PBS Passport चाहिए, जो स्टेशन को दिए दान पर मिलता है।",
+   "notePassport": "आमतौर पर प्रसारण पर, या PBS Passport (स्टेशन को दान) के ज़रिए — मुफ़्त स्ट्रीमिंग पर नहीं।",
+   "elsewhereHead": "और कहाँ मुफ़्त देखें",
+   "elsewhereBody": "ये सेवाएँ मुफ़्त हैं और इनमें सब्सक्रिप्शन नहीं चाहिए; इन पर शोक, हानि और देखभाल से जुड़ी फ़िल्में और कार्यक्रम उपलब्ध हैं। इन पर खोजना अक्सर प्रसारण का इंतज़ार करने से तेज़ है। इनकी सूची लगातार बदलती रहती है, इसलिए हम नहीं कह सकते कि कोई खास शीर्षक आज वहाँ है, और हमारा इनमें से किसी से कोई संबंध नहीं है।"
   }
  },
  "themes": {
@@ -594,6 +624,10 @@
    "ev-mister-rogers-death": {
     "s": "Fred Rogers addressed the death of a pet goldfish, and later death more broadly, in his ordinary unhurried register.",
     "w": "Written for frightened children and, as many bereaved adults discover, for them too."
+   },
+   "ev-death-is-our-business": {
+    "s": "At Black-owned funeral homes in New Orleans, COVID-19 reshaped the grieving process, and the funeral directors carried a city's losses.",
+    "w": "A short, true account of the people who hold other people's grief for a living, and what happens when there is too much of it."
    }
   },
   "es": {
@@ -652,6 +686,10 @@
    "ev-mister-rogers-death": {
     "s": "Fred Rogers habló de la muerte de un pez de colores y, más adelante, de la muerte en general, con su tono de siempre, sin prisa.",
     "w": "Escrito para niños asustados y, como descubren muchos adultos en duelo, también para ellos."
+   },
+   "ev-death-is-our-business": {
+    "s": "En funerarias de propietarios negros de Nueva Orleans, la COVID-19 transformó el proceso del duelo, y los directores funerarios cargaron con las pérdidas de toda una ciudad.",
+    "w": "Un relato breve y real sobre quienes sostienen el duelo ajeno como oficio, y sobre lo que ocurre cuando hay demasiado."
    }
   },
   "fr": {
@@ -710,6 +748,10 @@
    "ev-mister-rogers-death": {
     "s": "Fred Rogers a parlé de la mort d'un poisson rouge, puis de la mort en général, sur son ton ordinaire et sans hâte.",
     "w": "Écrit pour des enfants effrayés et, comme le découvrent bien des adultes endeuillés, pour eux aussi."
+   },
+   "ev-death-is-our-business": {
+    "s": "Dans des maisons funéraires afro-américaines de La Nouvelle-Orléans, la COVID-19 a bouleversé le deuil, et les directeurs de pompes funèbres ont porté les pertes de toute une ville.",
+    "w": "Un récit court et vrai sur ceux dont le métier est de porter le deuil des autres, et sur ce qui arrive quand il y en a trop."
    }
   },
   "pt": {
@@ -768,6 +810,10 @@
    "ev-mister-rogers-death": {
     "s": "Fred Rogers falou sobre a morte de um peixinho e, mais tarde, sobre a morte em geral, no seu tom comum e sem pressa.",
     "w": "Escrito para crianças assustadas e, como muitos adultos enlutados descobrem, para eles também."
+   },
+   "ev-death-is-our-business": {
+    "s": "Em funerárias de donos negros em Nova Orleans, a COVID-19 transformou o processo do luto, e os agentes funerários carregaram as perdas de uma cidade inteira.",
+    "w": "Um relato curto e verdadeiro sobre quem sustenta o luto alheio como ofício, e sobre o que acontece quando é demais."
    }
   },
   "zh": {
@@ -826,6 +872,10 @@
    "ev-mister-rogers-death": {
     "s": "弗雷德·罗杰斯谈到一条金鱼的死，后来也谈到死亡本身，语气一如既往地平常、不慌不忙。",
     "w": "写给受惊的孩子，而许多丧亲的成年人发现，它也写给自己。"
+   },
+   "ev-death-is-our-business": {
+    "s": "在新奥尔良由黑人经营的殯仪馆里，新冠疫情改变了人们告别的方式，而殯葬从业者承担起整座城市的丧失。",
+    "w": "一段简短而真实的记录：关于那些以承接他人哀伤为业的人，以及当哀伤太多时会发生什么。"
    }
   },
   "hi": {
@@ -884,6 +934,10 @@
    "ev-mister-rogers-death": {
     "s": "फ़्रेड रोजर्स ने एक सुनहरी मछली की मृत्यु पर, और बाद में मृत्यु पर आमतौर पर, अपने सामान्य शांत स्वर में बात की।",
     "w": "डरे हुए बच्चों के लिए लिखा गया और, जैसा कई शोकसंतप्त वयस्क पाते हैं, उनके लिए भी।"
+   },
+   "ev-death-is-our-business": {
+    "s": "न्यू ऑर्लिन्स में अश्वेत-स्वामित्व वाले अंतिम संस्कार गृहों में कोविड-19 ने शोक की प्रक्रिया बदल दी, और संचालकों ने पूरे शहर की हानि अपने कंधों पर उठाई।",
+    "w": "उन लोगों पर एक छोटा, सच्चा वृत्तांत जो दूसरों का शोक संभालना अपना पेशा बनाते हैं, और तब क्या होता है जब वह बहुत अधिक हो जाए।"
    }
   }
  }

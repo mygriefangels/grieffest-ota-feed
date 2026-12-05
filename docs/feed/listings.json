@@ -8,7 +8,7 @@
     "weekly": 0,
     "documentary_or_true_story": 0,
     "review_queue": 2,
-    "evergreen": 14
+    "evergreen": 15
   },
   "timezone_note": "Times are those published by the source and are shown in your local station's time. Digital subchannel numbers differ in every market, so always confirm against your own on-screen guide.",
   "disclaimer": "Grief Fest and MyGriefAngels.org are not affiliated with, endorsed by, sponsored by, or compensated by any network, station, studio, distributor or program listed here. No listing is a paid placement and no link earns us a commission. Listings are gathered from publicly published schedules and are subject to change, preemption and market-by-market differences without notice; please confirm with your local station. Many of these programs deal directly with death, dying, serious illness and loss, and some contain mature themes that are not suitable for children or for every bereaved person. Please read the content notes, use your own judgment, and stop watching at any time. Nothing here is medical, psychological or therapeutic advice, and watching a program is not a substitute for care from a qualified professional.",
@@ -46,7 +46,14 @@
         "sudden or accidental death",
         "suicide loss"
       ],
-      "source_url": "https://speakinggrief.org/"
+      "source_url": "https://speakinggrief.org/",
+      "watch": [
+        {
+          "label": "speakinggrief.org",
+          "url": "https://speakinggrief.org/documentary"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-being-mortal",
@@ -70,7 +77,50 @@
         "medical and hospital scenes",
         "on-screen death"
       ],
-      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/"
+      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/",
+      "watch": [
+        {
+          "label": "pbs.org/frontline",
+          "url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/"
+        },
+        {
+          "label": "FRONTLINE on YouTube",
+          "url": "https://www.youtube.com/@frontline"
+        }
+      ],
+      "watch_note": ""
+    },
+    {
+      "id": "ev-death-is-our-business",
+      "title": "Death Is Our Business (FRONTLINE)",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2021,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Free in full on pbs.org/frontline and the FRONTLINE YouTube channel.",
+      "runtime_min": 32,
+      "audience": "adults",
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "At Black-owned funeral homes in New Orleans, COVID-19 reshaped the grieving process, and the funeral directors carried a city's losses.",
+      "why_included": "A short, true account of the people who hold other people's grief for a living, and what happens when there is too much of it.",
+      "content_notes": [
+        "on-screen death",
+        "medical and hospital scenes",
+        "religious ritual depicted"
+      ],
+      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/death-is-our-business/",
+      "watch": [
+        {
+          "label": "pbs.org/frontline",
+          "url": "https://www.pbs.org/wgbh/frontline/documentary/death-is-our-business/"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-caring-for-mom-and-dad",
@@ -94,7 +144,9 @@
         "dementia and cognitive decline",
         "medical and hospital scenes"
       ],
-      "source_url": "https://www.pbs.org/"
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-alzheimers-every-minute",
@@ -117,7 +169,9 @@
       "content_notes": [
         "dementia and cognitive decline"
       ],
-      "source_url": "https://www.pbs.org/"
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-genius-of-marian",
@@ -141,7 +195,14 @@
       "content_notes": [
         "dementia and cognitive decline"
       ],
-      "source_url": "https://www.pbs.org/pov/"
+      "source_url": "https://www.pbs.org/pov/",
+      "watch": [
+        {
+          "label": "pbs.org POV",
+          "url": "https://www.pbs.org/pov/"
+        }
+      ],
+      "watch_note": "passport"
     },
     {
       "id": "ev-call-the-midwife",
@@ -167,7 +228,9 @@
         "medical and hospital scenes",
         "religious ritual depicted"
       ],
-      "source_url": "https://www.pbs.org/show/call-midwife/"
+      "source_url": "https://www.pbs.org/show/call-midwife/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-last-tango",
@@ -191,7 +254,9 @@
       "content_notes": [
         "sudden or accidental death"
       ],
-      "source_url": "https://www.pbs.org/"
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-stories-from-the-stage",
@@ -216,7 +281,18 @@
         "sudden or accidental death",
         "suicide loss"
       ],
-      "source_url": "https://worldchannel.org/show/stories-from-stage/"
+      "source_url": "https://worldchannel.org/show/stories-from-stage/",
+      "watch": [
+        {
+          "label": "worldchannel.org",
+          "url": "https://worldchannel.org/show/stories-from-stage/"
+        },
+        {
+          "label": "PBS app",
+          "url": "https://www.pbs.org/show/stories-stage/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-america-reframed",
@@ -241,7 +317,18 @@
         "overdose loss",
         "medical and hospital scenes"
       ],
-      "source_url": "https://worldchannel.org/show/america-reframed/"
+      "source_url": "https://worldchannel.org/show/america-reframed/",
+      "watch": [
+        {
+          "label": "worldchannel.org",
+          "url": "https://worldchannel.org/show/america-reframed/"
+        },
+        {
+          "label": "Plex (free)",
+          "url": "https://watch.plex.tv/show/america-reframed"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-independent-lens",
@@ -264,7 +351,14 @@
       "content_notes": [
         "medical and hospital scenes"
       ],
-      "source_url": "https://www.pbs.org/independentlens/"
+      "source_url": "https://www.pbs.org/independentlens/",
+      "watch": [
+        {
+          "label": "pbs.org",
+          "url": "https://www.pbs.org/independentlens/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-pov",
@@ -289,7 +383,14 @@
         "on-screen death",
         "medical and hospital scenes"
       ],
-      "source_url": "https://www.pbs.org/pov/"
+      "source_url": "https://www.pbs.org/pov/",
+      "watch": [
+        {
+          "label": "pbs.org/pov",
+          "url": "https://www.pbs.org/pov/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-finding-your-roots",
@@ -310,7 +411,14 @@
       "synopsis": "Guests learn the histories of ancestors they never met, and often meet their own grief partway through.",
       "why_included": "Gentle, often hopeful, and good company for anyone whose grief has turned toward legacy and family memory.",
       "content_notes": [],
-      "source_url": "https://www.pbs.org/weta/finding-your-roots/"
+      "source_url": "https://www.pbs.org/weta/finding-your-roots/",
+      "watch": [
+        {
+          "label": "pbs.org",
+          "url": "https://www.pbs.org/weta/finding-your-roots/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-sesame-mr-hooper",
@@ -331,7 +439,14 @@
       "synopsis": "After the death of actor Will Lee, the program told children plainly that Mr. Hooper was not coming back, and let Big Bird be sad about it.",
       "why_included": "Still the clearest model we have for telling a child the truth about death without softening it into confusion.",
       "content_notes": [],
-      "source_url": "https://www.sesameworkshop.org/"
+      "source_url": "https://www.sesameworkshop.org/",
+      "watch": [
+        {
+          "label": "Sesame Street on YouTube",
+          "url": "https://www.youtube.com/@SesameStreet"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-mister-rogers-death",
@@ -354,7 +469,14 @@
       "content_notes": [
         "pet loss"
       ],
-      "source_url": "https://www.misterrogers.org/"
+      "source_url": "https://www.misterrogers.org/",
+      "watch": [
+        {
+          "label": "Mister Rogers on YouTube",
+          "url": "https://www.youtube.com/@misterrogers"
+        }
+      ],
+      "watch_note": ""
     }
   ]
 }

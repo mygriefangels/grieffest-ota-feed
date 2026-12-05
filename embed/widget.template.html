@@ -227,6 +227,12 @@
     'letter-spacing:.05em;text-transform:uppercase;color:var(--gf-chip-ink);',
     'background:var(--gf-chip);border-radius:7px;padding:4px 9px;}',
     '.gfota[lang="zh"] .gfota-aud,.gfota[lang="hi"] .gfota-aud{letter-spacing:0;text-transform:none;}',
+    '.gfota-watch{margin-top:12px;font-size:.82rem;color:var(--gf-soft);}',
+    '.gfota-watch .lbl{font-weight:700;color:var(--gf-t1);}',
+    '.gfota-watch a{color:var(--gf-accent);text-decoration:underline;text-underline-offset:2px;}',
+    '.gfota-watchnote{margin-top:6px;font-size:.76rem;color:var(--gf-soft);opacity:.95;}',
+    '.gfota-elsewhere-h{margin-top:18px;}',
+    '.gfota-services{margin-top:8px;font-weight:650;}',
     '.gfota-link{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:650;',
     'color:var(--gf-accent);text-decoration:underline;text-underline-offset:3px;}',
     '.gfota-link:hover{color:var(--gf-focus);}',
@@ -377,6 +383,8 @@
       notes: Array.isArray(raw.content_notes) ? raw.content_notes
            : (Array.isArray(raw.notes) ? raw.notes : []),
       url: safeUrl(raw.source_url || raw.url || ""),
+      watch: Array.isArray(raw.watch) ? raw.watch : [],
+      watchNote: String(raw.watch_note || ""),
       evergreen: !!isEvergreen
     };
   }
@@ -459,6 +467,25 @@
     foot.appendChild(el("p", {}, [
       el("span", { cls: "gfota-aud", text: audienceLabel(item.audience) })
     ]));
+
+    /* Where it can be watched free, verified by hand. A title with nothing
+       verified gets an honest note instead of a link that may disappoint. */
+    var free = item.watch.filter(function (w) { return safeUrl(w && w.url); });
+    if (free.length) {
+      var row = el("p", { cls: "gfota-watch" }, [
+        el("span", { cls: "lbl", text: t("watchFree") + ": " })
+      ]);
+      free.forEach(function (w, i) {
+        if (i > 0) row.appendChild(el("span", { "aria-hidden": "true", cls: "sep", text: " \u00B7 " }));
+        row.appendChild(extLink(safeUrl(w.url), String(w.label || w.url)));
+      });
+      foot.appendChild(row);
+    }
+    if (item.watchNote === "latest" || item.watchNote === "passport") {
+      foot.appendChild(el("p", { cls: "gfota-watchnote",
+        text: t(item.watchNote === "latest" ? "noteLatest" : "notePassport") }));
+    }
+
     if (item.url) foot.appendChild(extLink(item.url, t("programInfo"), "gfota-link"));
     card.appendChild(foot);
     return el("li", {}, [card]);
@@ -599,6 +626,16 @@
         document.createTextNode(t("channelPost"))
       ]),
       el("p", { cls: "gfota-support", text: t("crisis") }),
+      el("h3", { cls: "gfota-elsewhere-h", text: t("elsewhereHead") }),
+      el("p", { text: t("elsewhereBody") }),
+      el("p", { cls: "gfota-services" }, (function () {
+        var kids = [];
+        FREE_SERVICES.forEach(function (sv, i) {
+          if (i > 0) kids.push(el("span", { "aria-hidden": "true", text: " \u00B7 " }));
+          kids.push(extLink(sv.url, sv.name));
+        });
+        return kids;
+      })()),
       el("p", { cls: "gfota-credit" })
     ]);
     root.appendChild(foot);
@@ -717,6 +754,16 @@
       return t("weekAnytime");
     }
   }
+
+  /* Free, no-subscription services worth searching. Homepages only: their
+     catalogues rotate, so a deep link to a title would rot within weeks. */
+  var FREE_SERVICES = [
+    { name: "PBS app", url: "https://www.pbs.org/" },
+    { name: "Pluto TV", url: "https://pluto.tv/" },
+    { name: "Tubi", url: "https://tubitv.com/" },
+    { name: "Plex", url: "https://watch.plex.tv/" },
+    { name: "Sling Freestream", url: "https://www.sling.com/freestream" }
+  ];
 
   var DEFAULT_CREDITS = [
     { source: "TVmaze", url: "https://www.tvmaze.com/", license: "CC BY-SA 4.0" }

@@ -1,7 +1,7 @@
 {
   "schema": "grieffest-evergreen/v1",
   "version": "2026.12.04",
-  "maintenance_note": "This is the safety net. It renders whenever the weekly feed cannot be reached, and it is also merged into the weekly feed as a 'Watch anytime' rail. Every entry is editorially reviewed by a human. Entries carry no airtimes on purpose: public television schedules are set market by market, so the honest guidance is to point viewers at their local station's schedule rather than print a time that will be wrong somewhere.",
+  "maintenance_note": "This is the safety net. It renders whenever the weekly feed cannot be reached, and it is also merged into the weekly feed as a 'Watch anytime' rail. Every entry is editorially reviewed by a human. Entries carry no airtimes on purpose: public television schedules are set market by market, so the honest guidance is to point viewers at their local station's schedule rather than print a time that will be wrong somewhere. Each entry carries a 'watch' list of verified free places to stream it, and a 'watch_note' of 'latest' (newest episodes free, older ones behind a PBS Passport donation), 'passport' (likely Passport or broadcast only), or '' (freely available). Free availability moves without notice: re-check the links a couple of times a year.",
   "items": [
     {
       "id": "ev-speaking-grief",
@@ -15,11 +15,26 @@
       "availability": "Carried by PBS member stations; also distributed free for community screenings.",
       "runtime_min": 56,
       "audience": "teens-and-up",
-      "themes": ["Rebuilding and finding meaning", "Collective and community grief", "Children and teens grieving"],
+      "themes": [
+        "Rebuilding and finding meaning",
+        "Collective and community grief",
+        "Children and teens grieving"
+      ],
       "synopsis": "A public television documentary that follows several grieving families and asks why American culture handles loss so poorly, and what genuine support actually looks like.",
       "why_included": "It is the rare program made expressly for bereaved people and the people around them. It normalizes grief rather than resolving it, which is why we lead with it.",
-      "content_notes": ["death of a child", "sudden or accidental death", "suicide loss"],
-      "source_url": "https://speakinggrief.org/"
+      "content_notes": [
+        "death of a child",
+        "sudden or accidental death",
+        "suicide loss"
+      ],
+      "source_url": "https://speakinggrief.org/",
+      "watch": [
+        {
+          "label": "speakinggrief.org",
+          "url": "https://speakinggrief.org/documentary"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-being-mortal",
@@ -33,11 +48,60 @@
       "availability": "Frontline episodes rerun on PBS member stations and stream free at pbs.org/frontline.",
       "runtime_min": 54,
       "audience": "adults",
-      "themes": ["Anticipatory grief and caregiving", "Hospice and end-of-life care"],
+      "themes": [
+        "Anticipatory grief and caregiving",
+        "Hospice and end-of-life care"
+      ],
       "synopsis": "Surgeon and writer Atul Gawande examines how doctors talk, and fail to talk, with patients who are dying, and what families carry afterward.",
       "why_included": "The single most useful program we know of for anticipatory grief. It gives families language for conversations they are dreading.",
-      "content_notes": ["medical and hospital scenes", "on-screen death"],
-      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/"
+      "content_notes": [
+        "medical and hospital scenes",
+        "on-screen death"
+      ],
+      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/",
+      "watch": [
+        {
+          "label": "pbs.org/frontline",
+          "url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/"
+        },
+        {
+          "label": "FRONTLINE on YouTube",
+          "url": "https://www.youtube.com/@frontline"
+        }
+      ],
+      "watch_note": ""
+    },
+    {
+      "id": "ev-death-is-our-business",
+      "title": "Death Is Our Business (FRONTLINE)",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2021,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Free in full on pbs.org/frontline and the FRONTLINE YouTube channel.",
+      "runtime_min": 32,
+      "audience": "adults",
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "At Black-owned funeral homes in New Orleans, COVID-19 reshaped the grieving process, and the funeral directors carried a city's losses.",
+      "why_included": "A short, true account of the people who hold other people's grief for a living, and what happens when there is too much of it.",
+      "content_notes": [
+        "on-screen death",
+        "medical and hospital scenes",
+        "religious ritual depicted"
+      ],
+      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/death-is-our-business/",
+      "watch": [
+        {
+          "label": "pbs.org/frontline",
+          "url": "https://www.pbs.org/wgbh/frontline/documentary/death-is-our-business/"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-caring-for-mom-and-dad",
@@ -51,11 +115,19 @@
       "availability": "Periodically rebroadcast by PBS member stations.",
       "runtime_min": 56,
       "audience": "family",
-      "themes": ["Anticipatory grief and caregiving", "Grief in later life"],
+      "themes": [
+        "Anticipatory grief and caregiving",
+        "Grief in later life"
+      ],
       "synopsis": "A look at the millions of adults caring for aging parents, the strain it places on them, and the grief that begins long before a death.",
       "why_included": "Names anticipatory grief directly and treats exhausted caregivers as people worth caring for.",
-      "content_notes": ["dementia and cognitive decline", "medical and hospital scenes"],
-      "source_url": "https://www.pbs.org/"
+      "content_notes": [
+        "dementia and cognitive decline",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-alzheimers-every-minute",
@@ -69,11 +141,18 @@
       "availability": "Rebroadcast by PBS member stations, often around awareness months.",
       "runtime_min": 56,
       "audience": "teens-and-up",
-      "themes": ["Dementia and the long goodbye", "Anticipatory grief and caregiving"],
+      "themes": [
+        "Dementia and the long goodbye",
+        "Anticipatory grief and caregiving"
+      ],
       "synopsis": "A documentary on the scale of Alzheimer's disease in the United States, told through families living inside the long goodbye.",
       "why_included": "For families grieving a person who is still here. The 'ambiguous loss' of dementia rarely gets named on television.",
-      "content_notes": ["dementia and cognitive decline"],
-      "source_url": "https://www.pbs.org/"
+      "content_notes": [
+        "dementia and cognitive decline"
+      ],
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-genius-of-marian",
@@ -87,11 +166,24 @@
       "availability": "A POV season entry; POV reruns on PBS member stations.",
       "runtime_min": 85,
       "audience": "teens-and-up",
-      "themes": ["Dementia and the long goodbye", "Loss of a parent", "Memory, legacy and remembrance"],
+      "themes": [
+        "Dementia and the long goodbye",
+        "Loss of a parent",
+        "Memory, legacy and remembrance"
+      ],
       "synopsis": "A son films his mother as early-onset Alzheimer's takes hold, while she tries to finish a book about her own mother, a painter.",
       "why_included": "A first-person family record of losing someone by degrees, made with unusual tenderness.",
-      "content_notes": ["dementia and cognitive decline"],
-      "source_url": "https://www.pbs.org/pov/"
+      "content_notes": [
+        "dementia and cognitive decline"
+      ],
+      "source_url": "https://www.pbs.org/pov/",
+      "watch": [
+        {
+          "label": "pbs.org POV",
+          "url": "https://www.pbs.org/pov/"
+        }
+      ],
+      "watch_note": "passport"
     },
     {
       "id": "ev-call-the-midwife",
@@ -105,11 +197,21 @@
       "availability": "Runs on PBS member stations; check your local schedule for the current series and repeats.",
       "runtime_min": 60,
       "audience": "teens-and-up",
-      "themes": ["Pregnancy and infant loss", "Loss of a child", "Rebuilding and finding meaning"],
+      "themes": [
+        "Pregnancy and infant loss",
+        "Loss of a child",
+        "Rebuilding and finding meaning"
+      ],
       "synopsis": "Nurse-midwives in London's East End meet families at the edges of birth and death across two decades of post-war change.",
       "why_included": "One of the few long-running dramas that lets a loss sit unresolved for a whole episode, particularly around stillbirth and infant death.",
-      "content_notes": ["death of a child", "medical and hospital scenes", "religious ritual depicted"],
-      "source_url": "https://www.pbs.org/show/call-midwife/"
+      "content_notes": [
+        "death of a child",
+        "medical and hospital scenes",
+        "religious ritual depicted"
+      ],
+      "source_url": "https://www.pbs.org/show/call-midwife/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-last-tango",
@@ -123,11 +225,19 @@
       "availability": "Aired on PBS member stations; repeats vary by market.",
       "runtime_min": 60,
       "audience": "adults",
-      "themes": ["Loss of a spouse or partner", "Grief in later life", "Rebuilding and finding meaning"],
+      "themes": [
+        "Loss of a spouse or partner",
+        "Grief in later life",
+        "Rebuilding and finding meaning"
+      ],
       "synopsis": "Two widowed people in their seventies reconnect sixty years after they first knew each other, and their grown families have to make room for it.",
       "why_included": "Treats late-life widowhood as the start of something rather than only an ending, without pretending the grief is finished.",
-      "content_notes": ["sudden or accidental death"],
-      "source_url": "https://www.pbs.org/"
+      "content_notes": [
+        "sudden or accidental death"
+      ],
+      "source_url": "https://www.pbs.org/",
+      "watch": [],
+      "watch_note": "passport"
     },
     {
       "id": "ev-stories-from-the-stage",
@@ -141,11 +251,29 @@
       "availability": "World Channel is a free subchannel carried by most public television stations.",
       "runtime_min": 27,
       "audience": "teens-and-up",
-      "themes": ["Collective and community grief", "Memory, legacy and remembrance", "Rebuilding and finding meaning"],
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance",
+        "Rebuilding and finding meaning"
+      ],
       "synopsis": "Ordinary people tell true stories from their own lives in front of a live audience. Episodes regularly circle loss, caregiving and remembrance.",
       "why_included": "Short, first-person and true. A good entry point for someone who cannot sit with a feature-length film yet.",
-      "content_notes": ["sudden or accidental death", "suicide loss"],
-      "source_url": "https://worldchannel.org/show/stories-from-stage/"
+      "content_notes": [
+        "sudden or accidental death",
+        "suicide loss"
+      ],
+      "source_url": "https://worldchannel.org/show/stories-from-stage/",
+      "watch": [
+        {
+          "label": "worldchannel.org",
+          "url": "https://worldchannel.org/show/stories-from-stage/"
+        },
+        {
+          "label": "PBS app",
+          "url": "https://www.pbs.org/show/stories-stage/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-america-reframed",
@@ -159,11 +287,29 @@
       "availability": "World Channel, a free over-the-air public television subchannel.",
       "runtime_min": 60,
       "audience": "adults",
-      "themes": ["Collective and community grief", "Overdose loss", "Rebuilding and finding meaning"],
+      "themes": [
+        "Collective and community grief",
+        "Overdose loss",
+        "Rebuilding and finding meaning"
+      ],
       "synopsis": "An independent documentary series on American life. Several seasons include films on overdose loss, caregiving, hospice work and community mourning.",
       "why_included": "Reliably returns to grief that communities carry together, not only grief inside one household.",
-      "content_notes": ["overdose loss", "medical and hospital scenes"],
-      "source_url": "https://worldchannel.org/show/america-reframed/"
+      "content_notes": [
+        "overdose loss",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://worldchannel.org/show/america-reframed/",
+      "watch": [
+        {
+          "label": "worldchannel.org",
+          "url": "https://worldchannel.org/show/america-reframed/"
+        },
+        {
+          "label": "Plex (free)",
+          "url": "https://watch.plex.tv/show/america-reframed"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-independent-lens",
@@ -177,11 +323,23 @@
       "availability": "Weekly on PBS member stations; episode subjects change each week.",
       "runtime_min": 60,
       "audience": "adults",
-      "themes": ["Collective and community grief", "Memory, legacy and remembrance"],
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance"
+      ],
       "synopsis": "PBS's independent documentary showcase. Look for episodes on hospice work, caregiving, memorial-making and families after a loss.",
       "why_included": "An anthology worth watching the listings for. Our weekly feed flags the specific episodes that fit.",
-      "content_notes": ["medical and hospital scenes"],
-      "source_url": "https://www.pbs.org/independentlens/"
+      "content_notes": [
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/independentlens/",
+      "watch": [
+        {
+          "label": "pbs.org",
+          "url": "https://www.pbs.org/independentlens/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-pov",
@@ -195,11 +353,25 @@
       "availability": "Seasonal on PBS member stations. Many international films, English subtitled.",
       "runtime_min": 90,
       "audience": "adults",
-      "themes": ["Memory, legacy and remembrance", "Loss of a parent", "Collective and community grief"],
+      "themes": [
+        "Memory, legacy and remembrance",
+        "Loss of a parent",
+        "Collective and community grief"
+      ],
       "synopsis": "Television's longest-running independent documentary series, including international work presented with English subtitles.",
       "why_included": "The most consistent source of first-person films about loss available free over the air.",
-      "content_notes": ["on-screen death", "medical and hospital scenes"],
-      "source_url": "https://www.pbs.org/pov/"
+      "content_notes": [
+        "on-screen death",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/pov/",
+      "watch": [
+        {
+          "label": "pbs.org/pov",
+          "url": "https://www.pbs.org/pov/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-finding-your-roots",
@@ -213,11 +385,21 @@
       "availability": "Runs in season on PBS member stations with frequent repeats.",
       "runtime_min": 60,
       "audience": "family",
-      "themes": ["Memory, legacy and remembrance", "Loss of a parent"],
+      "themes": [
+        "Memory, legacy and remembrance",
+        "Loss of a parent"
+      ],
       "synopsis": "Guests learn the histories of ancestors they never met, and often meet their own grief partway through.",
       "why_included": "Gentle, often hopeful, and good company for anyone whose grief has turned toward legacy and family memory.",
       "content_notes": [],
-      "source_url": "https://www.pbs.org/weta/finding-your-roots/"
+      "source_url": "https://www.pbs.org/weta/finding-your-roots/",
+      "watch": [
+        {
+          "label": "pbs.org",
+          "url": "https://www.pbs.org/weta/finding-your-roots/"
+        }
+      ],
+      "watch_note": "latest"
     },
     {
       "id": "ev-sesame-mr-hooper",
@@ -231,11 +413,21 @@
       "availability": "A landmark episode, periodically revisited by PBS and widely used by child-bereavement programs.",
       "runtime_min": 10,
       "audience": "family",
-      "themes": ["Children and teens grieving", "Loss of a parent"],
+      "themes": [
+        "Children and teens grieving",
+        "Loss of a parent"
+      ],
       "synopsis": "After the death of actor Will Lee, the program told children plainly that Mr. Hooper was not coming back, and let Big Bird be sad about it.",
       "why_included": "Still the clearest model we have for telling a child the truth about death without softening it into confusion.",
       "content_notes": [],
-      "source_url": "https://www.sesameworkshop.org/"
+      "source_url": "https://www.sesameworkshop.org/",
+      "watch": [
+        {
+          "label": "Sesame Street on YouTube",
+          "url": "https://www.youtube.com/@SesameStreet"
+        }
+      ],
+      "watch_note": ""
     },
     {
       "id": "ev-mister-rogers-death",
@@ -249,11 +441,23 @@
       "availability": "Classic episodes return to PBS and public television schedules; your local station can confirm.",
       "runtime_min": 28,
       "audience": "family",
-      "themes": ["Children and teens grieving", "Pet loss"],
+      "themes": [
+        "Children and teens grieving",
+        "Pet loss"
+      ],
       "synopsis": "Fred Rogers addressed the death of a pet goldfish, and later death more broadly, in his ordinary unhurried register.",
       "why_included": "Written for frightened children and, as many bereaved adults discover, for them too.",
-      "content_notes": ["pet loss"],
-      "source_url": "https://www.misterrogers.org/"
+      "content_notes": [
+        "pet loss"
+      ],
+      "source_url": "https://www.misterrogers.org/",
+      "watch": [
+        {
+          "label": "Mister Rogers on YouTube",
+          "url": "https://www.youtube.com/@misterrogers"
+        }
+      ],
+      "watch_note": ""
     }
   ]
 }

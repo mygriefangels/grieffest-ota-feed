@@ -48,6 +48,10 @@ VARIANTS = [
      "The feed URL is deliberately broken here, so you can see the evergreen fallback "
      "a visitor would get during an outage.",
      '{ feedUrl: "https://feed.unreachable.invalid/listings.json", timeoutMs: 1500 }'),
+    ("preview-library.html", "library mode, no feed configured",
+     "No feedUrl at all. This is exactly what a visitor sees if you paste the widget "
+     "and never connect the GitHub feed.",
+     '{}'),
 ]
 
 

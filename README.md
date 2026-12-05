@@ -86,7 +86,8 @@ Three reasons, all of them practical:
 | `embed/widget.template.html` | The widget source. Edit this, not the built file. |
 | `data/i18n.json` | Every translated string, in six languages. |
 | `data/curation-rules.json` | Networks, inclusion signals, hard exclusions, thresholds. |
-| `data/evergreen.json` | Human-reviewed standing library. The safety net. |
+| `data/evergreen.json` | Human-reviewed standing library, with verified free-to-watch links. |
+| `OUTREACH-PBS.md` | Draft request for a PBS TVSS API key, the route to real weekly listings. |
 | `data/editorial-picks.json` | Optional hand-picked additions. Empty by default. |
 | `docs/feed/listings.json` | The published feed. Written by the workflow, served by Pages. |
 | `docs/feed/review-queue.json` | Borderline titles held back for a human. |

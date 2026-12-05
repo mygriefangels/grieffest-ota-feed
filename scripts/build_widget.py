@@ -28,7 +28,8 @@ DATA = os.path.join(ROOT, "data")
 
 # Fields the widget actually reads. Everything else stays out of the payload.
 EVERGREEN_FIELDS = ("id", "title", "kind", "priority_tier", "network", "audience",
-                    "themes", "content_notes", "source_url", "runtime_min", "year")
+                    "themes", "content_notes", "source_url", "runtime_min", "year",
+                    "watch", "watch_note")
 
 
 def load(name):
