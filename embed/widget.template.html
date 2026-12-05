@@ -535,12 +535,12 @@
 
     root.appendChild(buildLangBar());
 
+    var h2 = el("h2", { id: "gfota-h",
+                        text: CONFIG.heading || t(FEED_CONFIGURED ? "heading" : "headingLibrary") });
+    var sub = el("p", { cls: "gfota-sub",
+                        text: CONFIG.subheading || t(FEED_CONFIGURED ? "subheading" : "subheadingLibrary") });
     var head = el("div", { cls: "gfota-head" }, [
-      el("p", { cls: "gfota-kicker", text: t("kicker") }),
-      el("h2", { id: "gfota-h",
-                 text: CONFIG.heading || t(FEED_CONFIGURED ? "heading" : "headingLibrary") }),
-      el("p", { cls: "gfota-sub",
-                text: CONFIG.subheading || t(FEED_CONFIGURED ? "subheading" : "subheadingLibrary") })
+      el("p", { cls: "gfota-kicker", text: t("kicker") }), h2, sub
     ]);
     var week = el("p", { cls: "gfota-week", text: t("loading") });
     head.appendChild(week);
@@ -606,6 +606,7 @@
     mount.appendChild(root);
     state.nodes = {
       root: root, week: week, notice: notice, engnote: engnote, status: status,
+      h2: h2, sub: sub,
       filters: filters, grid: grid, empty: empty, buttons: buttons, more: more,
       disclaimer: disclaimerP, credit: foot.lastChild, select: root.querySelector("select")
     };
@@ -665,16 +666,21 @@
     state.nodes.buttons.forEach(function (b) {
       if (b.dataset.gfFilter === "week") weekButton = b;
     });
-    if (!weekButton) {
+
+    /* A week with nothing in it is not a fault and must not look like one. The
+       widget drops the weekly framing entirely and presents the standing
+       library, which is accurate: there is nothing on this week that qualifies. */
+    var asLibrary = !weekly.length;
+    state.nodes.h2.textContent =
+      CONFIG.heading || t(asLibrary ? "headingLibrary" : "heading");
+    state.nodes.sub.textContent =
+      CONFIG.subheading || t(asLibrary ? "subheadingLibrary" : "subheading");
+
+    if (weekButton) weekButton.hidden = asLibrary;
+    if (asLibrary) {
       state.filter = "anytime";
-    } else if (!weekly.length) {
-      state.filter = "anytime";
-      weekButton.disabled = true;
-      weekButton.setAttribute("aria-disabled", "true");
-    } else {
-      if (state.filter === "anytime" && state.source !== "evergreen") state.filter = "week";
-      weekButton.disabled = false;
-      weekButton.removeAttribute("aria-disabled");
+    } else if (state.filter === "anytime" && state.source !== "evergreen") {
+      state.filter = "week";
     }
     applyFilter();
   }
