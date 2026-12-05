@@ -1,4 +1,67 @@
 {
-  "generated_at": "2026-12-04T21:09:56+00:00",
-  "items": []
+  "generated_at": "2026-12-05T14:33:35+00:00",
+  "items": [
+    {
+      "id": "wk-bb98d5c7de",
+      "title": "CBS Mornings",
+      "episode_title": "Shannon Abloh, Lamorne Morris",
+      "kind": "news-magazine-segment",
+      "priority_tier": 1,
+      "network": "CBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-10",
+          "time": "07:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 120,
+      "year": 2021,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Loss of a spouse or partner"
+      ],
+      "synopsis": "Co-hostGayle King talks with Shannon Abloh , widow of Virgil Abloh. Lamorne Morris , voice of GARFIELD.",
+      "why_included": "Selected because this episode deals with widow.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/642/1605874.jpg",
+      "source_url": "https://www.tvmaze.com/shows/66084/cbs-mornings",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.55
+    },
+    {
+      "id": "wk-4d32890a2d",
+      "title": "GMA3",
+      "episode_title": "Danica McKellar, Fergus Farrell, David Austin, Andy Morahan, Tom Hiddleston, Hayley Atwell",
+      "kind": "news-magazine-segment",
+      "priority_tier": 1,
+      "network": "ABC",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-10",
+          "time": "13:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 2020,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Actress Danica McKellar (\"The Christmas Yes List\" and \"The Greatest Christmas Gift\"); spinal cord injury survivor Fergus Farrell ; directors David Austin and Andy Morahan (\"George Michael: The Faith Tour\"); actors Tom Hiddleston and Hayley Atwell (\"Avengers: Doomsday\"); Deals & Steals with ABC e-commerce editor Tory Johnson .",
+      "why_included": "Selected because this episode deals with als and survivor.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/586/1465552.jpg",
+      "source_url": "https://www.tvmaze.com/shows/72930/gma3",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.62
+    }
+  ]
 }
