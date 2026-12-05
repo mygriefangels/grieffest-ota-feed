@@ -1,0 +1,107 @@
+name: Weekly OTA grief-viewing curation
+
+# Runs itself. Nobody has to remember anything.
+on:
+  schedule:
+    # Sundays at 09:23 UTC (about 4:23 a.m. Eastern). Off the hour on purpose:
+    # GitHub's shared scheduler is congested at :00 and delays runs.
+    - cron: "23 9 * * 0"
+    # Optional mid-week accuracy pass. Delete this line to run weekly only.
+    - cron: "23 9 * * 3"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why are you running this by hand?"
+        required: false
+        default: "manual refresh"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: curation
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the weekly feed
+        id: build
+        run: python scripts/build_feed.py
+
+      - name: Validate the feed before it is allowed to go live
+        run: python scripts/validate_feed.py
+
+      - name: Commit the refreshed feed
+        id: commit
+        run: |
+          git config user.name  "GriefFest Curation Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/feed/listings.json docs/feed/review-queue.json
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed this week."
+          else
+            git commit -m "Weekly curation: refresh free over-the-air grief viewing feed"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a review issue for borderline titles
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(python -c "import json;print(len(json.load(open('docs/feed/review-queue.json'))['items']))")
+          if [ "$COUNT" -gt 0 ]; then
+            python - <<'PY' > /tmp/body.md
+          import json
+          q = json.load(open("docs/feed/review-queue.json"))
+          print("These titles passed every exclusion test but scored below the auto-publish")
+          print("threshold, so they were **not** published. Review and either add a strong one to")
+          print("`data/editorial-picks.json`, or add a weak one to the title blocklist.\n")
+          for i in q["items"][:40]:
+              print("- **%s** %s - %s (%s, confidence %.2f)" % (
+                  i["title"],
+                  ("- " + i["episode_title"]) if i.get("episode_title") else "",
+                  i.get("network", "?"), i.get("kind", "?"), i.get("confidence", 0)))
+              if i.get("synopsis"):
+                  print("  > %s" % i["synopsis"][:240])
+          PY
+            gh issue create \
+              --title "Curation review queue: $COUNT borderline title(s)" \
+              --body-file /tmp/body.md \
+              --label "curation-review" || echo "Issue creation skipped (label may not exist yet)."
+          else
+            echo "Review queue is empty. Nothing for a human to do."
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          f = json.load(open("docs/feed/listings.json"))
+          c = f["counts"]
+          print("## %s" % f["week_label"])
+          print("")
+          print("| Metric | Value |")
+          print("| --- | --- |")
+          print("| Upstream schedule reachable | %s |" % ("yes" if f["upstream_ok"] else "NO - evergreen fallback in use"))
+          print("| Published this week | %s |" % c["weekly"])
+          print("| Documentaries / true stories | %s |" % c["documentary_or_true_story"])
+          print("| Held for human review | %s |" % c["review_queue"])
+          print("| Evergreen safety net | %s |" % c["evergreen"])
+          PY

@@ -1,0 +1,38 @@
+{
+  "schema": "grieffest-editorial-picks/v1",
+  "how_to_use": "Optional. Leave 'items' as an empty list and the pipeline runs fully unattended. To hand-pick up to three programs for a given week, copy the object in 'example_entry_do_not_publish' into 'items' and edit it. Anything in 'items' is treated as human-reviewed: it publishes ahead of the automated results and skips keyword scoring, but it is still checked by scripts/validate_feed.py against every exclusion rule. Clear out entries once their week has passed.",
+  "items": [],
+  "example_entry_do_not_publish": {
+    "id": "ed-EXAMPLE-delete-me",
+    "title": "Independent Lens: A Place to Put It Down",
+    "episode_title": "",
+    "kind": "documentary",
+    "priority_tier": 1,
+    "network": "PBS",
+    "network_note": "Free over-the-air. Channel number varies by market.",
+    "airs": [
+      {
+        "date": "2026-12-08",
+        "time": "22:00",
+        "tz": "local station time"
+      }
+    ],
+    "runtime_min": 60,
+    "year": 2026,
+    "country": "United States",
+    "language": "English",
+    "audience": "adults",
+    "themes": [
+      "Collective and community grief",
+      "Rebuilding and finding meaning"
+    ],
+    "synopsis": "Replace this example with a real hand-picked program, or empty the items array entirely. It is here so the shape of an editorial entry is obvious.",
+    "why_included": "Example shape only. Copy this object into 'items' and edit it.",
+    "content_notes": [
+      "medical and hospital scenes"
+    ],
+    "image": "",
+    "source_url": "https://www.pbs.org/independentlens/",
+    "source_credit": "GriefFest editorial"
+  }
+}

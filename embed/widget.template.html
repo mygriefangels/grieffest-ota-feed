@@ -1,0 +1,825 @@
+<!-- ===================================================================== -->
+<!--  GRIEF ON FREE TV THIS WEEK                                             -->
+<!--  A weekly list of free over-the-air films and programs about grief     -->
+<!--  A free service of Grief Fest: The Grief Film Festival                 -->
+<!--  MyGriefAngels.org  |  GriefFest.com                                   -->
+<!--                                                                        -->
+<!--  Available in English, Espanol, Francais, Portugues, 中文 and हिन्दी.      -->
+<!--                                                                        -->
+<!--  Paste this whole block into ONE Hostinger "Embed code" element.       -->
+<!--  No build step, no dependencies, no cookies, no third-party requests.  -->
+<!--  The ONLY line you may want to change is FEED_URL, just below.         -->
+<!--                                                                        -->
+<!--  Generated from embed/widget.template.html by scripts/build_widget.py. -->
+<!--  Edit the template and the data files, then re-run that script.        -->
+<!-- ===================================================================== -->
+<div id="gfota-root"></div>
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /*  1. CONFIGURATION - the only part you are likely to edit            */
+  /* ------------------------------------------------------------------ */
+  var CONFIG = (window.GFOTA_CONFIG || {});
+
+  /* Set feedUrl and the widget shows this week's broadcasts. Leave it unset and
+     the widget runs in library mode: the curated standing library, presented as
+     the whole point rather than as a failure. Paste it today, connect the feed
+     whenever you are ready. */
+  var FEED_CONFIGURED = !!(CONFIG.feedUrl && String(CONFIG.feedUrl).trim());
+  var FEED_URL = FEED_CONFIGURED ? String(CONFIG.feedUrl).trim() : "";
+
+  var FETCH_TIMEOUT_MS = CONFIG.timeoutMs || 7000;
+  var CACHE_KEY        = "gfota.feed.v1";
+  var LANG_KEY         = "gfota.lang.v1";
+  var CACHE_MAX_AGE_MS = 21 * 24 * 60 * 60 * 1000;   /* 21 days */
+  var CHANNEL_FINDER   = "https://www.fcc.gov/media/engineering/dtvmaps";
+
+  /* Cards shown before the "show more" button. Keeps the embed a predictable
+     height, which matters because Hostinger's embed element is fixed-height. */
+  var PAGE_SIZE = Number(CONFIG.pageSize) > 0 ? Number(CONFIG.pageSize)
+                : (window.innerWidth && window.innerWidth < 640 ? 3 : 6);
+
+  /* ------------------------------------------------------------------ */
+  /*  2. TRANSLATIONS                                                    */
+  /*  Interface, themes, content notes, the disclaimer, the crisis note  */
+  /*  and the whole evergreen library, in six languages. Everything is   */
+  /*  embedded, so a visitor who has chosen Hindi still reads Hindi when */
+  /*  the feed is unreachable.                                           */
+  /* ------------------------------------------------------------------ */
+  var I18N = /*{{I18N}}*/;
+
+  /* ------------------------------------------------------------------ */
+  /*  3. EVERGREEN FALLBACK                                              */
+  /*  Shown whenever the weekly feed cannot be reached. Compiled into    */
+  /*  the page, so the widget can never be blank.                        */
+  /* ------------------------------------------------------------------ */
+  var EVERGREEN = /*{{EVERGREEN}}*/;
+
+  /* ------------------------------------------------------------------ */
+  /*  4. LANGUAGE                                                        */
+  /* ------------------------------------------------------------------ */
+  var SUPPORTED = I18N.languages.map(function (l) { return l.code; });
+  var LANG = "en";
+
+  function detectLang() {
+    if (CONFIG.lang && SUPPORTED.indexOf(CONFIG.lang) > -1) return CONFIG.lang;
+    try {
+      var saved = window.localStorage.getItem(LANG_KEY);
+      if (saved && SUPPORTED.indexOf(saved) > -1) return saved;
+    } catch (e) { /* storage disabled */ }
+    var tags = [];
+    if (window.navigator) {
+      if (navigator.languages && navigator.languages.length) {
+        tags = [].slice.call(navigator.languages);
+      } else if (navigator.language) {
+        tags = [navigator.language];
+      }
+    }
+    for (var i = 0; i < tags.length; i++) {
+      var base = String(tags[i]).toLowerCase().split("-")[0];
+      if (base === "pt" || base === "zh") { if (SUPPORTED.indexOf(base) > -1) return base; }
+      if (SUPPORTED.indexOf(base) > -1) return base;
+    }
+    return "en";
+  }
+
+  function rememberLang(code) {
+    try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
+  }
+
+  /* String lookup. Falls back to English for anything a pack is missing,
+     so a half-finished translation degrades instead of showing a blank. */
+  function t(key, vars) {
+    var pack = I18N.ui[LANG] || I18N.ui.en;
+    var out = pack[key];
+    if (out === undefined || out === null || out === "") out = I18N.ui.en[key];
+    if (out === undefined || out === null) return "";
+    out = String(out);
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) {
+          out = out.split("{" + k + "}").join(String(vars[k]));
+        }
+      }
+    }
+    return out;
+  }
+
+  function tTerm(group, value) {
+    var table = (I18N[group] || {})[LANG] || {};
+    return table[value] || value;
+  }
+
+  function evergreenText(id, field) {
+    var pack = (I18N.evergreen || {})[LANG] || {};
+    var en = (I18N.evergreen || {}).en || {};
+    var row = pack[id] || en[id];
+    return (row && row[field]) || (en[id] && en[id][field]) || "";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  5. STYLES - injected from script so a builder that strips <style>  */
+  /*     tags cannot break the widget. Everything is namespaced .gfota   */
+  /*     and all custom properties are scoped to the widget root, so     */
+  /*     nothing leaks into or out of your Hostinger theme.              */
+  /* ------------------------------------------------------------------ */
+  var CSS = [
+    '.gfota{--gf-bg:#FDFBF8;--gf-card:#FFFFFF;--gf-ink:#26222B;--gf-soft:#55505C;',
+    '--gf-rule:#E2DAD2;--gf-accent:#3D5A6C;--gf-accent-ink:#FFFFFF;--gf-chip:#EDE7E0;',
+    '--gf-chip-ink:#4A4350;--gf-t1:#2F4A3A;--gf-t2:#5B4A6B;--gf-focus:#1F2B33;',
+    '--gf-radius:14px;',
+    'all:initial;display:block;box-sizing:border-box;width:100%;',
+    'font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,',
+    '"Helvetica Neue","Noto Sans","Noto Sans Devanagari","Noto Sans SC",',
+    '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;',
+    'font-size:16px;line-height:1.6;color:var(--gf-ink);background:var(--gf-bg);',
+    'padding:22px 20px 24px;border-radius:var(--gf-radius);-webkit-font-smoothing:antialiased;}',
+    '.gfota[lang="zh"]{line-height:1.8;}',
+    '.gfota[lang="hi"]{line-height:1.75;}',
+    '.gfota *,.gfota *::before,.gfota *::after{box-sizing:border-box;}',
+    /* :where() holds the reset at zero specificity so the component rules
+       below actually win. A plain ".gfota p" selector would beat ".gfota-syn". */
+    '.gfota :where(p,h2,h3,ul,li,figure,details,summary,button,a,select,label){margin:0;padding:0;}',
+    '.gfota :where(ul){list-style:none;}',
+    '.gfota :focus-visible{outline:3px solid var(--gf-focus);outline-offset:2px;border-radius:6px;}',
+
+    '.gfota-langbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;',
+    'margin:0 0 14px;flex-wrap:wrap;}',
+    '.gfota-langbar label{font-size:.8rem;font-weight:600;color:var(--gf-soft);}',
+    '.gfota-langbar select{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;',
+    'color:var(--gf-chip-ink);background:var(--gf-card);border:1px solid var(--gf-rule);',
+    'border-radius:999px;padding:7px 32px 7px 14px;line-height:1.3;',
+    'appearance:none;-webkit-appearance:none;-moz-appearance:none;',
+    "background-image:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%234A4350' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E\");",
+    'background-repeat:no-repeat;background-position:right 12px center;background-size:10px 7px;}',
+    '.gfota-langbar select:hover{border-color:var(--gf-accent);}',
+
+    '.gfota-head{max-width:68ch;margin:0 auto 20px;text-align:center;}',
+    '.gfota-kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;',
+    'color:var(--gf-soft);font-weight:600;margin-bottom:8px;}',
+    '.gfota[lang="zh"] .gfota-kicker,.gfota[lang="hi"] .gfota-kicker{letter-spacing:.06em;}',
+    '.gfota-head h2{font-size:clamp(1.45rem,4.2vw,2rem);line-height:1.25;font-weight:650;',
+    'letter-spacing:-.012em;color:var(--gf-ink);}',
+    '.gfota[lang="zh"] .gfota-head h2,.gfota[lang="hi"] .gfota-head h2{letter-spacing:0;line-height:1.4;}',
+    '.gfota-sub{margin-top:10px;color:var(--gf-soft);font-size:1rem;}',
+    '.gfota-week{margin-top:12px;display:inline-block;background:var(--gf-chip);',
+    'color:var(--gf-chip-ink);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600;}',
+
+    '.gfota-status{max-width:68ch;margin:0 auto 14px;text-align:center;font-size:.9rem;',
+    'color:var(--gf-soft);min-height:1.4em;}',
+    '.gfota-notice{max-width:68ch;margin:0 auto 18px;background:#F6F0E8;border:1px solid var(--gf-rule);',
+    'border-left:4px solid var(--gf-accent);border-radius:10px;padding:12px 16px;',
+    'font-size:.9rem;color:var(--gf-chip-ink);text-align:left;}',
+    '.gfota-engnote{max-width:68ch;margin:0 auto 16px;text-align:center;font-size:.82rem;',
+    'color:var(--gf-soft);font-style:italic;}',
+
+    '.gfota-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 22px;}',
+    '.gfota-filters button{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;',
+    'border:1px solid var(--gf-rule);background:var(--gf-card);color:var(--gf-chip-ink);',
+    'border-radius:999px;padding:8px 15px;transition:background .15s ease,color .15s ease,border-color .15s ease;}',
+    '.gfota-filters button:hover{border-color:var(--gf-accent);color:var(--gf-accent);}',
+    '.gfota-filters button[aria-pressed="true"]{background:var(--gf-accent);',
+    'color:var(--gf-accent-ink);border-color:var(--gf-accent);}',
+    '.gfota-filters button[disabled]{opacity:.5;cursor:not-allowed;}',
+    '.gfota-filters button[disabled]:hover{border-color:var(--gf-rule);color:var(--gf-chip-ink);}',
+
+    '.gfota-grid{display:grid;gap:18px;grid-template-columns:1fr;max-width:1180px;margin:0 auto;}',
+    '@media (min-width:640px){.gfota-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}',
+    '@media (min-width:1024px){.gfota-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}',
+
+    '.gfota-card{height:100%;display:flex;flex-direction:column;background:var(--gf-card);',
+    'border:1px solid var(--gf-rule);border-radius:var(--gf-radius);padding:20px;',
+    'box-shadow:0 1px 2px rgba(38,34,43,.05);transition:box-shadow .18s ease,transform .18s ease;}',
+    '.gfota-card:hover{box-shadow:0 6px 18px rgba(38,34,43,.09);transform:translateY(-2px);}',
+    '.gfota-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}',
+    '.gfota-badge{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;',
+    'color:#fff;border-radius:999px;padding:4px 10px;}',
+    '.gfota[lang="zh"] .gfota-badge,.gfota[lang="hi"] .gfota-badge{letter-spacing:0;font-size:.72rem;}',
+    '.gfota-badge.t1{background:var(--gf-t1);}.gfota-badge.t2{background:var(--gf-t2);}',
+    '.gfota-badge.ed{background:var(--gf-accent);}',
+    '.gfota-card h3{font-size:1.12rem;line-height:1.35;font-weight:650;letter-spacing:-.008em;}',
+    '.gfota-ep{display:block;font-size:.95rem;font-weight:500;color:var(--gf-soft);margin-top:3px;}',
+    '.gfota-meta{margin-top:9px;font-size:.84rem;color:var(--gf-soft);display:flex;',
+    'flex-wrap:wrap;gap:4px 8px;align-items:center;}',
+    '.gfota-meta .net{font-weight:700;color:var(--gf-accent);}',
+    '.gfota-meta .sep{opacity:.5;}',
+    '.gfota-syn{margin-top:12px;font-size:.93rem;color:var(--gf-ink);}',
+    '.gfota-why{margin-top:10px;font-size:.88rem;color:var(--gf-soft);font-style:italic;',
+    'border-left:3px solid var(--gf-rule);padding-left:11px;}',
+    '.gfota[lang="zh"] .gfota-why,.gfota[lang="hi"] .gfota-why{font-style:normal;}',
+    '.gfota-themes{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}',
+    '.gfota-themes li{background:var(--gf-chip);color:var(--gf-chip-ink);border-radius:7px;',
+    'padding:3px 9px;font-size:.74rem;font-weight:600;}',
+    '.gfota-foot-row{margin-top:auto;padding-top:14px;}',
+    '.gfota-notes{margin-top:14px;border-top:1px dashed var(--gf-rule);padding-top:11px;}',
+    '.gfota-notes summary{cursor:pointer;font-size:.82rem;font-weight:650;color:var(--gf-soft);',
+    'list-style:none;display:flex;align-items:center;gap:7px;}',
+    '.gfota-notes summary::-webkit-details-marker{display:none;}',
+    '.gfota-notes summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;',
+    'border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s ease;flex:none;}',
+    '.gfota-notes[open] summary::before{transform:rotate(90deg);}',
+    '.gfota-notes ul{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;}',
+    '.gfota-notes li{background:#F3EDE6;color:var(--gf-chip-ink);border:1px solid var(--gf-rule);',
+    'border-radius:7px;padding:3px 9px;font-size:.74rem;}',
+    '.gfota-aud{display:inline-block;margin-top:12px;font-size:.74rem;font-weight:700;',
+    'letter-spacing:.05em;text-transform:uppercase;color:var(--gf-chip-ink);',
+    'background:var(--gf-chip);border-radius:7px;padding:4px 9px;}',
+    '.gfota[lang="zh"] .gfota-aud,.gfota[lang="hi"] .gfota-aud{letter-spacing:0;text-transform:none;}',
+    '.gfota-link{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:650;',
+    'color:var(--gf-accent);text-decoration:underline;text-underline-offset:3px;}',
+    '.gfota-link:hover{color:var(--gf-focus);}',
+
+    '.gfota-more{display:block;margin:22px auto 0;font:inherit;font-size:.9rem;font-weight:650;',
+    'cursor:pointer;background:var(--gf-card);color:var(--gf-accent);border:1px solid var(--gf-accent);',
+    'border-radius:999px;padding:11px 26px;transition:background .15s ease,color .15s ease;}',
+    '.gfota-more:hover{background:var(--gf-accent);color:var(--gf-accent-ink);}',
+    '.gfota-empty{max-width:60ch;margin:26px auto;text-align:center;color:var(--gf-soft);',
+    'background:var(--gf-card);border:1px dashed var(--gf-rule);border-radius:var(--gf-radius);padding:26px 20px;}',
+
+    '.gfota-foot{max-width:72ch;margin:30px auto 0;padding-top:20px;border-top:1px solid var(--gf-rule);',
+    'font-size:.8rem;line-height:1.65;color:var(--gf-soft);}',
+    '.gfota-foot h3{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;',
+    'font-weight:700;color:var(--gf-chip-ink);margin-bottom:7px;}',
+    '.gfota[lang="zh"] .gfota-foot h3,.gfota[lang="hi"] .gfota-foot h3{letter-spacing:0;text-transform:none;font-size:.85rem;}',
+    '.gfota-foot p+p{margin-top:11px;}',
+    '.gfota-foot a{color:var(--gf-accent);text-decoration:underline;text-underline-offset:2px;}',
+    '.gfota-support{margin-top:14px;background:#F6F0E8;border-radius:10px;padding:12px 15px;',
+    'color:var(--gf-chip-ink);}',
+
+    '.gfota-skel{height:190px;border-radius:var(--gf-radius);border:1px solid var(--gf-rule);',
+    'background:linear-gradient(100deg,#F6F2ED 28%,#EFE8E0 42%,#F6F2ED 58%);',
+    'background-size:220% 100%;animation:gfotaShimmer 1.5s linear infinite;}',
+    '@keyframes gfotaShimmer{0%{background-position:120% 0;}100%{background-position:-20% 0;}}',
+    '@media (prefers-reduced-motion:reduce){.gfota *{animation:none!important;transition:none!important;}',
+    '.gfota-card:hover{transform:none;}}',
+    '@media (prefers-contrast:more){.gfota{--gf-rule:#6B6470;--gf-soft:#3A3640;}',
+    '.gfota-card{border-width:2px;}}',
+    '@media (forced-colors:active){.gfota-card{border:1px solid CanvasText;}',
+    '.gfota-badge{border:1px solid CanvasText;}}',
+    '@media print{.gfota-filters,.gfota-skel,.gfota-langbar,.gfota-more{display:none;}',
+    '.gfota-card{break-inside:avoid;}}'
+  ].join("");
+
+  /* ------------------------------------------------------------------ */
+  /*  6. SMALL HELPERS                                                   */
+  /* ------------------------------------------------------------------ */
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    for (var k in attrs) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+      if (k === "text") { node.textContent = attrs[k]; }
+      else if (k === "cls") { node.className = attrs[k]; }
+      else { node.setAttribute(k, attrs[k]); }
+    }
+    (kids || []).forEach(function (kid) { if (kid) node.appendChild(kid); });
+    return node;
+  }
+
+  function safeUrl(raw) {
+    if (!raw) return "";
+    var s = String(raw).trim();
+    return /^https:\/\//i.test(s) ? s : "";
+  }
+
+  var SR_ONLY = "position:absolute;width:1px;height:1px;overflow:hidden;" +
+                "clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;";
+
+  /* Every outbound link opens in a new tab, so every outbound link says so.
+     WCAG 3.2.5: do not change the user's context without warning them. */
+  function extLink(href, label, cls) {
+    var a = el("a", { href: href, rel: "noopener noreferrer", target: "_blank",
+                      cls: cls || "", text: label });
+    a.appendChild(el("span", { style: SR_ONLY, text: t("newTab") }));
+    return a;
+  }
+
+  function formatAiring(airs) {
+    if (!airs || !airs.length) return "";
+    var a = airs[0];
+    if (!a || !a.date) return "";
+    var p = String(a.date).split("-");
+    if (p.length !== 3) return "";
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return "";
+    var hasTime = a.time && /^\d{1,2}:\d{2}$/.test(a.time);
+    if (hasTime) {
+      var hm = a.time.split(":");
+      d.setHours(Number(hm[0]), Number(hm[1]), 0, 0);
+    }
+    /* Intl gives each language its own date conventions for free. */
+    try {
+      var opts = { weekday: "short", month: "short", day: "numeric" };
+      if (hasTime) { opts.hour = "numeric"; opts.minute = "2-digit"; }
+      return new Intl.DateTimeFormat(LANG === "zh" ? "zh-CN" : LANG, opts).format(d);
+    } catch (e) {
+      return d.toDateString();
+    }
+  }
+
+  var KIND_KEY = {
+    "documentary": "kDocumentary", "true-story": "kTrue", "true_story": "kTrue",
+    "biography": "kBiography", "news-magazine-segment": "kTrue",
+    "news_magazine_segment": "kTrue", "drama": "kDrama", "anthology": "kAnthology",
+    "film": "kFilm", "series-episode": "kSeries"
+  };
+  function kindLabel(kind) { return t(KIND_KEY[kind] || "kProgram"); }
+
+  function audienceLabel(aud) {
+    if (aud === "family") return t("audFamily");
+    if (aud === "teens-and-up") return t("audTeens");
+    return t("audAdults");
+  }
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.savedAt || !parsed.feed) return null;
+      if (Date.now() - parsed.savedAt > CACHE_MAX_AGE_MS) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(feed) {
+    try {
+      window.localStorage.setItem(CACHE_KEY,
+        JSON.stringify({ savedAt: Date.now(), feed: feed }));
+    } catch (e) { /* private mode, quota, or storage disabled. Not fatal. */ }
+  }
+
+  function normalizeItem(raw, isEvergreen) {
+    var id = String(raw.id || "");
+    var synopsis = String(raw.synopsis || "");
+    var why = String(raw.why_included || raw.why || "");
+    if (isEvergreen && id) {
+      synopsis = evergreenText(id, "s") || synopsis;
+      why = evergreenText(id, "w") || why;
+    }
+    return {
+      id: id,
+      title: String(raw.title || ""),
+      episode: String(raw.episode_title || raw.episode || ""),
+      kind: String(raw.kind || "drama"),
+      tier: Number(raw.priority_tier || raw.tier || 2),
+      editorial: !!raw.editorial,
+      network: String(raw.network || ""),
+      airs: Array.isArray(raw.airs) ? raw.airs : [],
+      runtime: Number(raw.runtime_min || 0) || 0,
+      year: Number(raw.year || 0) || 0,
+      audience: String(raw.audience || "adults"),
+      themes: Array.isArray(raw.themes) ? raw.themes.slice(0, 4) : [],
+      synopsis: synopsis,
+      why: why,
+      notes: Array.isArray(raw.content_notes) ? raw.content_notes
+           : (Array.isArray(raw.notes) ? raw.notes : []),
+      url: safeUrl(raw.source_url || raw.url || ""),
+      evergreen: !!isEvergreen
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  7. RENDER                                                          */
+  /* ------------------------------------------------------------------ */
+  var ALL_FILTERS = [
+    { id: "week",    key: "fWeek",    test: function (i) { return !i.evergreen; } },
+    { id: "true",    key: "fTrue",    test: function (i) { return i.tier === 1; } },
+    { id: "drama",   key: "fDrama",   test: function (i) { return i.tier === 2; } },
+    { id: "family",  key: "fFamily",
+      test: function (i) { return i.audience === "family" || i.audience === "teens-and-up"; } },
+    { id: "anytime", key: "fAnytime", test: function (i) { return i.evergreen; } }
+  ];
+
+  /* Without a feed there is no "this week", so that filter is not offered at
+     all. Hiding it reads as a deliberate library; disabling it reads as broken. */
+  var FILTERS = ALL_FILTERS.filter(function (f) {
+    return FEED_CONFIGURED || f.id !== "week";
+  });
+
+  var state = { items: [], filter: FEED_CONFIGURED ? "week" : "anytime",
+                shown: 0, feed: null, source: null,
+                mount: null, nodes: {} };
+
+  function buildCard(item) {
+    var badges = [];
+    if (item.editorial) badges.push(el("span", { cls: "gfota-badge ed", text: t("editorPick") }));
+    badges.push(el("span", {
+      cls: "gfota-badge " + (item.tier === 1 ? "t1" : "t2"),
+      text: kindLabel(item.kind)
+    }));
+    if (item.evergreen) badges.push(el("span", { cls: "gfota-badge t2", text: t("fAnytime") }));
+
+    var head = el("h3", {}, [document.createTextNode(item.title)]);
+    if (item.episode) head.appendChild(el("span", { cls: "gfota-ep", text: item.episode }));
+
+    var parts = [];
+    var when = formatAiring(item.airs);
+    if (when) parts.push(when);
+    else if (item.evergreen) parts.push(t("checkLocal"));
+    if (item.runtime) parts.push(t("minutes", { n: item.runtime }));
+    /* A series' premiere year next to a current broadcast only confuses, so the
+       year is shown for the standing library, where there is no airdate. */
+    if (item.year && !when) parts.push(String(item.year));
+
+    var metaBits = [];
+    if (item.network) metaBits.push(el("span", { cls: "net", text: item.network }));
+    parts.forEach(function (txt, idx) {
+      if (idx > 0 || item.network) {
+        metaBits.push(el("span", { "aria-hidden": "true", cls: "sep", text: "·" }));
+      }
+      metaBits.push(el("span", { text: txt }));
+    });
+
+    var card = el("article", { cls: "gfota-card" }, [
+      el("div", { cls: "gfota-badges" }, badges),
+      head,
+      el("p", { cls: "gfota-meta" }, metaBits)
+    ]);
+
+    if (item.synopsis) card.appendChild(el("p", { cls: "gfota-syn", text: item.synopsis }));
+    if (item.why) card.appendChild(el("p", { cls: "gfota-why", text: item.why }));
+
+    if (item.themes.length) {
+      card.appendChild(el("ul", { cls: "gfota-themes", "aria-label": t("themesLabel") },
+        item.themes.map(function (x) { return el("li", { text: tTerm("themes", x) }); })));
+    }
+
+    var foot = el("div", { cls: "gfota-foot-row" });
+    if (item.notes.length) {
+      foot.appendChild(el("details", { cls: "gfota-notes" }, [
+        el("summary", { text: t("notesSummary", { n: item.notes.length }) }),
+        el("ul", {}, item.notes.map(function (n) {
+          return el("li", { text: tTerm("notes", n) });
+        }))
+      ]));
+    }
+    foot.appendChild(el("p", {}, [
+      el("span", { cls: "gfota-aud", text: audienceLabel(item.audience) })
+    ]));
+    if (item.url) foot.appendChild(extLink(item.url, t("programInfo"), "gfota-link"));
+    card.appendChild(foot);
+    return el("li", {}, [card]);
+  }
+
+  function applyFilter(keepShown) {
+    var active = FILTERS.filter(function (f) { return f.id === state.filter; })[0] || FILTERS[0];
+    var label = t(active.key);
+    var visible = state.items.filter(active.test);
+    if (!keepShown) state.shown = PAGE_SIZE;
+
+    var slice = visible.slice(0, state.shown);
+    var grid = state.nodes.grid;
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
+    slice.forEach(function (item) { grid.appendChild(buildCard(item)); });
+
+    state.nodes.empty.hidden = visible.length > 0;
+    grid.hidden = visible.length === 0;
+
+    var remaining = visible.length - slice.length;
+    state.nodes.more.hidden = remaining <= 0;
+    state.nodes.more.textContent = remaining > 0
+      ? (remaining === 1 ? t("showMoreOne", { n: remaining })
+                         : t("showMoreMany", { n: remaining }))
+      : "";
+
+    state.nodes.status.textContent = visible.length === 0
+      ? t("statusEmpty", { filter: label })
+      : (visible.length === 1
+          ? t("statusOne", { shown: slice.length, total: visible.length, filter: label })
+          : t("statusMany", { shown: slice.length, total: visible.length, filter: label }));
+
+    state.nodes.buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.gfFilter === state.filter ? "true" : "false");
+    });
+    announceHeight();
+  }
+
+  function announceHeight() {
+    /* Best-effort auto-sizing for builders that listen. Harmless if ignored. */
+    try {
+      var h = state.nodes.root.getBoundingClientRect().height;
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "gfota:height", height: Math.ceil(h) + 24 }, "*");
+      }
+      if (window.frameElement) { window.frameElement.style.height = Math.ceil(h) + 24 + "px"; }
+    } catch (e) { /* cross-origin parent. Expected. Resize the element by hand. */ }
+  }
+
+  function buildLangBar() {
+    var select = el("select", { id: "gfota-lang" });
+    I18N.languages.forEach(function (l) {
+      var opt = el("option", { value: l.code, text: l.name });
+      if (l.code === LANG) opt.setAttribute("selected", "selected");
+      select.appendChild(opt);
+    });
+    select.value = LANG;
+    select.addEventListener("change", function () {
+      var next = select.value;
+      if (SUPPORTED.indexOf(next) < 0 || next === LANG) return;
+      LANG = next;
+      rememberLang(LANG);
+      rebuild(true);
+    });
+    return el("div", { cls: "gfota-langbar" }, [
+      el("label", { "for": "gfota-lang", text: t("langLabel") }),
+      select
+    ]);
+  }
+
+  function buildShell(mount) {
+    var root = el("section", { cls: "gfota", role: "region",
+                               "aria-labelledby": "gfota-h", lang: LANG });
+
+    root.appendChild(buildLangBar());
+
+    var head = el("div", { cls: "gfota-head" }, [
+      el("p", { cls: "gfota-kicker", text: t("kicker") }),
+      el("h2", { id: "gfota-h",
+                 text: CONFIG.heading || t(FEED_CONFIGURED ? "heading" : "headingLibrary") }),
+      el("p", { cls: "gfota-sub",
+                text: CONFIG.subheading || t(FEED_CONFIGURED ? "subheading" : "subheadingLibrary") })
+    ]);
+    var week = el("p", { cls: "gfota-week", text: t("loading") });
+    head.appendChild(week);
+    root.appendChild(head);
+
+    var notice = el("div", { cls: "gfota-notice" });
+    notice.hidden = true;
+    root.appendChild(notice);
+
+    var engnote = el("p", { cls: "gfota-engnote", text: t("englishNote") });
+    engnote.hidden = !t("englishNote");
+    root.appendChild(engnote);
+
+    var status = el("p", { cls: "gfota-status", role: "status", "aria-live": "polite" });
+    root.appendChild(status);
+
+    var buttons = FILTERS.map(function (f) {
+      var b = el("button", { type: "button",
+                             "aria-pressed": f.id === state.filter ? "true" : "false",
+                             text: t(f.key) });
+      b.dataset.gfFilter = f.id;
+      b.addEventListener("click", function () { state.filter = f.id; applyFilter(); });
+      return b;
+    });
+    var filters = el("div", { cls: "gfota-filters", role: "group",
+                              "aria-label": t("filtersLabel") }, buttons);
+    filters.hidden = true;
+    root.appendChild(filters);
+
+    var grid = el("ul", { cls: "gfota-grid", "aria-label": t("heading") });
+    for (var i = 0; i < 3; i++) grid.appendChild(el("li", { cls: "gfota-skel" }));
+    root.appendChild(grid);
+
+    var more = el("button", { cls: "gfota-more", type: "button" });
+    more.hidden = true;
+    more.addEventListener("click", function () {
+      state.shown += PAGE_SIZE;
+      applyFilter(true);
+      var cards = state.nodes.grid.querySelectorAll(".gfota-card h3");
+      var target = cards[Math.max(0, state.shown - PAGE_SIZE)];
+      if (target) { target.setAttribute("tabindex", "-1"); target.focus(); }
+    });
+    root.appendChild(more);
+
+    var empty = el("div", { cls: "gfota-empty" }, [el("p", { text: t("emptyBody") })]);
+    empty.hidden = true;
+    root.appendChild(empty);
+
+    var disclaimerP = el("p", { text: t("disclaimer") });
+    var foot = el("div", { cls: "gfota-foot" }, [
+      el("h3", { text: t("footHead") }),
+      disclaimerP,
+      el("p", {}, [
+        document.createTextNode(t("channelPre")),
+        extLink(CHANNEL_FINDER, t("channelLink")),
+        document.createTextNode(t("channelPost"))
+      ]),
+      el("p", { cls: "gfota-support", text: t("crisis") }),
+      el("p", { cls: "gfota-credit" })
+    ]);
+    root.appendChild(foot);
+
+    mount.appendChild(root);
+    state.nodes = {
+      root: root, week: week, notice: notice, engnote: engnote, status: status,
+      filters: filters, grid: grid, empty: empty, buttons: buttons, more: more,
+      disclaimer: disclaimerP, credit: foot.lastChild, select: root.querySelector("select")
+    };
+  }
+
+  function showNotice(text) {
+    state.nodes.notice.textContent = text;
+    state.nodes.notice.hidden = false;
+  }
+
+  function renderFeed(feed, source) {
+    state.feed = feed;
+    state.source = source;
+
+    var weekly = (feed && Array.isArray(feed.items) ? feed.items : [])
+      .map(function (i) { return normalizeItem(i, false); });
+    var evergreen = (feed && Array.isArray(feed.evergreen) && feed.evergreen.length
+      ? feed.evergreen : EVERGREEN)
+      .map(function (i) { return normalizeItem(i, true); });
+
+    weekly.sort(function (a, b) {
+      if (a.editorial !== b.editorial) return a.editorial ? -1 : 1;
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      return a.title.localeCompare(b.title);
+    });
+
+    state.items = weekly.concat(evergreen);
+
+    state.nodes.week.textContent = weekly.length
+      ? weekLabelFor(feed)
+      : t("weekAnytime");
+
+    /* The disclaimer in the feed is English. Prefer the reader's language. */
+    state.nodes.disclaimer.textContent =
+      (LANG === "en" && feed && feed.disclaimer) ? feed.disclaimer : t("disclaimer");
+
+    var credits = (feed && Array.isArray(feed.credits)) ? feed.credits : DEFAULT_CREDITS;
+    var creditNode = state.nodes.credit;
+    while (creditNode.firstChild) creditNode.removeChild(creditNode.firstChild);
+    creditNode.appendChild(document.createTextNode(t("creditPre") + " "));
+    credits.forEach(function (c) {
+      var u = safeUrl(c.url);
+      creditNode.appendChild(document.createTextNode(t("creditFrom") + " "));
+      if (u) { creditNode.appendChild(extLink(u, c.source)); }
+      else { creditNode.appendChild(document.createTextNode(c.source)); }
+      creditNode.appendChild(document.createTextNode(
+        c.license ? " (" + c.license + ")." : "."));
+    });
+
+    /* "library" is a normal state, not a failure, so it gets no notice. */
+    if (source === "cache") showNotice(t("noticeCache"));
+    else if (source === "evergreen") showNotice(t("noticeEvergreen"));
+
+    state.nodes.filters.hidden = false;
+
+    var weekButton = null;
+    state.nodes.buttons.forEach(function (b) {
+      if (b.dataset.gfFilter === "week") weekButton = b;
+    });
+    if (!weekButton) {
+      state.filter = "anytime";
+    } else if (!weekly.length) {
+      state.filter = "anytime";
+      weekButton.disabled = true;
+      weekButton.setAttribute("aria-disabled", "true");
+    } else {
+      if (state.filter === "anytime" && state.source !== "evergreen") state.filter = "week";
+      weekButton.disabled = false;
+      weekButton.removeAttribute("aria-disabled");
+    }
+    applyFilter();
+  }
+
+  /* The feed ships an English week label. Rebuild it in the reader's language
+     from week_of, so a Spanish visitor is not handed "Week of November 30". */
+  function weekLabelFor(feed) {
+    var iso = feed && feed.week_of;
+    if (!iso) return t("weekAnytime");
+    var p = String(iso).split("-");
+    if (p.length !== 3) return t("weekAnytime");
+    var start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(start.getTime())) return t("weekAnytime");
+    var end = new Date(start.getTime());
+    end.setDate(end.getDate() + 6);
+    try {
+      var fmt = new Intl.DateTimeFormat(LANG === "zh" ? "zh-CN" : LANG,
+                                        { month: "long", day: "numeric", year: "numeric" });
+      /* zh-CN range patterns collapse to numeric dates, which reads worse than
+         two full dates, so that one language is joined by hand. */
+      var range;
+      if (LANG === "zh") {
+        /* zh-CN range patterns collapse to numeric dates, so the range is
+           joined by hand, with the year carried only by the first date. */
+        var endFmt = new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric" });
+        range = fmt.format(start) + " – " + endFmt.format(end);
+      } else if (typeof fmt.formatRange === "function") {
+        range = fmt.formatRange(start, end);
+      } else {
+        range = fmt.format(start) + " – " + fmt.format(end);
+      }
+      return t("weekOf", { range: range });
+    } catch (e) {
+      return t("weekAnytime");
+    }
+  }
+
+  var DEFAULT_CREDITS = [
+    { source: "TVmaze", url: "https://www.tvmaze.com/", license: "CC BY-SA 4.0" }
+  ];
+
+  function fetchFeed() {
+    if (typeof window.fetch !== "function") return Promise.reject(new Error("no fetch"));
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, FETCH_TIMEOUT_MS);
+
+    var opts = { credentials: "omit", cache: "no-cache" };
+    if (controller) opts.signal = controller.signal;
+
+    return window.fetch(FEED_URL, opts).then(function (res) {
+      window.clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.items)) throw new Error("malformed feed");
+      return data;
+    }).catch(function (err) {
+      window.clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* Language change: tear the widget down and build it again from the feed
+     we already hold, so there is no second network request. */
+  function rebuild(focusSelect) {
+    var mount = state.mount;
+    while (mount.firstChild) mount.removeChild(mount.firstChild);
+    buildShell(mount);
+    renderFeed(state.feed, state.source);
+    observeSize();
+    if (focusSelect && state.nodes.select) state.nodes.select.focus();
+  }
+
+  var sizeObserver = null;
+  function observeSize() {
+    if (!("ResizeObserver" in window)) return;
+    try {
+      if (sizeObserver) sizeObserver.disconnect();
+      sizeObserver = new ResizeObserver(announceHeight);
+      sizeObserver.observe(state.nodes.root);
+    } catch (e) {}
+  }
+
+  function start() {
+    var mount = document.getElementById("gfota-root");
+    if (!mount) {
+      /* Some website builders discard pasted container markup but keep the
+         script. Rebuild the container ourselves so the widget still renders. */
+      mount = document.createElement("div");
+      mount.id = "gfota-root";
+      var anchor = document.currentScript || CURRENT_SCRIPT;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(mount, anchor);
+      else document.body.appendChild(mount);
+    }
+    if (mount.getAttribute("data-gfota-ready") === "1") return;   /* never render twice */
+    mount.setAttribute("data-gfota-ready", "1");
+    state.mount = mount;
+
+    LANG = detectLang();
+
+    var style = document.createElement("style");
+    style.setAttribute("data-gfota", "1");
+    style.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(style);
+
+    buildShell(mount);
+    observeSize();
+
+    if (!FEED_CONFIGURED) {
+      renderFeed({ items: [], evergreen: EVERGREEN }, "library");
+    } else {
+      fetchFeed()
+        .then(function (feed) { writeCache(feed); renderFeed(feed, "live"); })
+        .catch(function () {
+          var cached = readCache();
+          if (cached) { renderFeed(cached.feed, "cache"); }
+          else { renderFeed({ items: [], evergreen: EVERGREEN }, "evergreen"); }
+        });
+    }
+
+    window.addEventListener("resize", announceHeight);
+  }
+
+  var CURRENT_SCRIPT = document.currentScript;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+<noscript>
+  <div style="max-width:720px;margin:0 auto;padding:24px;border:1px solid #E2DAD2;border-radius:14px;background:#FDFBF8;color:#26222B;font-family:Georgia,'Times New Roman',serif;line-height:1.6;">
+    <h2 style="font-size:1.3rem;margin:0 0 10px;">Grief On Free TV This Week</h2>
+    <p style="margin:0 0 12px;">Our weekly list of free over-the-air films and programs about grief, caregiving and healing needs JavaScript to load, as does its language chooser. In the meantime, these programs return to free broadcast television regularly and are worth asking your local public television station about:</p>
+    <ul style="margin:0 0 12px 20px;padding:0;">
+      <li><strong>Speaking Grief</strong> (PBS) &mdash; a documentary made for bereaved families.</li>
+      <li><strong>Being Mortal</strong> (Frontline, PBS) &mdash; on end-of-life care and the conversations families dread.</li>
+      <li><strong>Caring for Mom &amp; Dad</strong> (PBS) &mdash; on caregiving and anticipatory grief.</li>
+      <li><strong>Stories from the Stage</strong> (World Channel) &mdash; true personal stories, many about loss.</li>
+      <li><strong>Call the Midwife</strong> (PBS) &mdash; a drama that gives loss room to breathe.</li>
+    </ul>
+    <p style="margin:0;font-size:.85rem;color:#55505C;">Grief Fest is not affiliated with, endorsed by, or compensated by any network or program listed. Listings are subject to change. Some programs contain mature themes and are not suitable for children.</p>
+  </div>
+</noscript>
+<!-- ================= end Grief On Free TV This Week ==================== -->

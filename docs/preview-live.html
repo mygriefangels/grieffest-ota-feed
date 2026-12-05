@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview - live feed</title>
+<style>
+ body{margin:0;background:#fff;color:#26222B;
+      font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+ .host{max-width:1240px;margin:0 auto;padding:24px 14px 50px}
+ h1{font-size:1.05rem;color:#55505C;font-weight:600;margin:0 0 6px}
+ p.note{font-size:.88rem;color:#7A737F;margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="host">
+  <h1>Preview: live feed</h1>
+  <p class="note">The widget reading the published feed, exactly as it will behave on GriefFest.com.</p>
+  <script>window.GFOTA_CONFIG = { feedUrl: "./feed/listings.json" };</script>
+<!-- ===================================================================== -->
+<!--  GRIEF ON FREE TV THIS WEEK                                             -->
+<!--  A weekly list of free over-the-air films and programs about grief     -->
+<!--  A free service of Grief Fest: The Grief Film Festival                 -->
+<!--  MyGriefAngels.org  |  GriefFest.com                                   -->
+<!--                                                                        -->
+<!--  Available in English, Espanol, Francais, Portugues, 中文 and हिन्दी.      -->
+<!--                                                                        -->
+<!--  Paste this whole block into ONE Hostinger "Embed code" element.       -->
+<!--  No build step, no dependencies, no cookies, no third-party requests.  -->
+<!--  The ONLY line you may want to change is FEED_URL, just below.         -->
+<!--                                                                        -->
+<!--  Generated from embed/widget.template.html by scripts/build_widget.py. -->
+<!--  Edit the template and the data files, then re-run that script.        -->
+<!-- ===================================================================== -->
+<div id="gfota-root"></div>
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /*  1. CONFIGURATION - the only part you are likely to edit            */
+  /* ------------------------------------------------------------------ */
+  var CONFIG = (window.GFOTA_CONFIG || {});
+
+  /* Set feedUrl and the widget shows this week's broadcasts. Leave it unset and
+     the widget runs in library mode: the curated standing library, presented as
+     the whole point rather than as a failure. Paste it today, connect the feed
+     whenever you are ready. */
+  var FEED_CONFIGURED = !!(CONFIG.feedUrl && String(CONFIG.feedUrl).trim());
+  var FEED_URL = FEED_CONFIGURED ? String(CONFIG.feedUrl).trim() : "";
+
+  var FETCH_TIMEOUT_MS = CONFIG.timeoutMs || 7000;
+  var CACHE_KEY        = "gfota.feed.v1";
+  var LANG_KEY         = "gfota.lang.v1";
+  var CACHE_MAX_AGE_MS = 21 * 24 * 60 * 60 * 1000;   /* 21 days */
+  var CHANNEL_FINDER   = "https://www.fcc.gov/media/engineering/dtvmaps";
+
+  /* Cards shown before the "show more" button. Keeps the embed a predictable
+     height, which matters because Hostinger's embed element is fixed-height. */
+  var PAGE_SIZE = Number(CONFIG.pageSize) > 0 ? Number(CONFIG.pageSize)
+                : (window.innerWidth && window.innerWidth < 640 ? 3 : 6);
+
+  /* ------------------------------------------------------------------ */
+  /*  2. TRANSLATIONS                                                    */
+  /*  Interface, themes, content notes, the disclaimer, the crisis note  */
+  /*  and the whole evergreen library, in six languages. Everything is   */
+  /*  embedded, so a visitor who has chosen Hindi still reads Hindi when */
+  /*  the feed is unreachable.                                           */
+  /* ------------------------------------------------------------------ */
+  var I18N = {"languages":[{"code":"en","name":"English"},{"code":"es","name":"Español"},{"code":"fr","name":"Français"},{"code":"pt","name":"Português"},{"code":"zh","name":"中文"},{"code":"hi","name":"हिन्दी"}],"ui":{"en":{"langLabel":"Language","kicker":"A free service of Grief Fest","heading":"Grief On Free TV This Week","subheading":"A new list every Sunday: the films and programs about grief, loss and healing airing free over the air in the week ahead. No cable. No subscription. Just an antenna.","loading":"Loading this week's listings…","weekAnytime":"Timeless picks — good any week","fWeek":"This week","fTrue":"True stories & documentaries","fDrama":"Dramas","fFamily":"For children & teens","fAnytime":"Watch anytime","statusMany":"Showing {shown} of {total} programs under “{filter}”.","statusOne":"Showing {shown} of {total} program under “{filter}”.","statusEmpty":"No programs are listed under “{filter}” right now.","showMoreMany":"Show {n} more programs","showMoreOne":"Show 1 more program","emptyBody":"Nothing is listed under this heading at the moment. Try “Watch anytime” for our standing library, or come back next week — the guide refreshes every Sunday.","notesSummary":"Content notes ({n})","audFamily":"All ages","audTeens":"Teens and up","audAdults":"Adults","kDocumentary":"Documentary","kTrue":"True story","kBiography":"Biography","kDrama":"Drama","kAnthology":"Anthology","kFilm":"Film","kSeries":"Series","kProgram":"Program","checkLocal":"Check your local listings","minutes":"{n} min","programInfo":"Program information","newTab":" (opens in a new tab)","footHead":"Please read before watching","disclaimer":"Grief Fest and MyGriefAngels.org are not affiliated with, endorsed by, sponsored by, or compensated by any network, station, studio, distributor or program listed here. No listing is a paid placement and no link earns us a commission. Listings are gathered from publicly published schedules and are subject to change, preemption and market-by-market differences without notice; please confirm with your local station. Many of these programs deal directly with death, dying, serious illness and loss, and some contain mature themes that are not suitable for children or for every bereaved person. Please read the content notes, use your own judgment, and stop watching at any time. Nothing here is medical, psychological or therapeutic advice, and watching a program is not a substitute for care from a qualified professional.","channelPre":"Channel numbers for digital subchannels differ in every market. To find out which free channels reach your address, try the FCC's ","channelLink":"DTV reception map","channelPost":".","crisis":"If grief is becoming more than you can carry alone, please reach out to someone you trust, a grief counselor, or a bereavement support group. In the United States, the 988 Suicide & Crisis Lifeline can be reached by calling or texting 988, any hour of any day. Press 2 for Spanish, and interpretation is offered in more than 240 other languages on calls.","creditPre":"Listings compiled by Grief Fest.","creditFrom":"Schedule data from","noticeCache":"We could not reach this week's listings just now, so you are seeing the last ones we saved. The timeless picks are always accurate.","noticeEvergreen":"This week's broadcast listings are not available right now. Below is our standing library of programs about grief, caregiving and healing that return to free over-the-air television regularly. Check your local station's schedule for showtimes.","englishNote":"","editorPick":"Editor's pick","filtersLabel":"Filter the viewing guide","themesLabel":"Themes","weekOf":"Week of {range}","headingLibrary":"Grief on Free TV","subheadingLibrary":"Films and programs about grief, loss and healing that return to free over-the-air television. No cable. No subscription. Just an antenna."},"es":{"langLabel":"Idioma","kicker":"Un servicio gratuito de Grief Fest","heading":"El duelo en la TV abierta, esta semana","subheading":"Una lista nueva cada domingo: las películas y los programas sobre el duelo, la pérdida y la sanación que se emiten gratis por antena en la semana que viene. Sin cable. Sin suscripción. Solo una antena.","loading":"Cargando la programación de esta semana…","weekAnytime":"Selección permanente — buena en cualquier semana","fWeek":"Esta semana","fTrue":"Historias reales y documentales","fDrama":"Dramas","fFamily":"Para niños y adolescentes","fAnytime":"Ver en cualquier momento","statusMany":"Mostrando {shown} de {total} programas en “{filter}”.","statusOne":"Mostrando {shown} de {total} programa en “{filter}”.","statusEmpty":"Por ahora no hay programas en “{filter}”.","showMoreMany":"Ver {n} programas más","showMoreOne":"Ver 1 programa más","emptyBody":"De momento no hay nada en esta sección. Pruebe “Ver en cualquier momento” para nuestra selección permanente, o vuelva la semana que viene: la guía se actualiza cada domingo.","notesSummary":"Advertencias de contenido ({n})","audFamily":"Todas las edades","audTeens":"Adolescentes y adultos","audAdults":"Adultos","kDocumentary":"Documental","kTrue":"Historia real","kBiography":"Biografía","kDrama":"Drama","kAnthology":"Antología","kFilm":"Película","kSeries":"Serie","kProgram":"Programa","checkLocal":"Consulte la programación de su zona","minutes":"{n} min","programInfo":"Información del programa","newTab":" (se abre en una pestaña nueva)","footHead":"Por favor, lea esto antes de ver","disclaimer":"Grief Fest y MyGriefAngels.org no están afiliados, ni son respaldados, patrocinados ni remunerados por ninguna cadena, emisora, estudio, distribuidora ni programa aquí mencionado. Ningún programa aparece por pago y ningún enlace nos genera comisión. La programación procede de guías publicadas públicamente y puede cambiar, ser sustituida o variar de un mercado a otro sin previo aviso; confirme siempre con su emisora local. Muchos de estos programas tratan directamente la muerte, el proceso de morir, la enfermedad grave y la pérdida, y algunos contienen temas para adultos que no son apropiados para niños ni para toda persona en duelo. Lea las advertencias de contenido, use su propio criterio y deje de ver en cualquier momento. Nada de lo aquí publicado constituye consejo médico, psicológico ni terapéutico, y ver un programa no sustituye la atención de un profesional cualificado.","channelPre":"El número de canal de cada subcanal digital cambia según la zona. Para saber qué canales gratuitos llegan a su dirección, consulte el ","channelLink":"mapa de recepción DTV de la FCC","channelPost":".","crisis":"Si el duelo se está volviendo más de lo que puede sostener sola o solo, hable con alguien de confianza, con un consejero de duelo o con un grupo de apoyo. En Estados Unidos, la Línea 988 de Suicidio y Crisis atiende llamadas y mensajes de texto al 988, a cualquier hora de cualquier día. Marque 2 para español; para los mensajes de texto en español, envíe AYUDA al 988.","creditPre":"Programación recopilada por Grief Fest.","creditFrom":"Datos de programación de","noticeCache":"No hemos podido obtener la programación de esta semana, así que está viendo la última que guardamos. La selección permanente siempre es correcta.","noticeEvergreen":"La programación de esta semana no está disponible en este momento. A continuación encontrará nuestra selección permanente de programas sobre el duelo, el cuidado y la sanación que vuelven con regularidad a la televisión abierta. Consulte los horarios con su emisora local.","englishNote":"Los títulos y las descripciones semanales aparecen en inglés, porque estas emisiones son en inglés.","editorPick":"Selección del editor","filtersLabel":"Filtrar la guía","themesLabel":"Temas","weekOf":"Semana del {range}","headingLibrary":"El duelo en la TV abierta","subheadingLibrary":"Películas y programas sobre el duelo, la pérdida y la sanación que vuelven con regularidad a la televisión abierta. Sin cable. Sin suscripción. Solo una antena."},"fr":{"langLabel":"Langue","kicker":"Un service gratuit de Grief Fest","heading":"Le deuil à la télévision gratuite, cette semaine","subheading":"Une nouvelle liste chaque dimanche : les films et les programmes sur le deuil, la perte et la reconstruction diffusés gratuitement par voie hertzienne la semaine à venir. Sans câble. Sans abonnement. Une simple antenne.","loading":"Chargement des programmes de la semaine…","weekAnytime":"Sélection permanente — valable chaque semaine","fWeek":"Cette semaine","fTrue":"Histoires vraies et documentaires","fDrama":"Fictions","fFamily":"Pour les enfants et les adolescents","fAnytime":"À voir à tout moment","statusMany":"Affichage de {shown} programmes sur {total} dans « {filter} ».","statusOne":"Affichage de {shown} programme sur {total} dans « {filter} ».","statusEmpty":"Aucun programme dans « {filter} » pour le moment.","showMoreMany":"Voir {n} programmes de plus","showMoreOne":"Voir 1 programme de plus","emptyBody":"Rien dans cette rubrique pour le moment. Essayez « À voir à tout moment » pour notre sélection permanente, ou revenez la semaine prochaine : le guide est mis à jour chaque dimanche.","notesSummary":"Avertissements de contenu ({n})","audFamily":"Tous publics","audTeens":"À partir de l'adolescence","audAdults":"Adultes","kDocumentary":"Documentaire","kTrue":"Histoire vraie","kBiography":"Biographie","kDrama":"Fiction","kAnthology":"Anthologie","kFilm":"Film","kSeries":"Série","kProgram":"Programme","checkLocal":"Consultez les horaires de votre région","minutes":"{n} min","programInfo":"Informations sur le programme","newTab":" (s'ouvre dans un nouvel onglet)","footHead":"À lire avant de regarder","disclaimer":"Grief Fest et MyGriefAngels.org ne sont ni affiliés, ni soutenus, ni parrainés, ni rémunérés par aucun réseau, station, studio, distributeur ou programme mentionné ici. Aucun programme n'est un placement payant et aucun lien ne nous rapporte de commission. Les programmes sont relevés dans des grilles publiées publiquement et peuvent être modifiés, déprogrammés ou différer d'une région à l'autre sans préavis ; vérifiez toujours auprès de votre station locale. Beaucoup de ces programmes abordent directement la mort, la fin de vie, la maladie grave et la perte, et certains contiennent des thèmes adultes qui ne conviennent ni aux enfants ni à toute personne endeuillée. Lisez les avertissements de contenu, fiez-vous à votre propre jugement et arrêtez-vous à tout moment. Rien ici ne constitue un avis médical, psychologique ou thérapeutique, et regarder un programme ne remplace pas l'accompagnement d'un professionnel qualifié.","channelPre":"Les numéros des sous-canaux numériques diffèrent d'une région à l'autre. Pour savoir quelles chaînes gratuites atteignent votre adresse, consultez la ","channelLink":"carte de réception TNT de la FCC","channelPost":".","crisis":"Si le deuil devient trop lourd à porter seul, parlez-en à une personne de confiance, à un accompagnant du deuil ou à un groupe de soutien. Aux États-Unis, la ligne 988 (Suicide & Crisis Lifeline) répond par appel ou par SMS au 988, à toute heure. Une interprétation est proposée par téléphone dans plus de 240 langues.","creditPre":"Programmes réunis par Grief Fest.","creditFrom":"Données de programmation de","noticeCache":"Nous n'avons pas pu récupérer les programmes de la semaine ; vous voyez donc les derniers que nous avions enregistrés. La sélection permanente reste exacte.","noticeEvergreen":"Les programmes de la semaine ne sont pas disponibles pour l'instant. Voici notre sélection permanente d'émissions sur le deuil, l'accompagnement et la reconstruction, qui reviennent régulièrement sur la télévision hertzienne gratuite. Vérifiez les horaires auprès de votre station locale.","englishNote":"Les titres et les descriptions hebdomadaires sont en anglais, car ces émissions sont diffusées en anglais.","editorPick":"Choix de la rédaction","filtersLabel":"Filtrer le guide","themesLabel":"Thèmes","weekOf":"Semaine du {range}","headingLibrary":"Le deuil à la télévision gratuite","subheadingLibrary":"Des films et des programmes sur le deuil, la perte et la reconstruction qui reviennent régulièrement sur la télévision gratuite. Sans câble. Sans abonnement. Une simple antenne."},"pt":{"langLabel":"Idioma","kicker":"Um serviço gratuito do Grief Fest","heading":"O luto na TV aberta, esta semana","subheading":"Uma lista nova todo domingo: os filmes e programas sobre luto, perda e recuperação que vão ao ar de graça na semana que vem. Sem cabo. Sem assinatura. Só uma antena.","loading":"Carregando a programação desta semana…","weekAnytime":"Seleção permanente — boa em qualquer semana","fWeek":"Esta semana","fTrue":"Histórias reais e documentários","fDrama":"Dramas","fFamily":"Para crianças e adolescentes","fAnytime":"Ver a qualquer momento","statusMany":"Mostrando {shown} de {total} programas em “{filter}”.","statusOne":"Mostrando {shown} de {total} programa em “{filter}”.","statusEmpty":"Nenhum programa em “{filter}” no momento.","showMoreMany":"Ver mais {n} programas","showMoreOne":"Ver mais 1 programa","emptyBody":"Nada nesta seção no momento. Experimente “Ver a qualquer momento” para a nossa seleção permanente, ou volte na próxima semana: o guia é atualizado todo domingo.","notesSummary":"Avisos de conteúdo ({n})","audFamily":"Todas as idades","audTeens":"Adolescentes e adultos","audAdults":"Adultos","kDocumentary":"Documentário","kTrue":"História real","kBiography":"Biografia","kDrama":"Drama","kAnthology":"Antologia","kFilm":"Filme","kSeries":"Série","kProgram":"Programa","checkLocal":"Confira a programação da sua região","minutes":"{n} min","programInfo":"Informações do programa","newTab":" (abre em uma nova aba)","footHead":"Leia antes de assistir","disclaimer":"O Grief Fest e o MyGriefAngels.org não têm vínculo, patrocínio, endosso nem recebem pagamento de nenhuma rede, emissora, estúdio, distribuidora ou programa aqui listado. Nenhum programa aparece por pagamento e nenhum link nos gera comissão. A programação é reunida a partir de grades publicadas publicamente e está sujeita a mudanças, substituições e diferenças entre praças sem aviso; confirme sempre com a sua emissora local. Muitos destes programas tratam diretamente de morte, do processo de morrer, de doença grave e de perda, e alguns têm temas adultos que não são adequados para crianças nem para toda pessoa enlutada. Leia os avisos de conteúdo, use o seu próprio julgamento e pare de assistir a qualquer momento. Nada aqui é orientação médica, psicológica ou terapêutica, e assistir a um programa não substitui o cuidado de um profissional qualificado.","channelPre":"O número dos subcanais digitais muda em cada região. Para saber quais canais gratuitos chegam ao seu endereço, consulte o ","channelLink":"mapa de recepção DTV da FCC","channelPost":".","crisis":"Se o luto estiver ficando pesado demais para carregar sozinho, procure alguém de confiança, um profissional especializado em luto ou um grupo de apoio. Nos Estados Unidos, a 988 Suicide & Crisis Lifeline atende por ligação ou mensagem no 988, a qualquer hora. Há interpretação por telefone em mais de 240 idiomas.","creditPre":"Programação reunida pelo Grief Fest.","creditFrom":"Dados de programação de","noticeCache":"Não conseguimos acessar a programação desta semana agora, então você está vendo a última que guardamos. A seleção permanente continua correta.","noticeEvergreen":"A programação desta semana não está disponível no momento. Abaixo está a nossa seleção permanente de programas sobre luto, cuidado e recuperação que voltam com frequência à televisão aberta. Confira os horários com a sua emissora local.","englishNote":"Os títulos e as descrições semanais aparecem em inglês, porque estas transmissões são em inglês.","editorPick":"Escolha do editor","filtersLabel":"Filtrar o guia","themesLabel":"Temas","weekOf":"Semana de {range}","headingLibrary":"O luto na TV aberta","subheadingLibrary":"Filmes e programas sobre luto, perda e recuperação que voltam com frequência à televisão aberta. Sem cabo. Sem assinatura. Só uma antena."},"zh":{"langLabel":"语言","kicker":"Grief Fest 提供的免费服务","heading":"本周免费电视上的哀伤节目","subheading":"每周日更新：下周将在免费无线电视播出的、关于哀伤、丧失与疗愈的影片和节目。无需有线电视，无需订阅，只需一根天线。","loading":"正在加载本周节目…","weekAnytime":"长青精选 — 任何一周都适合","fWeek":"本周节目","fTrue":"真实故事与纪录片","fDrama":"剧情类","fFamily":"适合儿童与青少年","fAnytime":"随时可看","statusMany":"在“{filter}”中显示 {total} 个节目中的 {shown} 个。","statusOne":"在“{filter}”中显示 {total} 个节目中的 {shown} 个。","statusEmpty":"目前“{filter}”中没有节目。","showMoreMany":"再显示 {n} 个节目","showMoreOne":"再显示 1 个节目","emptyBody":"这一类目前没有节目。可以试试“随时可看”中的长青片单，或下周再来——本指南每周日更新。","notesSummary":"内容提示（{n}）","audFamily":"老少皆宜","audTeens":"青少年及以上","audAdults":"成年人","kDocumentary":"纪录片","kTrue":"真实故事","kBiography":"传记","kDrama":"剧情片","kAnthology":"单元剧","kFilm":"电影","kSeries":"系列节目","kProgram":"节目","checkLocal":"请查看当地节目表","minutes":"{n} 分钟","programInfo":"节目信息","newTab":"（在新标签页中打开）","footHead":"观看前请阅读","disclaimer":"Grief Fest 与 MyGriefAngels.org 与此处列出的任何电视网、电台、制片公司、发行方或节目均无关联，不受其认可、赞助或资助。所有节目均非付费推广，任何链接都不会为我们带来佣金。节目信息来自公开发布的节目表，可能随时变更、被替换，并因地区而异，恕不另行通知；请务必向当地电视台核实。这些节目中有许多直接涉及死亡、临终、重症与丧失，部分含有成人题材，并不适合儿童，也并非适合每一位丧亲者。请阅读内容提示，按自己的判断选择，并可随时停止观看。本页内容不构成医疗、心理或治疗建议，观看节目也不能代替合格专业人士的照护。","channelPre":"数字子频道的频道号在每个地区都不同。要查看哪些免费频道能视盖您的地址，请参考 FCC 的","channelLink":"数字电视接收地图","channelPost":"。","crisis":"如果哀伤重得难以独自承受，请联系您信任的人、哀伤辅导师或丧亲支持小组。在美国，988 自杀与危机救助热线全天候开通，拨打或发短信至 988 即可。通话可提供 240 多种语言的口译服务。","creditPre":"节目整理：Grief Fest。","creditFrom":"节目表数据来自","noticeCache":"我们暂时无法获取本周节目表，因此您看到的是我们上次保存的内容。长青精选始终准确。","noticeEvergreen":"本周的节目表暂时无法获取。以下是我们常备的片单，这些关于哀伤、照护与疗愈的节目会定期重回免费无线电视。具体播出时间请咨询当地电视台。","englishNote":"节目名称和每周简介以英文显示，因为这些节目本身是英语播出的。","editorPick":"编辑推荐","filtersLabel":"筛选节目指南","themesLabel":"主题","weekOf":"本周：{range}","headingLibrary":"免费电视上的哀伤节目","subheadingLibrary":"关于哀伤、丧失与疗愈的影片和节目，它们会定期重回免费无线电视。无需有线电视，无需订阅，只需一根天线。"},"hi":{"langLabel":"भाषा","kicker":"Grief Fest की एक नि:शुल्क सेवा","heading":"इस सप्ताह मुफ़्त टीवी पर शोक के कार्यक्रम","subheading":"हर रविवार नई सूची: आने वाले सप्ताह में मुफ़्त ओवर-द-एयर टेलीविज़न पर प्रसारित होने वाली शोक, हानि और स्वस्थ होने से जुड़ी फ़िल्में और कार्यक्रम। केबल नहीं। सब्सक्रिप्शन नहीं। सिर्फ़ एक एंटीना।","loading":"इस सप्ताह की सूची लोड हो रही है…","weekAnytime":"सदाबहार चयन — हर सप्ताह के लिए","fWeek":"इस सप्ताह","fTrue":"सच्ची कहानियाँ और वृत्तचित्र","fDrama":"ड्रामा","fFamily":"बच्चों और किशोरों के लिए","fAnytime":"कभी भी देखें","statusMany":"“{filter}” में {total} में से {shown} कार्यक्रम दिखाए जा रहे हैं।","statusOne":"“{filter}” में {total} में से {shown} कार्यक्रम दिखाया जा रहा है।","statusEmpty":"अभी “{filter}” में कोई कार्यक्रम नहीं है।","showMoreMany":"{n} और कार्यक्रम दिखाएँ","showMoreOne":"1 और कार्यक्रम दिखाएँ","emptyBody":"इस श्रेणी में अभी कुछ नहीं है। हमारे स्थायी संग्रह के लिए “कभी भी देखें” देखें, या अगले सप्ताह लौटें — यह गाइड हर रविवार अपडेट होती है।","notesSummary":"सामग्री सूचनाएँ ({n})","audFamily":"सभी आयु वर्ग","audTeens":"किशोर और उससे बड़े","audAdults":"वयस्क","kDocumentary":"वृत्तचित्र","kTrue":"सच्ची कहानी","kBiography":"जीवनी","kDrama":"ड्रामा","kAnthology":"कथा-संकलन","kFilm":"फ़िल्म","kSeries":"धारावाहिक","kProgram":"कार्यक्रम","checkLocal":"अपने क्षेत्र की सूची देखें","minutes":"{n} मिनट","programInfo":"कार्यक्रम की जानकारी","newTab":" (नए टैब में खुलता है)","footHead":"देखने से पहले पढ़ें","disclaimer":"Grief Fest और MyGriefAngels.org यहाँ सूचीबद्ध किसी भी नेटवर्क, स्टेशन, स्टूडियो, वितरक या कार्यक्रम से संबद्ध नहीं हैं, न ही उनसे अनुमोदित, प्रायोजित या भुगतान-प्राप्त हैं। कोई भी कार्यक्रम भुगतान के बदले शामिल नहीं किया गया है और किसी लिंक से हमें कमीशन नहीं मिलता। यह सूची सार्वजनिक रूप से प्रकाशित कार्यक्रम-सारिणियों से बनी है और इसमें बिना सूचना के बदलाव, रद्दीकरण या क्षेत्र के अनुसार अंतर संभव है; कृपया अपने स्थानीय स्टेशन से पुष्टि करें। इनमें से कई कार्यक्रम सीधे मृत्यु, जीवन के अंतिम समय, गंभीर बीमारी और हानि से जुड़े हैं, और कुछ में वयस्क विषय हैं जो बच्चों के लिए या हर शोकसंतप्त व्यक्ति के लिए उपयुक्त नहीं हैं। कृपया सामग्री सूचनाएँ पढ़ें, अपने विवेक से चुनें, और कभी भी देखना बंद कर दें। यहाँ कुछ भी चिकित्सकीय, मनोवैज्ञानिक या चिकित्सीय सलाह नहीं है, और कोई कार्यक्रम देखना योग्य पेशेवर की देखभाल का विकल्प नहीं है।","channelPre":"डिजिटल सबचैनलों के नंबर हर क्षेत्र में अलग होते हैं। यह जानने के लिए कि आपके पते पर कौन-से मुफ़्त चैनल पहुँचते हैं, FCC का ","channelLink":"DTV रिसेप्शन मैप","channelPost":" देखें।","crisis":"यदि शोक अकेले सहने से बड़ा लगने लगे, तो किसी भरोसेमंद व्यक्ति, शोक परामर्शदाता या सहायता समूह से संपर्क करें। अमेरिका में 988 Suicide & Crisis Lifeline दिन-रात उपलब्ध है — 988 पर कॉल या संदेश भेजें। फ़ोन पर 240 से अधिक भाषाओं में दुभाषिया सेवा उपलब्ध है।","creditPre":"सूची Grief Fest द्वारा संकलित।","creditFrom":"कार्यक्रम-सारिणी का डेटा","noticeCache":"इस सप्ताह की सूची अभी नहीं मिल सकी, इसलिए आपको हमारी पिछली सहेजी हुई सूची दिख रही है। सदाबहार चयन हमेशा सही रहता है।","noticeEvergreen":"इस सप्ताह की प्रसारण सूची अभी उपलब्ध नहीं है। नीचे शोक, देखभाल और स्वस्थ होने पर हमारा स्थायी संग्रह है, जो मुफ़्त ओवर-द-एयर टेलीविज़न पर नियमित लौटता है। समय के लिए अपने स्थानीय स्टेशन से पता करें।","englishNote":"कार्यक्रमों के नाम और साप्ताहिक विवरण अंग्रेज़ी में हैं, क्योंकि ये प्रसारण अंग्रेज़ी में होते हैं।","editorPick":"संपादक की पसंद","filtersLabel":"गाइड छाँटें","themesLabel":"विषय","weekOf":"{range} का सप्ताह","headingLibrary":"मुफ़्त टीवी पर शोक के कार्यक्रम","subheadingLibrary":"शोक, हानि और स्वस्थ होने से जुड़ी फ़िल्में और कार्यक्रम, जो मुफ़्त ओवर-द-एयर टेलीविज़न पर नियमित लौटते हैं। केबल नहीं। सब्सक्रिप्शन नहीं। सिर्फ़ एक एंटीना।"}},"themes":{"en":{"Loss of a spouse or partner":"Loss of a spouse or partner","Loss of a parent":"Loss of a parent","Loss of a child":"Loss of a child","Loss of a sibling":"Loss of a sibling","Pregnancy and infant loss":"Pregnancy and infant loss","Anticipatory grief and caregiving":"Anticipatory grief and caregiving","Hospice and end-of-life care":"Hospice and end-of-life care","Dementia and the long goodbye":"Dementia and the long goodbye","Sudden loss":"Sudden loss","Suicide loss":"Suicide loss","Overdose loss":"Overdose loss","Military and line-of-duty loss":"Military and line-of-duty loss","Pet loss":"Pet loss","Collective and community grief":"Collective and community grief","Grief in later life":"Grief in later life","Children and teens grieving":"Children and teens grieving","Rebuilding and finding meaning":"Rebuilding and finding meaning","Memory, legacy and remembrance":"Memory, legacy and remembrance"},"es":{"Loss of a spouse or partner":"Pérdida de la pareja o del cónyuge","Loss of a parent":"Pérdida de un padre o una madre","Loss of a child":"Pérdida de un hijo o una hija","Loss of a sibling":"Pérdida de un hermano o una hermana","Pregnancy and infant loss":"Pérdida gestacional y perinatal","Anticipatory grief and caregiving":"Duelo anticipado y cuidado de un ser querido","Hospice and end-of-life care":"Cuidados paliativos y final de la vida","Dementia and the long goodbye":"Demencia y la larga despedida","Sudden loss":"Pérdida repentina","Suicide loss":"Duelo por suicidio","Overdose loss":"Duelo por sobredosis","Military and line-of-duty loss":"Pérdida militar o en acto de servicio","Pet loss":"Pérdida de una mascota","Collective and community grief":"Duelo colectivo y comunitario","Grief in later life":"El duelo en la vejez","Children and teens grieving":"Niños y adolescentes en duelo","Rebuilding and finding meaning":"Reconstruir y encontrar sentido","Memory, legacy and remembrance":"Memoria, legado y recuerdo"},"fr":{"Loss of a spouse or partner":"Perte d'un conjoint ou d'un partenaire","Loss of a parent":"Perte d'un parent","Loss of a child":"Perte d'un enfant","Loss of a sibling":"Perte d'un frère ou d'une sœur","Pregnancy and infant loss":"Deuil périnatal","Anticipatory grief and caregiving":"Deuil anticipé et rôle d'aidant","Hospice and end-of-life care":"Soins palliatifs et fin de vie","Dementia and the long goodbye":"Démence et le long adieu","Sudden loss":"Perte soudaine","Suicide loss":"Deuil après un suicide","Overdose loss":"Deuil après une overdose","Military and line-of-duty loss":"Perte militaire ou en service","Pet loss":"Perte d'un animal de compagnie","Collective and community grief":"Deuil collectif et communautaire","Grief in later life":"Le deuil au grand âge","Children and teens grieving":"Enfants et adolescents en deuil","Rebuilding and finding meaning":"Se reconstruire et trouver du sens","Memory, legacy and remembrance":"Mémoire, héritage et souvenir"},"pt":{"Loss of a spouse or partner":"Perda do cônjuge ou companheiro","Loss of a parent":"Perda de um dos pais","Loss of a child":"Perda de um filho","Loss of a sibling":"Perda de um irmão ou irmã","Pregnancy and infant loss":"Perda gestacional e neonatal","Anticipatory grief and caregiving":"Luto antecipatório e cuidado","Hospice and end-of-life care":"Cuidados paliativos e fim da vida","Dementia and the long goodbye":"Demência e a longa despedida","Sudden loss":"Perda repentina","Suicide loss":"Luto por suicídio","Overdose loss":"Luto por overdose","Military and line-of-duty loss":"Perda militar ou em serviço","Pet loss":"Perda de um animal de estimação","Collective and community grief":"Luto coletivo e comunitário","Grief in later life":"Luto na terceira idade","Children and teens grieving":"Crianças e adolescentes em luto","Rebuilding and finding meaning":"Reconstruir e encontrar sentido","Memory, legacy and remembrance":"Memória, legado e lembrança"},"zh":{"Loss of a spouse or partner":"失去配偶或伴侣","Loss of a parent":"失去父母","Loss of a child":"失去孩子","Loss of a sibling":"失去兄弟姐妹","Pregnancy and infant loss":"流产与婴儿夽折","Anticipatory grief and caregiving":"预期性哀伤与照护","Hospice and end-of-life care":"临终关怀与生命末期","Dementia and the long goodbye":"失智症与漫长的告别","Sudden loss":"骤然失去","Suicide loss":"自杀离世的哀伤","Overdose loss":"药物过量离世的哀伤","Military and line-of-duty loss":"军人与因公殉职","Pet loss":"失去宠物","Collective and community grief":"集体与社区哀伤","Grief in later life":"晚年的哀伤","Children and teens grieving":"儿童与青少年的哀伤","Rebuilding and finding meaning":"重建生活与寻找意义","Memory, legacy and remembrance":"记忆、传承与追思"},"hi":{"Loss of a spouse or partner":"जीवनसाथी या साथी का निधन","Loss of a parent":"माता-पिता का निधन","Loss of a child":"संतान का निधन","Loss of a sibling":"भाई-बहन का निधन","Pregnancy and infant loss":"गर्भपात और शिशु की मृत्यु","Anticipatory grief and caregiving":"आसन्न शोक और देखभाल","Hospice and end-of-life care":"उपशामक देखभाल और जीवन का अंतिम समय","Dementia and the long goodbye":"मनोभ्रंश और लंबी विदाई","Sudden loss":"आकस्मिक हानि","Suicide loss":"आत्महत्या से हुई हानि","Overdose loss":"नशे की अधिक मात्रा से हुई हानि","Military and line-of-duty loss":"सैन्य या कर्तव्य-निर्वहन में हानि","Pet loss":"पालतू पशु का निधन","Collective and community grief":"सामूहिक और सामुदायिक शोक","Grief in later life":"वृद्धावस्था में शोक","Children and teens grieving":"बच्चों और किशोरों का शोक","Rebuilding and finding meaning":"जीवन को फिर से गढ़ना और अर्थ खोजना","Memory, legacy and remembrance":"स्मृति, विरासत और याद"}},"notes":{"en":{"on-screen death":"on-screen death","death of a child":"death of a child","suicide loss":"suicide loss","overdose loss":"overdose loss","medical and hospital scenes":"medical and hospital scenes","dementia and cognitive decline":"dementia and cognitive decline","sudden or accidental death":"sudden or accidental death","military loss":"military loss","pet loss":"pet loss","religious ritual depicted":"religious ritual depicted"},"es":{"on-screen death":"muerte en pantalla","death of a child":"muerte de un niño","suicide loss":"duelo por suicidio","overdose loss":"duelo por sobredosis","medical and hospital scenes":"escenas médicas y hospitalarias","dementia and cognitive decline":"demencia y deterioro cognitivo","sudden or accidental death":"muerte repentina o accidental","military loss":"pérdida militar","pet loss":"pérdida de una mascota","religious ritual depicted":"rituales religiosos representados"},"fr":{"on-screen death":"mort à l'écran","death of a child":"mort d'un enfant","suicide loss":"deuil après un suicide","overdose loss":"deuil après une overdose","medical and hospital scenes":"scènes médicales et hospitalières","dementia and cognitive decline":"démence et déclin cognitif","sudden or accidental death":"mort soudaine ou accidentelle","military loss":"perte militaire","pet loss":"perte d'un animal de compagnie","religious ritual depicted":"rituel religieux représenté"},"pt":{"on-screen death":"morte em cena","death of a child":"morte de uma criança","suicide loss":"luto por suicídio","overdose loss":"luto por overdose","medical and hospital scenes":"cenas médicas e hospitalares","dementia and cognitive decline":"demência e declínio cognitivo","sudden or accidental death":"morte repentina ou acidental","military loss":"perda militar","pet loss":"perda de um animal de estimação","religious ritual depicted":"ritual religioso retratado"},"zh":{"on-screen death":"片中出现死亡","death of a child":"孩子离世","suicide loss":"自杀离世","overdose loss":"药物过量离世","medical and hospital scenes":"医疗与医院场景","dementia and cognitive decline":"失智与认知衰退","sudden or accidental death":"骤然或意外死亡","military loss":"军人阵亡","pet loss":"宠物离世","religious ritual depicted":"出现宗教仪式"},"hi":{"on-screen death":"पर्दे पर मृत्यु","death of a child":"बच्चे की मृत्यु","suicide loss":"आत्महत्या से हानि","overdose loss":"नशे की अधिक मात्रा से हानि","medical and hospital scenes":"चिकित्सा और अस्पताल के दृश्य","dementia and cognitive decline":"मनोभ्रंश और स्मृति-ह्रास","sudden or accidental death":"आकस्मिक या दुर्घटनावश मृत्यु","military loss":"सैन्य हानि","pet loss":"पालतू पशु की मृत्यु","religious ritual depicted":"धार्मिक अनुष्ठान का चित्रण"}},"evergreen":{"en":{"ev-speaking-grief":{"s":"A public television documentary that follows several grieving families and asks why American culture handles loss so poorly, and what genuine support actually looks like.","w":"It is the rare program made expressly for bereaved people and the people around them. It normalizes grief rather than resolving it, which is why we lead with it."},"ev-being-mortal":{"s":"Surgeon and writer Atul Gawande examines how doctors talk, and fail to talk, with patients who are dying, and what families carry afterward.","w":"The single most useful program we know of for anticipatory grief. It gives families language for conversations they are dreading."},"ev-caring-for-mom-and-dad":{"s":"A look at the millions of adults caring for aging parents, the strain it places on them, and the grief that begins long before a death.","w":"Names anticipatory grief directly and treats exhausted caregivers as people worth caring for."},"ev-alzheimers-every-minute":{"s":"A documentary on the scale of Alzheimer's disease in the United States, told through families living inside the long goodbye.","w":"For families grieving a person who is still here. The 'ambiguous loss' of dementia rarely gets named on television."},"ev-genius-of-marian":{"s":"A son films his mother as early-onset Alzheimer's takes hold, while she tries to finish a book about her own mother, a painter.","w":"A first-person family record of losing someone by degrees, made with unusual tenderness."},"ev-call-the-midwife":{"s":"Nurse-midwives in London's East End meet families at the edges of birth and death across two decades of post-war change.","w":"One of the few long-running dramas that lets a loss sit unresolved for a whole episode, particularly around stillbirth and infant death."},"ev-last-tango":{"s":"Two widowed people in their seventies reconnect sixty years after they first knew each other, and their grown families have to make room for it.","w":"Treats late-life widowhood as the start of something rather than only an ending, without pretending the grief is finished."},"ev-stories-from-the-stage":{"s":"Ordinary people tell true stories from their own lives in front of a live audience. Episodes regularly circle loss, caregiving and remembrance.","w":"Short, first-person and true. A good entry point for someone who cannot sit with a feature-length film yet."},"ev-america-reframed":{"s":"An independent documentary series on American life. Several seasons include films on overdose loss, caregiving, hospice work and community mourning.","w":"Reliably returns to grief that communities carry together, not only grief inside one household."},"ev-independent-lens":{"s":"PBS's independent documentary showcase. Look for episodes on hospice work, caregiving, memorial-making and families after a loss.","w":"An anthology worth watching the listings for. Our weekly feed flags the specific episodes that fit."},"ev-pov":{"s":"Television's longest-running independent documentary series, including international work presented with English subtitles.","w":"The most consistent source of first-person films about loss available free over the air."},"ev-finding-your-roots":{"s":"Guests learn the histories of ancestors they never met, and often meet their own grief partway through.","w":"Gentle, often hopeful, and good company for anyone whose grief has turned toward legacy and family memory."},"ev-sesame-mr-hooper":{"s":"After the death of actor Will Lee, the program told children plainly that Mr. Hooper was not coming back, and let Big Bird be sad about it.","w":"Still the clearest model we have for telling a child the truth about death without softening it into confusion."},"ev-mister-rogers-death":{"s":"Fred Rogers addressed the death of a pet goldfish, and later death more broadly, in his ordinary unhurried register.","w":"Written for frightened children and, as many bereaved adults discover, for them too."}},"es":{"ev-speaking-grief":{"s":"Un documental de la televisión pública que sigue a varias familias en duelo y pregunta por qué la cultura estadounidense maneja tan mal la pérdida, y cómo es el apoyo que de verdad ayuda.","w":"Es el raro programa hecho expresamente para las personas en duelo y para quienes las rodean. Normaliza el duelo en lugar de resolverlo."},"ev-being-mortal":{"s":"El cirujano y escritor Atul Gawande examina cómo los médicos hablan, y dejan de hablar, con los pacientes que están muriendo, y qué cargan las familias después.","w":"El programa más útil que conocemos sobre el duelo anticipado. Da a las familias palabras para la conversación que más temen."},"ev-caring-for-mom-and-dad":{"s":"Un retrato de los millones de adultos que cuidan a sus padres mayores, el desgaste que eso supone y el duelo que empieza mucho antes de la muerte.","w":"Nombra el duelo anticipado de forma directa y trata a los cuidadores agotados como personas que también merecen cuidado."},"ev-alzheimers-every-minute":{"s":"Un documental sobre la magnitud del alzhéimer en Estados Unidos, contado a través de familias que viven dentro de la larga despedida.","w":"Para quienes lloran a una persona que todavía está aquí. La pérdida ambigua de la demencia casi nunca se nombra en televisión."},"ev-genius-of-marian":{"s":"Un hijo filma a su madre mientras el alzhéimer precoz avanza, y ella intenta terminar un libro sobre su propia madre, una pintora.","w":"Un registro familiar en primera persona de perder a alguien poco a poco, hecho con una ternura poco común."},"ev-call-the-midwife":{"s":"Las enfermeras parteras del East End de Londres acompañan a las familias en los bordes del nacimiento y de la muerte a lo largo de dos décadas de posguerra.","w":"Uno de los pocos dramas largos que deja una pérdida sin resolver durante un episodio entero, sobre todo en torno a la muerte fetal y neonatal."},"ev-last-tango":{"s":"Dos personas viudas, ya en sus setenta, se reencuentran sesenta años después de conocerse, y sus familias adultas tienen que hacerles sitio.","w":"Trata la viudez en la vejez como el comienzo de algo, sin fingir que el duelo ha terminado."},"ev-stories-from-the-stage":{"s":"Personas corrientes cuentan historias verdaderas de su propia vida ante un público en directo. Muchos episodios giran en torno a la pérdida, el cuidado y el recuerdo.","w":"Breve, en primera persona y real. Una buena puerta de entrada para quien todavía no puede con una película entera."},"ev-america-reframed":{"s":"Una serie de documentales independientes sobre la vida estadounidense, con episodios sobre el duelo por sobredosis, el cuidado, los cuidados paliativos y el luto comunitario.","w":"Vuelve una y otra vez al duelo que carga una comunidad entera, no solo al que ocurre dentro de una casa."},"ev-independent-lens":{"s":"El escaparate de documental independiente de PBS. Busque episodios sobre cuidados paliativos, cuidado de un ser querido, memoriales y familias después de una pérdida.","w":"Una antología que merece que vigile la programación. Nuestra guía semanal señala los episodios concretos que encajan."},"ev-pov":{"s":"La serie de documental independiente más longeva de la televisión, incluida obra internacional presentada con subtítulos en inglés.","w":"La fuente más constante de películas en primera persona sobre la pérdida disponible de forma gratuita por antena."},"ev-finding-your-roots":{"s":"Los invitados descubren la historia de antepasados que nunca conocieron, y a mitad de camino suelen encontrarse con su propio duelo.","w":"Suave y a menudo esperanzador; buena compañía para quien ya vive el duelo desde el legado y la memoria familiar."},"ev-sesame-mr-hooper":{"s":"Tras la muerte del actor Will Lee, el programa dijo a los niños con claridad que el señor Hooper no iba a volver, y dejó que Big Bird estuviera triste por ello.","w":"Sigue siendo el modelo más claro que tenemos para decirle la verdad a un niño sobre la muerte sin suavizarla hasta la confusión."},"ev-mister-rogers-death":{"s":"Fred Rogers habló de la muerte de un pez de colores y, más adelante, de la muerte en general, con su tono de siempre, sin prisa.","w":"Escrito para niños asustados y, como descubren muchos adultos en duelo, también para ellos."}},"fr":{"ev-speaking-grief":{"s":"Un documentaire de la télévision publique qui suit plusieurs familles endeuillées et demande pourquoi la culture américaine gère si mal la perte, et à quoi ressemble un soutien qui aide vraiment.","w":"L'un des rares programmes conçus expressément pour les personnes endeuillées et leur entourage. Il normalise le deuil au lieu de le résoudre."},"ev-being-mortal":{"s":"Le chirurgien et écrivain Atul Gawande examine la façon dont les médecins parlent, et ne parlent pas, aux patients en fin de vie, et ce que les familles portent ensuite.","w":"Le programme le plus utile que nous connaissions sur le deuil anticipé. Il donne aux familles des mots pour la conversation qu'elles redoutent."},"ev-caring-for-mom-and-dad":{"s":"Un regard sur les millions d'adultes qui s'occupent de parents âgés, sur l'épuisement que cela entraîne et sur le deuil qui commence bien avant la mort.","w":"Il nomme le deuil anticipé sans détour et traite les aidants épuisés comme des personnes qui méritent, elles aussi, d'être soutenues."},"ev-alzheimers-every-minute":{"s":"Un documentaire sur l'ampleur de la maladie d'Alzheimer aux États-Unis, raconté à travers des familles qui vivent le long adieu.","w":"Pour ceux qui pleurent une personne encore présente. La perte ambiguë de la démence est rarement nommée à la télévision."},"ev-genius-of-marian":{"s":"Un fils filme sa mère tandis que l'Alzheimer précoce s'installe, pendant qu'elle tente d'achever un livre sur sa propre mère, peintre.","w":"Un journal familial à la première personne sur le fait de perdre quelqu'un par degrés, filmé avec une tendresse rare."},"ev-call-the-midwife":{"s":"Des sages-femmes de l'East End londonien accompagnent les familles aux frontières de la naissance et de la mort, sur deux décennies d'après-guerre.","w":"L'une des rares séries longues à laisser une perte sans résolution pendant tout un épisode, en particulier autour de la mortinaissance."},"ev-last-tango":{"s":"Deux veufs septuagénaires se retrouvent soixante ans après s'être connus, et leurs enfants adultes doivent leur faire une place.","w":"Traite le veuvage tardif comme le début de quelque chose, sans prétendre que le deuil est terminé."},"ev-stories-from-the-stage":{"s":"Des gens ordinaires racontent des histoires vraies de leur vie devant un public. Beaucoup d'épisodes tournent autour de la perte, de l'accompagnement et du souvenir.","w":"Court, à la première personne et vrai. Une bonne porte d'entrée pour qui ne peut pas encore affronter un long métrage."},"ev-america-reframed":{"s":"Une série de documentaires indépendants sur la vie américaine, avec des films sur le deuil après une overdose, l'accompagnement, les soins palliatifs et le deuil collectif.","w":"Revient régulièrement au deuil porté par toute une communauté, et pas seulement à celui d'un foyer."},"ev-independent-lens":{"s":"La vitrine du documentaire indépendant de PBS. Cherchez les épisodes sur les soins palliatifs, l'accompagnement, les mémoriaux et les familles après une perte.","w":"Une anthologie dont il vaut la peine de surveiller la grille. Notre guide hebdomadaire signale les épisodes qui conviennent."},"ev-pov":{"s":"La plus ancienne série de documentaires indépendants de la télévision, y compris des œuvres internationales présentées avec des sous-titres anglais.","w":"La source la plus régulière de films à la première personne sur la perte, disponible gratuitement par voie hertzienne."},"ev-finding-your-roots":{"s":"Les invités découvrent l'histoire d'ancêtres qu'ils n'ont jamais connus, et croisent souvent leur propre deuil en chemin.","w":"Doux, souvent porteur d'espoir : une bonne compagnie pour qui aborde son deuil par l'héritage et la mémoire familiale."},"ev-sesame-mr-hooper":{"s":"Après la mort de l'acteur Will Lee, l'émission a dit clairement aux enfants que M. Hooper ne reviendrait pas, et a laissé Big Bird en être triste.","w":"Reste le modèle le plus clair pour dire la vérité à un enfant sur la mort sans l'adoucir jusqu'à la confusion."},"ev-mister-rogers-death":{"s":"Fred Rogers a parlé de la mort d'un poisson rouge, puis de la mort en général, sur son ton ordinaire et sans hâte.","w":"Écrit pour des enfants effrayés et, comme le découvrent bien des adultes endeuillés, pour eux aussi."}},"pt":{"ev-speaking-grief":{"s":"Um documentário da televisão pública que acompanha várias famílias enlutadas e pergunta por que a cultura norte-americana lida tão mal com a perda, e como é o apoio que realmente ajuda.","w":"É o raro programa feito expressamente para pessoas enlutadas e para quem está ao lado delas. Normaliza o luto em vez de resolvê-lo."},"ev-being-mortal":{"s":"O cirurgião e escritor Atul Gawande examina como os médicos falam, e deixam de falar, com pacientes que estão morrendo, e o que as famílias carregam depois.","w":"O programa mais útil que conhecemos sobre luto antecipatório. Dá às famílias palavras para a conversa que elas mais temem."},"ev-caring-for-mom-and-dad":{"s":"Um olhar sobre os milhões de adultos que cuidam de pais idosos, o desgaste que isso traz e o luto que começa muito antes da morte.","w":"Nomeia o luto antecipatório de forma direta e trata cuidadores exaustos como pessoas que também merecem cuidado."},"ev-alzheimers-every-minute":{"s":"Um documentário sobre a dimensão do Alzheimer nos Estados Unidos, contado por meio de famílias que vivem dentro da longa despedida.","w":"Para quem chora uma pessoa que ainda está aqui. A perda ambígua da demência quase nunca é nomeada na televisão."},"ev-genius-of-marian":{"s":"Um filho filma a mãe enquanto o Alzheimer precoce avança, e ela tenta terminar um livro sobre a própria mãe, uma pintora.","w":"Um registro familiar em primeira pessoa sobre perder alguém aos poucos, feito com uma ternura incomum."},"ev-call-the-midwife":{"s":"Enfermeiras obstétricas do East End de Londres acompanham famílias nas bordas do nascimento e da morte ao longo de duas décadas do pós-guerra.","w":"Uma das poucas séries longas que deixa uma perda sem resolução por um episódio inteiro, sobretudo em torno do natimorto e da morte neonatal."},"ev-last-tango":{"s":"Dois viúvos na casa dos setenta se reencontram sessenta anos depois de se conhecerem, e suas famílias adultas precisam abrir espaço.","w":"Trata a viuvez na velhice como o começo de algo, sem fingir que o luto acabou."},"ev-stories-from-the-stage":{"s":"Pessoas comuns contam histórias verdadeiras da própria vida diante de uma plateia. Muitos episódios giram em torno da perda, do cuidado e da lembrança.","w":"Curto, em primeira pessoa e real. Uma boa porta de entrada para quem ainda não consegue encarar um longa-metragem."},"ev-america-reframed":{"s":"Uma série de documentários independentes sobre a vida norte-americana, com filmes sobre luto por overdose, cuidado, cuidados paliativos e luto comunitário.","w":"Volta com frequência ao luto que uma comunidade inteira carrega, não apenas ao que acontece dentro de uma casa."},"ev-independent-lens":{"s":"A vitrine de documentário independente da PBS. Procure episódios sobre cuidados paliativos, cuidado de familiares, memoriais e famílias depois de uma perda.","w":"Uma antologia que vale acompanhar na grade. Nosso guia semanal aponta os episódios específicos que se encaixam."},"ev-pov":{"s":"A série de documentários independentes mais longeva da televisão, incluindo obras internacionais apresentadas com legendas em inglês.","w":"A fonte mais constante de filmes em primeira pessoa sobre a perda disponível gratuitamente pelo ar."},"ev-finding-your-roots":{"s":"Os convidados conhecem a história de antepassados que nunca encontraram e, no meio do caminho, costumam encontrar o próprio luto.","w":"Suave e muitas vezes esperançoso; boa companhia para quem vive o luto pelo lado do legado e da memória familiar."},"ev-sesame-mr-hooper":{"s":"Depois da morte do ator Will Lee, o programa disse às crianças com clareza que o Sr. Hooper não voltaria, e deixou Big Bird ficar triste com isso.","w":"Continua sendo o modelo mais claro que temos para contar a verdade sobre a morte a uma criança sem suavizá-la até virar confusão."},"ev-mister-rogers-death":{"s":"Fred Rogers falou sobre a morte de um peixinho e, mais tarde, sobre a morte em geral, no seu tom comum e sem pressa.","w":"Escrito para crianças assustadas e, como muitos adultos enlutados descobrem, para eles também."}},"zh":{"ev-speaking-grief":{"s":"一部公共电视纪录片，跟随几个失去亲人的家庭，追问美国社会为何如此不善于面对丧失，以及真正有用的支持是什么样子。","w":"这是少有的专为丧亲者及其身边人制作的节目。它让哀伤成为常态，而不是急着把它解决掉。"},"ev-being-mortal":{"s":"外科医生兼作家阿图·葛文德探讨医生如何与临终病人交谈、又如何回避这些交谈，以及家属此后要背负什么。","w":"我们所知对预期性哀伤最有帮助的节目。它为家属提供了面对最难开口那场谈话的语言。"},"ev-caring-for-mom-and-dad":{"s":"聚焦数百万照顾年迈父母的成年人，他们承受的压力，以及早在死亡之前就已开始的哀伤。","w":"直接点出预期性哀伤，并把精疲力竭的照顾者当作同样值得被照顾的人。"},"ev-alzheimers-every-minute":{"s":"一部关于阿尔茨海默病在美国规模的纪录片，透过身处漫长告别之中的家庭讲述。","w":"献给那些为仍在身边的人而哀伤的家庭。失智带来的模糊性丧失，在电视上很少被真正说出口。"},"ev-genius-of-marian":{"s":"儿子用镜头记录母亲早发性阿尔茨海默病的进程，而她仍想完成一本关于自己母亲——一位画家——的书。","w":"一份第一人称的家庭记录，关于一点一点失去一个人，拍得格外温柔。"},"ev-call-the-midwife":{"s":"伦敦东区的助产护士陪伴家庭走过生与死的边界，跨越战后二十年的变迁。","w":"极少数愿意让一次丧失在整集里不被化解的长篇剧集，尤其是围绕死产与婴儿夽折的部分。"},"ev-last-tango":{"s":"两位七十多岁的丧偶者在相识六十年后重逢，而他们各自成年的家人必须为此腾出位置。","w":"把晚年丧偶当作某件事的开始，同时并不假装哀伤已经结束。"},"ev-stories-from-the-stage":{"s":"普通人在现场观众面前讲述自己生命中的真实故事。许多集都围绕丧失、照护与纪念。","w":"短小、第一人称、真实。对还无法坐着看完一部长片的人来说，是很好的入口。"},"ev-america-reframed":{"s":"一部关于美国生活的独立纪录片系列，包含药物过量离世的哀伤、照护、临终关怀工作与社区悼念等题材。","w":"它一再回到整个社区共同承担的哀伤，而不只是一个家庭内部的哀伤。"},"ev-independent-lens":{"s":"PBS 的独立纪录片展映。可留意关于临终关怀、照护、纪念仪式以及丧亲家庭的那几集。","w":"一个值得盯着节目表的选集。我们的每周指南会标出其中合适的具体集数。"},"ev-pov":{"s":"电视史上播出时间最长的独立纪录片系列，其中包含配有英文字幕的国际作品。","w":"免费无线电视上，关于丧失的第一人称影片最稳定的来源。"},"ev-finding-your-roots":{"s":"嘉宾了解自己从未谋面的祖辈的身世，并常常在半途遇见自己的哀伤。","w":"温和，常带希望。对已把哀伤转向传承与家族记忆的人来说，是很好的陪伴。"},"ev-sesame-mr-hooper":{"s":"演员威尔·李去世后，节目明确告诉孩子们胡珀先生不会再回来了，并允许大鸟为此难过。","w":"直到今天，它仍是我们所见最清楚的示范：如何把死亡的真相告诉孩子，而不把它柔化成困惑。"},"ev-mister-rogers-death":{"s":"弗雷德·罗杰斯谈到一条金鱼的死，后来也谈到死亡本身，语气一如既往地平常、不慌不忙。","w":"写给受惊的孩子，而许多丧亲的成年人发现，它也写给自己。"}},"hi":{"ev-speaking-grief":{"s":"सार्वजनिक टेलीविज़न का एक वृत्तचित्र, जो शोक में डूबे कई परिवारों के साथ चलता है और पूछता है कि अमेरिकी संस्कृति हानि को इतने बुरे ढंग से क्यों संभालती है।","w":"यह उन दुर्लभ कार्यक्रमों में है जो खासकर शोकसंतप्त लोगों और उनके आसपास के लोगों के लिए बना है।"},"ev-being-mortal":{"s":"सर्जन और लेखक अतुल गवांडे यह देखते हैं कि डॉक्टर मरणासन्न मरीज़ों से कैसे बात करते हैं, और कैसे नहीं कर पाते, और उसके बाद परिवार क्या ढोते हैं।","w":"आसन्न शोक पर हमारी जानकारी का सबसे उपयोगी कार्यक्रम। यह परिवारों को उस बातचीत के लिए शब्द देता है जिससे वे सबसे अधिक डरते हैं।"},"ev-caring-for-mom-and-dad":{"s":"उन लाखों वयस्कों पर एक नज़र जो बुज़ुर्ग माता-पिता की देखभाल करते हैं, उस पर पड़ने वाला बोझ, और वह शोक जो मृत्यु से बहुत पहले शुरू हो जाता है।","w":"यह आसन्न शोक को सीधे नाम देता है और थके हुए देखभालकर्ताओं को ऐसे लोगों की तरह देखता है जिनकी देखभाल भी ज़रूरी है।"},"ev-alzheimers-every-minute":{"s":"अमेरिका में अल्ज़ाइमर के विस्तार पर एक वृत्तचित्र, जो उन परिवारों के ज़रिए कहा गया है जो लंबी विदाई के भीतर जी रहे हैं।","w":"उनके लिए जो किसी ऐसे व्यक्ति के लिए शोक मना रहे हैं जो अब भी यहीं है। मनोभ्रंश की यह अस्पष्ट हानि टीवी पर शायद ही कभी नाम पाती है।"},"ev-genius-of-marian":{"s":"एक बेटा अपनी माँ को फ़िल्माता है जब कम उम्र का अल्ज़ाइमर बढ़ रहा है, और वे अपनी ही माँ, एक चित्रकार, पर लिखी किताब पूरी करने की कोशिश कर रही हैं।","w":"किसी को धीरे-धीरे खोने का प्रथम-पुरुष पारिवारिक दस्तावेज़, असाधारण कोमलता के साथ बनाया गया।"},"ev-call-the-midwife":{"s":"लंदन के ईस्ट एंड की दाई-नर्सें युद्ध के बाद के दो दशकों में जन्म और मृत्यु की कगार पर परिवारों के साथ खड़ी रहती हैं।","w":"उन गिनी-चुनी लंबी श्रृंखलाओं में से एक जो किसी हानि को पूरे एपिसोड तक अनसुलझा रहने देती है।"},"ev-last-tango":{"s":"सत्तर पार के दो विधुर-विधवा एक-दूसरे से साठ साल बाद फिर मिलते हैं, और उनके वयस्क परिवारों को इसके लिए जगह बनानी पड़ती है।","w":"यह वृद्धावस्था के वैधव्य को किसी चीज़ की शुरुआत मानता है, बिना यह दिखावा किए कि शोक समाप्त हो गया है।"},"ev-stories-from-the-stage":{"s":"आम लोग जीवंत दर्शकों के सामने अपने जीवन की सच्ची कहानियाँ सुनाते हैं। कई एपिसोड हानि, देखभाल और स्मृति के इर्द-गिर्द घूमते हैं।","w":"छोटा, प्रथम-पुरुष और सच्चा। उनके लिए अच्छा प्रवेश-द्वार जो अभी पूरी फ़िल्म नहीं देख सकते।"},"ev-america-reframed":{"s":"अमेरिकी जीवन पर स्वतंत्र वृत्तचित्रों की एक श्रृंखला, जिसमें नशे से हुई हानि, देखभाल, उपशामक सेवा और सामुदायिक शोक पर फ़िल्में शामिल हैं।","w":"यह बार-बार उस शोक पर लौटता है जिसे पूरा समुदाय मिलकर ढोता है।"},"ev-independent-lens":{"s":"PBS का स्वतंत्र वृत्तचित्र मंच। उपशामक देखभाल, देखभालकर्ताओं, स्मारकों और हानि के बाद के परिवारों पर बने एपिसोड देखें।","w":"ऐसा संकलन जिसकी सूची पर नज़र रखना सार्थक है। हमारी साप्ताहिक गाइड उपयुक्त एपिसोड चिह्नित करती है।"},"ev-pov":{"s":"टेलीविज़न की सबसे लंबे समय तक चलने वाली स्वतंत्र वृत्तचित्र श्रृंखला, जिसमें अंग्रेज़ी उपशीर्षक के साथ अंतरराष्ट्रीय फ़िल्में भी शामिल हैं।","w":"मुफ़्त ओवर-द-एयर टेलीविज़न पर हानि के बारे में प्रथम-पुरुष फ़िल्मों का सबसे भरोसेमंद स्रोत।"},"ev-finding-your-roots":{"s":"मेहमान उन पूर्वजों का इतिहास जानते हैं जिनसे वे कभी नहीं मिले, और अक्सर रास्ते में अपने ही शोक से मिल जाते हैं।","w":"कोमल और अक्सर आशा भरा; उनके लिए अच्छा साथ जिनका शोक अब विरासत और पारिवारिक स्मृति की ओर मुड़ चुका है।"},"ev-sesame-mr-hooper":{"s":"अभिनेता विल ली के निधन के बाद कार्यक्रम ने बच्चों को साफ़ कहा कि मिस्टर हूपर अब वापस नहीं आएँगे, और बिग बर्ड को इसके लिए उदास होने दिया।","w":"आज भी यह सबसे स्पष्ट उदाहरण है कि किसी बच्चे को मृत्यु का सच कैसे बताया जाए, उसे उलझन में बदले बिना।"},"ev-mister-rogers-death":{"s":"फ़्रेड रोजर्स ने एक सुनहरी मछली की मृत्यु पर, और बाद में मृत्यु पर आमतौर पर, अपने सामान्य शांत स्वर में बात की।","w":"डरे हुए बच्चों के लिए लिखा गया और, जैसा कई शोकसंतप्त वयस्क पाते हैं, उनके लिए भी।"}}}};
+
+  /* ------------------------------------------------------------------ */
+  /*  3. EVERGREEN FALLBACK                                              */
+  /*  Shown whenever the weekly feed cannot be reached. Compiled into    */
+  /*  the page, so the widget can never be blank.                        */
+  /* ------------------------------------------------------------------ */
+  var EVERGREEN = [{"id":"ev-speaking-grief","title":"Speaking Grief","kind":"documentary","priority_tier":1,"network":"PBS","audience":"teens-and-up","themes":["Rebuilding and finding meaning","Collective and community grief","Children and teens grieving"],"content_notes":["death of a child","sudden or accidental death","suicide loss"],"source_url":"https://speakinggrief.org/","runtime_min":56,"year":2020},{"id":"ev-being-mortal","title":"Being Mortal (Frontline)","kind":"documentary","priority_tier":1,"network":"PBS","audience":"adults","themes":["Anticipatory grief and caregiving","Hospice and end-of-life care"],"content_notes":["medical and hospital scenes","on-screen death"],"source_url":"https://www.pbs.org/wgbh/frontline/documentary/being-mortal/","runtime_min":54,"year":2015},{"id":"ev-caring-for-mom-and-dad","title":"Caring for Mom & Dad","kind":"documentary","priority_tier":1,"network":"PBS","audience":"family","themes":["Anticipatory grief and caregiving","Grief in later life"],"content_notes":["dementia and cognitive decline","medical and hospital scenes"],"source_url":"https://www.pbs.org/","runtime_min":56,"year":2015},{"id":"ev-alzheimers-every-minute","title":"Alzheimer's: Every Minute Counts","kind":"documentary","priority_tier":1,"network":"PBS","audience":"teens-and-up","themes":["Dementia and the long goodbye","Anticipatory grief and caregiving"],"content_notes":["dementia and cognitive decline"],"source_url":"https://www.pbs.org/","runtime_min":56,"year":2017},{"id":"ev-genius-of-marian","title":"The Genius of Marian (POV)","kind":"documentary","priority_tier":1,"network":"PBS","audience":"teens-and-up","themes":["Dementia and the long goodbye","Loss of a parent","Memory, legacy and remembrance"],"content_notes":["dementia and cognitive decline"],"source_url":"https://www.pbs.org/pov/","runtime_min":85,"year":2014},{"id":"ev-call-the-midwife","title":"Call the Midwife","kind":"drama","priority_tier":2,"network":"PBS","audience":"teens-and-up","themes":["Pregnancy and infant loss","Loss of a child","Rebuilding and finding meaning"],"content_notes":["death of a child","medical and hospital scenes","religious ritual depicted"],"source_url":"https://www.pbs.org/show/call-midwife/","runtime_min":60,"year":2012},{"id":"ev-last-tango","title":"Last Tango in Halifax","kind":"drama","priority_tier":2,"network":"PBS","audience":"adults","themes":["Loss of a spouse or partner","Grief in later life","Rebuilding and finding meaning"],"content_notes":["sudden or accidental death"],"source_url":"https://www.pbs.org/","runtime_min":60,"year":2012},{"id":"ev-stories-from-the-stage","title":"Stories from the Stage","kind":"documentary","priority_tier":1,"network":"World Channel","audience":"teens-and-up","themes":["Collective and community grief","Memory, legacy and remembrance","Rebuilding and finding meaning"],"content_notes":["sudden or accidental death","suicide loss"],"source_url":"https://worldchannel.org/show/stories-from-stage/","runtime_min":27,"year":2017},{"id":"ev-america-reframed","title":"America ReFramed","kind":"documentary","priority_tier":1,"network":"World Channel","audience":"adults","themes":["Collective and community grief","Overdose loss","Rebuilding and finding meaning"],"content_notes":["overdose loss","medical and hospital scenes"],"source_url":"https://worldchannel.org/show/america-reframed/","runtime_min":60,"year":2012},{"id":"ev-independent-lens","title":"Independent Lens","kind":"documentary","priority_tier":1,"network":"PBS","audience":"adults","themes":["Collective and community grief","Memory, legacy and remembrance"],"content_notes":["medical and hospital scenes"],"source_url":"https://www.pbs.org/independentlens/","runtime_min":60,"year":2002},{"id":"ev-pov","title":"POV","kind":"documentary","priority_tier":1,"network":"PBS","audience":"adults","themes":["Memory, legacy and remembrance","Loss of a parent","Collective and community grief"],"content_notes":["on-screen death","medical and hospital scenes"],"source_url":"https://www.pbs.org/pov/","runtime_min":90,"year":1988},{"id":"ev-finding-your-roots","title":"Finding Your Roots","kind":"documentary","priority_tier":2,"network":"PBS","audience":"family","themes":["Memory, legacy and remembrance","Loss of a parent"],"content_notes":[],"source_url":"https://www.pbs.org/weta/finding-your-roots/","runtime_min":60,"year":2012},{"id":"ev-sesame-mr-hooper","title":"Sesame Street: Farewell, Mr. Hooper","kind":"true-story","priority_tier":1,"network":"PBS","audience":"family","themes":["Children and teens grieving","Loss of a parent"],"content_notes":[],"source_url":"https://www.sesameworkshop.org/","runtime_min":10,"year":1983},{"id":"ev-mister-rogers-death","title":"Mister Rogers' Neighborhood: episodes on death and loss","kind":"true-story","priority_tier":1,"network":"PBS","audience":"family","themes":["Children and teens grieving","Pet loss"],"content_notes":["pet loss"],"source_url":"https://www.misterrogers.org/","runtime_min":28,"year":1970}];
+
+  /* ------------------------------------------------------------------ */
+  /*  4. LANGUAGE                                                        */
+  /* ------------------------------------------------------------------ */
+  var SUPPORTED = I18N.languages.map(function (l) { return l.code; });
+  var LANG = "en";
+
+  function detectLang() {
+    if (CONFIG.lang && SUPPORTED.indexOf(CONFIG.lang) > -1) return CONFIG.lang;
+    try {
+      var saved = window.localStorage.getItem(LANG_KEY);
+      if (saved && SUPPORTED.indexOf(saved) > -1) return saved;
+    } catch (e) { /* storage disabled */ }
+    var tags = [];
+    if (window.navigator) {
+      if (navigator.languages && navigator.languages.length) {
+        tags = [].slice.call(navigator.languages);
+      } else if (navigator.language) {
+        tags = [navigator.language];
+      }
+    }
+    for (var i = 0; i < tags.length; i++) {
+      var base = String(tags[i]).toLowerCase().split("-")[0];
+      if (base === "pt" || base === "zh") { if (SUPPORTED.indexOf(base) > -1) return base; }
+      if (SUPPORTED.indexOf(base) > -1) return base;
+    }
+    return "en";
+  }
+
+  function rememberLang(code) {
+    try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
+  }
+
+  /* String lookup. Falls back to English for anything a pack is missing,
+     so a half-finished translation degrades instead of showing a blank. */
+  function t(key, vars) {
+    var pack = I18N.ui[LANG] || I18N.ui.en;
+    var out = pack[key];
+    if (out === undefined || out === null || out === "") out = I18N.ui.en[key];
+    if (out === undefined || out === null) return "";
+    out = String(out);
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) {
+          out = out.split("{" + k + "}").join(String(vars[k]));
+        }
+      }
+    }
+    return out;
+  }
+
+  function tTerm(group, value) {
+    var table = (I18N[group] || {})[LANG] || {};
+    return table[value] || value;
+  }
+
+  function evergreenText(id, field) {
+    var pack = (I18N.evergreen || {})[LANG] || {};
+    var en = (I18N.evergreen || {}).en || {};
+    var row = pack[id] || en[id];
+    return (row && row[field]) || (en[id] && en[id][field]) || "";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  5. STYLES - injected from script so a builder that strips <style>  */
+  /*     tags cannot break the widget. Everything is namespaced .gfota   */
+  /*     and all custom properties are scoped to the widget root, so     */
+  /*     nothing leaks into or out of your Hostinger theme.              */
+  /* ------------------------------------------------------------------ */
+  var CSS = [
+    '.gfota{--gf-bg:#FDFBF8;--gf-card:#FFFFFF;--gf-ink:#26222B;--gf-soft:#55505C;',
+    '--gf-rule:#E2DAD2;--gf-accent:#3D5A6C;--gf-accent-ink:#FFFFFF;--gf-chip:#EDE7E0;',
+    '--gf-chip-ink:#4A4350;--gf-t1:#2F4A3A;--gf-t2:#5B4A6B;--gf-focus:#1F2B33;',
+    '--gf-radius:14px;',
+    'all:initial;display:block;box-sizing:border-box;width:100%;',
+    'font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,',
+    '"Helvetica Neue","Noto Sans","Noto Sans Devanagari","Noto Sans SC",',
+    '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;',
+    'font-size:16px;line-height:1.6;color:var(--gf-ink);background:var(--gf-bg);',
+    'padding:22px 20px 24px;border-radius:var(--gf-radius);-webkit-font-smoothing:antialiased;}',
+    '.gfota[lang="zh"]{line-height:1.8;}',
+    '.gfota[lang="hi"]{line-height:1.75;}',
+    '.gfota *,.gfota *::before,.gfota *::after{box-sizing:border-box;}',
+    /* :where() holds the reset at zero specificity so the component rules
+       below actually win. A plain ".gfota p" selector would beat ".gfota-syn". */
+    '.gfota :where(p,h2,h3,ul,li,figure,details,summary,button,a,select,label){margin:0;padding:0;}',
+    '.gfota :where(ul){list-style:none;}',
+    '.gfota :focus-visible{outline:3px solid var(--gf-focus);outline-offset:2px;border-radius:6px;}',
+
+    '.gfota-langbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;',
+    'margin:0 0 14px;flex-wrap:wrap;}',
+    '.gfota-langbar label{font-size:.8rem;font-weight:600;color:var(--gf-soft);}',
+    '.gfota-langbar select{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;',
+    'color:var(--gf-chip-ink);background:var(--gf-card);border:1px solid var(--gf-rule);',
+    'border-radius:999px;padding:7px 32px 7px 14px;line-height:1.3;',
+    'appearance:none;-webkit-appearance:none;-moz-appearance:none;',
+    "background-image:url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%234A4350' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E\");",
+    'background-repeat:no-repeat;background-position:right 12px center;background-size:10px 7px;}',
+    '.gfota-langbar select:hover{border-color:var(--gf-accent);}',
+
+    '.gfota-head{max-width:68ch;margin:0 auto 20px;text-align:center;}',
+    '.gfota-kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;',
+    'color:var(--gf-soft);font-weight:600;margin-bottom:8px;}',
+    '.gfota[lang="zh"] .gfota-kicker,.gfota[lang="hi"] .gfota-kicker{letter-spacing:.06em;}',
+    '.gfota-head h2{font-size:clamp(1.45rem,4.2vw,2rem);line-height:1.25;font-weight:650;',
+    'letter-spacing:-.012em;color:var(--gf-ink);}',
+    '.gfota[lang="zh"] .gfota-head h2,.gfota[lang="hi"] .gfota-head h2{letter-spacing:0;line-height:1.4;}',
+    '.gfota-sub{margin-top:10px;color:var(--gf-soft);font-size:1rem;}',
+    '.gfota-week{margin-top:12px;display:inline-block;background:var(--gf-chip);',
+    'color:var(--gf-chip-ink);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600;}',
+
+    '.gfota-status{max-width:68ch;margin:0 auto 14px;text-align:center;font-size:.9rem;',
+    'color:var(--gf-soft);min-height:1.4em;}',
+    '.gfota-notice{max-width:68ch;margin:0 auto 18px;background:#F6F0E8;border:1px solid var(--gf-rule);',
+    'border-left:4px solid var(--gf-accent);border-radius:10px;padding:12px 16px;',
+    'font-size:.9rem;color:var(--gf-chip-ink);text-align:left;}',
+    '.gfota-engnote{max-width:68ch;margin:0 auto 16px;text-align:center;font-size:.82rem;',
+    'color:var(--gf-soft);font-style:italic;}',
+
+    '.gfota-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 22px;}',
+    '.gfota-filters button{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;',
+    'border:1px solid var(--gf-rule);background:var(--gf-card);color:var(--gf-chip-ink);',
+    'border-radius:999px;padding:8px 15px;transition:background .15s ease,color .15s ease,border-color .15s ease;}',
+    '.gfota-filters button:hover{border-color:var(--gf-accent);color:var(--gf-accent);}',
+    '.gfota-filters button[aria-pressed="true"]{background:var(--gf-accent);',
+    'color:var(--gf-accent-ink);border-color:var(--gf-accent);}',
+    '.gfota-filters button[disabled]{opacity:.5;cursor:not-allowed;}',
+    '.gfota-filters button[disabled]:hover{border-color:var(--gf-rule);color:var(--gf-chip-ink);}',
+
+    '.gfota-grid{display:grid;gap:18px;grid-template-columns:1fr;max-width:1180px;margin:0 auto;}',
+    '@media (min-width:640px){.gfota-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}',
+    '@media (min-width:1024px){.gfota-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}',
+
+    '.gfota-card{height:100%;display:flex;flex-direction:column;background:var(--gf-card);',
+    'border:1px solid var(--gf-rule);border-radius:var(--gf-radius);padding:20px;',
+    'box-shadow:0 1px 2px rgba(38,34,43,.05);transition:box-shadow .18s ease,transform .18s ease;}',
+    '.gfota-card:hover{box-shadow:0 6px 18px rgba(38,34,43,.09);transform:translateY(-2px);}',
+    '.gfota-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}',
+    '.gfota-badge{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;',
+    'color:#fff;border-radius:999px;padding:4px 10px;}',
+    '.gfota[lang="zh"] .gfota-badge,.gfota[lang="hi"] .gfota-badge{letter-spacing:0;font-size:.72rem;}',
+    '.gfota-badge.t1{background:var(--gf-t1);}.gfota-badge.t2{background:var(--gf-t2);}',
+    '.gfota-badge.ed{background:var(--gf-accent);}',
+    '.gfota-card h3{font-size:1.12rem;line-height:1.35;font-weight:650;letter-spacing:-.008em;}',
+    '.gfota-ep{display:block;font-size:.95rem;font-weight:500;color:var(--gf-soft);margin-top:3px;}',
+    '.gfota-meta{margin-top:9px;font-size:.84rem;color:var(--gf-soft);display:flex;',
+    'flex-wrap:wrap;gap:4px 8px;align-items:center;}',
+    '.gfota-meta .net{font-weight:700;color:var(--gf-accent);}',
+    '.gfota-meta .sep{opacity:.5;}',
+    '.gfota-syn{margin-top:12px;font-size:.93rem;color:var(--gf-ink);}',
+    '.gfota-why{margin-top:10px;font-size:.88rem;color:var(--gf-soft);font-style:italic;',
+    'border-left:3px solid var(--gf-rule);padding-left:11px;}',
+    '.gfota[lang="zh"] .gfota-why,.gfota[lang="hi"] .gfota-why{font-style:normal;}',
+    '.gfota-themes{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}',
+    '.gfota-themes li{background:var(--gf-chip);color:var(--gf-chip-ink);border-radius:7px;',
+    'padding:3px 9px;font-size:.74rem;font-weight:600;}',
+    '.gfota-foot-row{margin-top:auto;padding-top:14px;}',
+    '.gfota-notes{margin-top:14px;border-top:1px dashed var(--gf-rule);padding-top:11px;}',
+    '.gfota-notes summary{cursor:pointer;font-size:.82rem;font-weight:650;color:var(--gf-soft);',
+    'list-style:none;display:flex;align-items:center;gap:7px;}',
+    '.gfota-notes summary::-webkit-details-marker{display:none;}',
+    '.gfota-notes summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;',
+    'border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s ease;flex:none;}',
+    '.gfota-notes[open] summary::before{transform:rotate(90deg);}',
+    '.gfota-notes ul{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;}',
+    '.gfota-notes li{background:#F3EDE6;color:var(--gf-chip-ink);border:1px solid var(--gf-rule);',
+    'border-radius:7px;padding:3px 9px;font-size:.74rem;}',
+    '.gfota-aud{display:inline-block;margin-top:12px;font-size:.74rem;font-weight:700;',
+    'letter-spacing:.05em;text-transform:uppercase;color:var(--gf-chip-ink);',
+    'background:var(--gf-chip);border-radius:7px;padding:4px 9px;}',
+    '.gfota[lang="zh"] .gfota-aud,.gfota[lang="hi"] .gfota-aud{letter-spacing:0;text-transform:none;}',
+    '.gfota-link{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:650;',
+    'color:var(--gf-accent);text-decoration:underline;text-underline-offset:3px;}',
+    '.gfota-link:hover{color:var(--gf-focus);}',
+
+    '.gfota-more{display:block;margin:22px auto 0;font:inherit;font-size:.9rem;font-weight:650;',
+    'cursor:pointer;background:var(--gf-card);color:var(--gf-accent);border:1px solid var(--gf-accent);',
+    'border-radius:999px;padding:11px 26px;transition:background .15s ease,color .15s ease;}',
+    '.gfota-more:hover{background:var(--gf-accent);color:var(--gf-accent-ink);}',
+    '.gfota-empty{max-width:60ch;margin:26px auto;text-align:center;color:var(--gf-soft);',
+    'background:var(--gf-card);border:1px dashed var(--gf-rule);border-radius:var(--gf-radius);padding:26px 20px;}',
+
+    '.gfota-foot{max-width:72ch;margin:30px auto 0;padding-top:20px;border-top:1px solid var(--gf-rule);',
+    'font-size:.8rem;line-height:1.65;color:var(--gf-soft);}',
+    '.gfota-foot h3{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;',
+    'font-weight:700;color:var(--gf-chip-ink);margin-bottom:7px;}',
+    '.gfota[lang="zh"] .gfota-foot h3,.gfota[lang="hi"] .gfota-foot h3{letter-spacing:0;text-transform:none;font-size:.85rem;}',
+    '.gfota-foot p+p{margin-top:11px;}',
+    '.gfota-foot a{color:var(--gf-accent);text-decoration:underline;text-underline-offset:2px;}',
+    '.gfota-support{margin-top:14px;background:#F6F0E8;border-radius:10px;padding:12px 15px;',
+    'color:var(--gf-chip-ink);}',
+
+    '.gfota-skel{height:190px;border-radius:var(--gf-radius);border:1px solid var(--gf-rule);',
+    'background:linear-gradient(100deg,#F6F2ED 28%,#EFE8E0 42%,#F6F2ED 58%);',
+    'background-size:220% 100%;animation:gfotaShimmer 1.5s linear infinite;}',
+    '@keyframes gfotaShimmer{0%{background-position:120% 0;}100%{background-position:-20% 0;}}',
+    '@media (prefers-reduced-motion:reduce){.gfota *{animation:none!important;transition:none!important;}',
+    '.gfota-card:hover{transform:none;}}',
+    '@media (prefers-contrast:more){.gfota{--gf-rule:#6B6470;--gf-soft:#3A3640;}',
+    '.gfota-card{border-width:2px;}}',
+    '@media (forced-colors:active){.gfota-card{border:1px solid CanvasText;}',
+    '.gfota-badge{border:1px solid CanvasText;}}',
+    '@media print{.gfota-filters,.gfota-skel,.gfota-langbar,.gfota-more{display:none;}',
+    '.gfota-card{break-inside:avoid;}}'
+  ].join("");
+
+  /* ------------------------------------------------------------------ */
+  /*  6. SMALL HELPERS                                                   */
+  /* ------------------------------------------------------------------ */
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    for (var k in attrs) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+      if (k === "text") { node.textContent = attrs[k]; }
+      else if (k === "cls") { node.className = attrs[k]; }
+      else { node.setAttribute(k, attrs[k]); }
+    }
+    (kids || []).forEach(function (kid) { if (kid) node.appendChild(kid); });
+    return node;
+  }
+
+  function safeUrl(raw) {
+    if (!raw) return "";
+    var s = String(raw).trim();
+    return /^https:\/\//i.test(s) ? s : "";
+  }
+
+  var SR_ONLY = "position:absolute;width:1px;height:1px;overflow:hidden;" +
+                "clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;";
+
+  /* Every outbound link opens in a new tab, so every outbound link says so.
+     WCAG 3.2.5: do not change the user's context without warning them. */
+  function extLink(href, label, cls) {
+    var a = el("a", { href: href, rel: "noopener noreferrer", target: "_blank",
+                      cls: cls || "", text: label });
+    a.appendChild(el("span", { style: SR_ONLY, text: t("newTab") }));
+    return a;
+  }
+
+  function formatAiring(airs) {
+    if (!airs || !airs.length) return "";
+    var a = airs[0];
+    if (!a || !a.date) return "";
+    var p = String(a.date).split("-");
+    if (p.length !== 3) return "";
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return "";
+    var hasTime = a.time && /^\d{1,2}:\d{2}$/.test(a.time);
+    if (hasTime) {
+      var hm = a.time.split(":");
+      d.setHours(Number(hm[0]), Number(hm[1]), 0, 0);
+    }
+    /* Intl gives each language its own date conventions for free. */
+    try {
+      var opts = { weekday: "short", month: "short", day: "numeric" };
+      if (hasTime) { opts.hour = "numeric"; opts.minute = "2-digit"; }
+      return new Intl.DateTimeFormat(LANG === "zh" ? "zh-CN" : LANG, opts).format(d);
+    } catch (e) {
+      return d.toDateString();
+    }
+  }
+
+  var KIND_KEY = {
+    "documentary": "kDocumentary", "true-story": "kTrue", "true_story": "kTrue",
+    "biography": "kBiography", "news-magazine-segment": "kTrue",
+    "news_magazine_segment": "kTrue", "drama": "kDrama", "anthology": "kAnthology",
+    "film": "kFilm", "series-episode": "kSeries"
+  };
+  function kindLabel(kind) { return t(KIND_KEY[kind] || "kProgram"); }
+
+  function audienceLabel(aud) {
+    if (aud === "family") return t("audFamily");
+    if (aud === "teens-and-up") return t("audTeens");
+    return t("audAdults");
+  }
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.savedAt || !parsed.feed) return null;
+      if (Date.now() - parsed.savedAt > CACHE_MAX_AGE_MS) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(feed) {
+    try {
+      window.localStorage.setItem(CACHE_KEY,
+        JSON.stringify({ savedAt: Date.now(), feed: feed }));
+    } catch (e) { /* private mode, quota, or storage disabled. Not fatal. */ }
+  }
+
+  function normalizeItem(raw, isEvergreen) {
+    var id = String(raw.id || "");
+    var synopsis = String(raw.synopsis || "");
+    var why = String(raw.why_included || raw.why || "");
+    if (isEvergreen && id) {
+      synopsis = evergreenText(id, "s") || synopsis;
+      why = evergreenText(id, "w") || why;
+    }
+    return {
+      id: id,
+      title: String(raw.title || ""),
+      episode: String(raw.episode_title || raw.episode || ""),
+      kind: String(raw.kind || "drama"),
+      tier: Number(raw.priority_tier || raw.tier || 2),
+      editorial: !!raw.editorial,
+      network: String(raw.network || ""),
+      airs: Array.isArray(raw.airs) ? raw.airs : [],
+      runtime: Number(raw.runtime_min || 0) || 0,
+      year: Number(raw.year || 0) || 0,
+      audience: String(raw.audience || "adults"),
+      themes: Array.isArray(raw.themes) ? raw.themes.slice(0, 4) : [],
+      synopsis: synopsis,
+      why: why,
+      notes: Array.isArray(raw.content_notes) ? raw.content_notes
+           : (Array.isArray(raw.notes) ? raw.notes : []),
+      url: safeUrl(raw.source_url || raw.url || ""),
+      evergreen: !!isEvergreen
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  7. RENDER                                                          */
+  /* ------------------------------------------------------------------ */
+  var ALL_FILTERS = [
+    { id: "week",    key: "fWeek",    test: function (i) { return !i.evergreen; } },
+    { id: "true",    key: "fTrue",    test: function (i) { return i.tier === 1; } },
+    { id: "drama",   key: "fDrama",   test: function (i) { return i.tier === 2; } },
+    { id: "family",  key: "fFamily",
+      test: function (i) { return i.audience === "family" || i.audience === "teens-and-up"; } },
+    { id: "anytime", key: "fAnytime", test: function (i) { return i.evergreen; } }
+  ];
+
+  /* Without a feed there is no "this week", so that filter is not offered at
+     all. Hiding it reads as a deliberate library; disabling it reads as broken. */
+  var FILTERS = ALL_FILTERS.filter(function (f) {
+    return FEED_CONFIGURED || f.id !== "week";
+  });
+
+  var state = { items: [], filter: FEED_CONFIGURED ? "week" : "anytime",
+                shown: 0, feed: null, source: null,
+                mount: null, nodes: {} };
+
+  function buildCard(item) {
+    var badges = [];
+    if (item.editorial) badges.push(el("span", { cls: "gfota-badge ed", text: t("editorPick") }));
+    badges.push(el("span", {
+      cls: "gfota-badge " + (item.tier === 1 ? "t1" : "t2"),
+      text: kindLabel(item.kind)
+    }));
+    if (item.evergreen) badges.push(el("span", { cls: "gfota-badge t2", text: t("fAnytime") }));
+
+    var head = el("h3", {}, [document.createTextNode(item.title)]);
+    if (item.episode) head.appendChild(el("span", { cls: "gfota-ep", text: item.episode }));
+
+    var parts = [];
+    var when = formatAiring(item.airs);
+    if (when) parts.push(when);
+    else if (item.evergreen) parts.push(t("checkLocal"));
+    if (item.runtime) parts.push(t("minutes", { n: item.runtime }));
+    /* A series' premiere year next to a current broadcast only confuses, so the
+       year is shown for the standing library, where there is no airdate. */
+    if (item.year && !when) parts.push(String(item.year));
+
+    var metaBits = [];
+    if (item.network) metaBits.push(el("span", { cls: "net", text: item.network }));
+    parts.forEach(function (txt, idx) {
+      if (idx > 0 || item.network) {
+        metaBits.push(el("span", { "aria-hidden": "true", cls: "sep", text: "·" }));
+      }
+      metaBits.push(el("span", { text: txt }));
+    });
+
+    var card = el("article", { cls: "gfota-card" }, [
+      el("div", { cls: "gfota-badges" }, badges),
+      head,
+      el("p", { cls: "gfota-meta" }, metaBits)
+    ]);
+
+    if (item.synopsis) card.appendChild(el("p", { cls: "gfota-syn", text: item.synopsis }));
+    if (item.why) card.appendChild(el("p", { cls: "gfota-why", text: item.why }));
+
+    if (item.themes.length) {
+      card.appendChild(el("ul", { cls: "gfota-themes", "aria-label": t("themesLabel") },
+        item.themes.map(function (x) { return el("li", { text: tTerm("themes", x) }); })));
+    }
+
+    var foot = el("div", { cls: "gfota-foot-row" });
+    if (item.notes.length) {
+      foot.appendChild(el("details", { cls: "gfota-notes" }, [
+        el("summary", { text: t("notesSummary", { n: item.notes.length }) }),
+        el("ul", {}, item.notes.map(function (n) {
+          return el("li", { text: tTerm("notes", n) });
+        }))
+      ]));
+    }
+    foot.appendChild(el("p", {}, [
+      el("span", { cls: "gfota-aud", text: audienceLabel(item.audience) })
+    ]));
+    if (item.url) foot.appendChild(extLink(item.url, t("programInfo"), "gfota-link"));
+    card.appendChild(foot);
+    return el("li", {}, [card]);
+  }
+
+  function applyFilter(keepShown) {
+    var active = FILTERS.filter(function (f) { return f.id === state.filter; })[0] || FILTERS[0];
+    var label = t(active.key);
+    var visible = state.items.filter(active.test);
+    if (!keepShown) state.shown = PAGE_SIZE;
+
+    var slice = visible.slice(0, state.shown);
+    var grid = state.nodes.grid;
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
+    slice.forEach(function (item) { grid.appendChild(buildCard(item)); });
+
+    state.nodes.empty.hidden = visible.length > 0;
+    grid.hidden = visible.length === 0;
+
+    var remaining = visible.length - slice.length;
+    state.nodes.more.hidden = remaining <= 0;
+    state.nodes.more.textContent = remaining > 0
+      ? (remaining === 1 ? t("showMoreOne", { n: remaining })
+                         : t("showMoreMany", { n: remaining }))
+      : "";
+
+    state.nodes.status.textContent = visible.length === 0
+      ? t("statusEmpty", { filter: label })
+      : (visible.length === 1
+          ? t("statusOne", { shown: slice.length, total: visible.length, filter: label })
+          : t("statusMany", { shown: slice.length, total: visible.length, filter: label }));
+
+    state.nodes.buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.gfFilter === state.filter ? "true" : "false");
+    });
+    announceHeight();
+  }
+
+  function announceHeight() {
+    /* Best-effort auto-sizing for builders that listen. Harmless if ignored. */
+    try {
+      var h = state.nodes.root.getBoundingClientRect().height;
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "gfota:height", height: Math.ceil(h) + 24 }, "*");
+      }
+      if (window.frameElement) { window.frameElement.style.height = Math.ceil(h) + 24 + "px"; }
+    } catch (e) { /* cross-origin parent. Expected. Resize the element by hand. */ }
+  }
+
+  function buildLangBar() {
+    var select = el("select", { id: "gfota-lang" });
+    I18N.languages.forEach(function (l) {
+      var opt = el("option", { value: l.code, text: l.name });
+      if (l.code === LANG) opt.setAttribute("selected", "selected");
+      select.appendChild(opt);
+    });
+    select.value = LANG;
+    select.addEventListener("change", function () {
+      var next = select.value;
+      if (SUPPORTED.indexOf(next) < 0 || next === LANG) return;
+      LANG = next;
+      rememberLang(LANG);
+      rebuild(true);
+    });
+    return el("div", { cls: "gfota-langbar" }, [
+      el("label", { "for": "gfota-lang", text: t("langLabel") }),
+      select
+    ]);
+  }
+
+  function buildShell(mount) {
+    var root = el("section", { cls: "gfota", role: "region",
+                               "aria-labelledby": "gfota-h", lang: LANG });
+
+    root.appendChild(buildLangBar());
+
+    var head = el("div", { cls: "gfota-head" }, [
+      el("p", { cls: "gfota-kicker", text: t("kicker") }),
+      el("h2", { id: "gfota-h",
+                 text: CONFIG.heading || t(FEED_CONFIGURED ? "heading" : "headingLibrary") }),
+      el("p", { cls: "gfota-sub",
+                text: CONFIG.subheading || t(FEED_CONFIGURED ? "subheading" : "subheadingLibrary") })
+    ]);
+    var week = el("p", { cls: "gfota-week", text: t("loading") });
+    head.appendChild(week);
+    root.appendChild(head);
+
+    var notice = el("div", { cls: "gfota-notice" });
+    notice.hidden = true;
+    root.appendChild(notice);
+
+    var engnote = el("p", { cls: "gfota-engnote", text: t("englishNote") });
+    engnote.hidden = !t("englishNote");
+    root.appendChild(engnote);
+
+    var status = el("p", { cls: "gfota-status", role: "status", "aria-live": "polite" });
+    root.appendChild(status);
+
+    var buttons = FILTERS.map(function (f) {
+      var b = el("button", { type: "button",
+                             "aria-pressed": f.id === state.filter ? "true" : "false",
+                             text: t(f.key) });
+      b.dataset.gfFilter = f.id;
+      b.addEventListener("click", function () { state.filter = f.id; applyFilter(); });
+      return b;
+    });
+    var filters = el("div", { cls: "gfota-filters", role: "group",
+                              "aria-label": t("filtersLabel") }, buttons);
+    filters.hidden = true;
+    root.appendChild(filters);
+
+    var grid = el("ul", { cls: "gfota-grid", "aria-label": t("heading") });
+    for (var i = 0; i < 3; i++) grid.appendChild(el("li", { cls: "gfota-skel" }));
+    root.appendChild(grid);
+
+    var more = el("button", { cls: "gfota-more", type: "button" });
+    more.hidden = true;
+    more.addEventListener("click", function () {
+      state.shown += PAGE_SIZE;
+      applyFilter(true);
+      var cards = state.nodes.grid.querySelectorAll(".gfota-card h3");
+      var target = cards[Math.max(0, state.shown - PAGE_SIZE)];
+      if (target) { target.setAttribute("tabindex", "-1"); target.focus(); }
+    });
+    root.appendChild(more);
+
+    var empty = el("div", { cls: "gfota-empty" }, [el("p", { text: t("emptyBody") })]);
+    empty.hidden = true;
+    root.appendChild(empty);
+
+    var disclaimerP = el("p", { text: t("disclaimer") });
+    var foot = el("div", { cls: "gfota-foot" }, [
+      el("h3", { text: t("footHead") }),
+      disclaimerP,
+      el("p", {}, [
+        document.createTextNode(t("channelPre")),
+        extLink(CHANNEL_FINDER, t("channelLink")),
+        document.createTextNode(t("channelPost"))
+      ]),
+      el("p", { cls: "gfota-support", text: t("crisis") }),
+      el("p", { cls: "gfota-credit" })
+    ]);
+    root.appendChild(foot);
+
+    mount.appendChild(root);
+    state.nodes = {
+      root: root, week: week, notice: notice, engnote: engnote, status: status,
+      filters: filters, grid: grid, empty: empty, buttons: buttons, more: more,
+      disclaimer: disclaimerP, credit: foot.lastChild, select: root.querySelector("select")
+    };
+  }
+
+  function showNotice(text) {
+    state.nodes.notice.textContent = text;
+    state.nodes.notice.hidden = false;
+  }
+
+  function renderFeed(feed, source) {
+    state.feed = feed;
+    state.source = source;
+
+    var weekly = (feed && Array.isArray(feed.items) ? feed.items : [])
+      .map(function (i) { return normalizeItem(i, false); });
+    var evergreen = (feed && Array.isArray(feed.evergreen) && feed.evergreen.length
+      ? feed.evergreen : EVERGREEN)
+      .map(function (i) { return normalizeItem(i, true); });
+
+    weekly.sort(function (a, b) {
+      if (a.editorial !== b.editorial) return a.editorial ? -1 : 1;
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      return a.title.localeCompare(b.title);
+    });
+
+    state.items = weekly.concat(evergreen);
+
+    state.nodes.week.textContent = weekly.length
+      ? weekLabelFor(feed)
+      : t("weekAnytime");
+
+    /* The disclaimer in the feed is English. Prefer the reader's language. */
+    state.nodes.disclaimer.textContent =
+      (LANG === "en" && feed && feed.disclaimer) ? feed.disclaimer : t("disclaimer");
+
+    var credits = (feed && Array.isArray(feed.credits)) ? feed.credits : DEFAULT_CREDITS;
+    var creditNode = state.nodes.credit;
+    while (creditNode.firstChild) creditNode.removeChild(creditNode.firstChild);
+    creditNode.appendChild(document.createTextNode(t("creditPre") + " "));
+    credits.forEach(function (c) {
+      var u = safeUrl(c.url);
+      creditNode.appendChild(document.createTextNode(t("creditFrom") + " "));
+      if (u) { creditNode.appendChild(extLink(u, c.source)); }
+      else { creditNode.appendChild(document.createTextNode(c.source)); }
+      creditNode.appendChild(document.createTextNode(
+        c.license ? " (" + c.license + ")." : "."));
+    });
+
+    /* "library" is a normal state, not a failure, so it gets no notice. */
+    if (source === "cache") showNotice(t("noticeCache"));
+    else if (source === "evergreen") showNotice(t("noticeEvergreen"));
+
+    state.nodes.filters.hidden = false;
+
+    var weekButton = null;
+    state.nodes.buttons.forEach(function (b) {
+      if (b.dataset.gfFilter === "week") weekButton = b;
+    });
+    if (!weekButton) {
+      state.filter = "anytime";
+    } else if (!weekly.length) {
+      state.filter = "anytime";
+      weekButton.disabled = true;
+      weekButton.setAttribute("aria-disabled", "true");
+    } else {
+      if (state.filter === "anytime" && state.source !== "evergreen") state.filter = "week";
+      weekButton.disabled = false;
+      weekButton.removeAttribute("aria-disabled");
+    }
+    applyFilter();
+  }
+
+  /* The feed ships an English week label. Rebuild it in the reader's language
+     from week_of, so a Spanish visitor is not handed "Week of November 30". */
+  function weekLabelFor(feed) {
+    var iso = feed && feed.week_of;
+    if (!iso) return t("weekAnytime");
+    var p = String(iso).split("-");
+    if (p.length !== 3) return t("weekAnytime");
+    var start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(start.getTime())) return t("weekAnytime");
+    var end = new Date(start.getTime());
+    end.setDate(end.getDate() + 6);
+    try {
+      var fmt = new Intl.DateTimeFormat(LANG === "zh" ? "zh-CN" : LANG,
+                                        { month: "long", day: "numeric", year: "numeric" });
+      /* zh-CN range patterns collapse to numeric dates, which reads worse than
+         two full dates, so that one language is joined by hand. */
+      var range;
+      if (LANG === "zh") {
+        /* zh-CN range patterns collapse to numeric dates, so the range is
+           joined by hand, with the year carried only by the first date. */
+        var endFmt = new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric" });
+        range = fmt.format(start) + " – " + endFmt.format(end);
+      } else if (typeof fmt.formatRange === "function") {
+        range = fmt.formatRange(start, end);
+      } else {
+        range = fmt.format(start) + " – " + fmt.format(end);
+      }
+      return t("weekOf", { range: range });
+    } catch (e) {
+      return t("weekAnytime");
+    }
+  }
+
+  var DEFAULT_CREDITS = [
+    { source: "TVmaze", url: "https://www.tvmaze.com/", license: "CC BY-SA 4.0" }
+  ];
+
+  function fetchFeed() {
+    if (typeof window.fetch !== "function") return Promise.reject(new Error("no fetch"));
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, FETCH_TIMEOUT_MS);
+
+    var opts = { credentials: "omit", cache: "no-cache" };
+    if (controller) opts.signal = controller.signal;
+
+    return window.fetch(FEED_URL, opts).then(function (res) {
+      window.clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.items)) throw new Error("malformed feed");
+      return data;
+    }).catch(function (err) {
+      window.clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* Language change: tear the widget down and build it again from the feed
+     we already hold, so there is no second network request. */
+  function rebuild(focusSelect) {
+    var mount = state.mount;
+    while (mount.firstChild) mount.removeChild(mount.firstChild);
+    buildShell(mount);
+    renderFeed(state.feed, state.source);
+    observeSize();
+    if (focusSelect && state.nodes.select) state.nodes.select.focus();
+  }
+
+  var sizeObserver = null;
+  function observeSize() {
+    if (!("ResizeObserver" in window)) return;
+    try {
+      if (sizeObserver) sizeObserver.disconnect();
+      sizeObserver = new ResizeObserver(announceHeight);
+      sizeObserver.observe(state.nodes.root);
+    } catch (e) {}
+  }
+
+  function start() {
+    var mount = document.getElementById("gfota-root");
+    if (!mount) {
+      /* Some website builders discard pasted container markup but keep the
+         script. Rebuild the container ourselves so the widget still renders. */
+      mount = document.createElement("div");
+      mount.id = "gfota-root";
+      var anchor = document.currentScript || CURRENT_SCRIPT;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(mount, anchor);
+      else document.body.appendChild(mount);
+    }
+    if (mount.getAttribute("data-gfota-ready") === "1") return;   /* never render twice */
+    mount.setAttribute("data-gfota-ready", "1");
+    state.mount = mount;
+
+    LANG = detectLang();
+
+    var style = document.createElement("style");
+    style.setAttribute("data-gfota", "1");
+    style.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(style);
+
+    buildShell(mount);
+    observeSize();
+
+    if (!FEED_CONFIGURED) {
+      renderFeed({ items: [], evergreen: EVERGREEN }, "library");
+    } else {
+      fetchFeed()
+        .then(function (feed) { writeCache(feed); renderFeed(feed, "live"); })
+        .catch(function () {
+          var cached = readCache();
+          if (cached) { renderFeed(cached.feed, "cache"); }
+          else { renderFeed({ items: [], evergreen: EVERGREEN }, "evergreen"); }
+        });
+    }
+
+    window.addEventListener("resize", announceHeight);
+  }
+
+  var CURRENT_SCRIPT = document.currentScript;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+<noscript>
+  <div style="max-width:720px;margin:0 auto;padding:24px;border:1px solid #E2DAD2;border-radius:14px;background:#FDFBF8;color:#26222B;font-family:Georgia,'Times New Roman',serif;line-height:1.6;">
+    <h2 style="font-size:1.3rem;margin:0 0 10px;">Grief On Free TV This Week</h2>
+    <p style="margin:0 0 12px;">Our weekly list of free over-the-air films and programs about grief, caregiving and healing needs JavaScript to load, as does its language chooser. In the meantime, these programs return to free broadcast television regularly and are worth asking your local public television station about:</p>
+    <ul style="margin:0 0 12px 20px;padding:0;">
+      <li><strong>Speaking Grief</strong> (PBS) &mdash; a documentary made for bereaved families.</li>
+      <li><strong>Being Mortal</strong> (Frontline, PBS) &mdash; on end-of-life care and the conversations families dread.</li>
+      <li><strong>Caring for Mom &amp; Dad</strong> (PBS) &mdash; on caregiving and anticipatory grief.</li>
+      <li><strong>Stories from the Stage</strong> (World Channel) &mdash; true personal stories, many about loss.</li>
+      <li><strong>Call the Midwife</strong> (PBS) &mdash; a drama that gives loss room to breathe.</li>
+    </ul>
+    <p style="margin:0;font-size:.85rem;color:#55505C;">Grief Fest is not affiliated with, endorsed by, or compensated by any network or program listed. Listings are subject to change. Some programs contain mature themes and are not suitable for children.</p>
+  </div>
+</noscript>
+<!-- ================= end Grief On Free TV This Week ==================== -->
+
+</div>
+</body>
+</html>

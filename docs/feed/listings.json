@@ -1,0 +1,620 @@
+{
+  "schema": "grieffest-ota-feed/v1",
+  "generated_at": "2026-12-04T21:09:56+00:00",
+  "week_of": "2026-11-30",
+  "week_label": "Week of November 30 - December 6, 2026",
+  "upstream_ok": true,
+  "counts": {
+    "weekly": 8,
+    "documentary_or_true_story": 7,
+    "review_queue": 0,
+    "evergreen": 14
+  },
+  "timezone_note": "Times are those published by the source and are shown in your local station's time. Digital subchannel numbers differ in every market, so always confirm against your own on-screen guide.",
+  "disclaimer": "Grief Fest and MyGriefAngels.org are not affiliated with, endorsed by, sponsored by, or compensated by any network, station, studio, distributor or program listed here. No listing is a paid placement and no link earns us a commission. Listings are gathered from publicly published schedules and are subject to change, preemption and market-by-market differences without notice; please confirm with your local station. Many of these programs deal directly with death, dying, serious illness and loss, and some contain mature themes that are not suitable for children or for every bereaved person. Please read the content notes, use your own judgment, and stop watching at any time. Nothing here is medical, psychological or therapeutic advice, and watching a program is not a substitute for care from a qualified professional.",
+  "credits": [
+    {
+      "source": "TVmaze",
+      "url": "https://www.tvmaze.com/",
+      "license": "CC BY-SA 4.0",
+      "requirement": "Credit TVmaze as the source and link back. The generated feed and the widget footer both carry this credit. Do not remove it."
+    }
+  ],
+  "items": [
+    {
+      "id": "wk-36df4a5668",
+      "title": "Movies! Presents",
+      "episode_title": "The Long Way Back",
+      "kind": "true-story",
+      "priority_tier": 1,
+      "network": "Movies!",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-12",
+          "time": "20:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 115,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Loss of a spouse or partner"
+      ],
+      "synopsis": "A widower and his estranged daughter drive across the country to scatter her mother's ashes. Based on a true story.",
+      "why_included": "Selected because this episode deals with widow.",
+      "content_notes": [],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 1.0
+    },
+    {
+      "id": "wk-0aafef7d2c",
+      "title": "America ReFramed",
+      "episode_title": "The Quilt on Main Street",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "World Channel",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-10",
+          "time": "20:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Overdose loss",
+        "Memory, legacy and remembrance",
+        "Collective and community grief"
+      ],
+      "synopsis": "A small Ohio town organizes a memorial quilt for neighbors lost to overdose, and the mothers who sew it find each other.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [
+        "overdose loss"
+      ],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-bf36e495f1",
+      "title": "American Masters",
+      "episode_title": "Elegy",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-11",
+          "time": "21:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 90,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "A biography of a composer who wrote his best-known work in the year after his wife's death.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-08bc899f9d",
+      "title": "Independent Lens",
+      "episode_title": "The Last Mile Home",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-07",
+          "time": "22:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Hospice and end-of-life care"
+      ],
+      "synopsis": "A rural hospice nurse spends a year with families in their final months, and with the bereaved relatives who stay in touch long after.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [
+        "medical and hospital scenes"
+      ],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-b470ec2190",
+      "title": "POV",
+      "episode_title": "Letters to Obaachan",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-08",
+          "time": "22:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 85,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Collective and community grief"
+      ],
+      "synopsis": "A Japanese director returns to the town where her grandmother died, piecing together a life from letters. English subtitles.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-905844aaf4",
+      "title": "Second Opinion with Joan Lunden",
+      "episode_title": "The Long Goodbye",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-09",
+          "time": "13:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 30,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Anticipatory grief and caregiving",
+        "Dementia and the long goodbye"
+      ],
+      "synopsis": "A panel discusses anticipatory grief in families caring for a parent with advanced dementia.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [
+        "dementia and cognitive decline"
+      ],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-90fc5616f7",
+      "title": "Stories from the Stage",
+      "episode_title": "Who We Carry",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "network": "World Channel",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-09",
+          "time": "20:30",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 27,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Five storytellers describe the people they have lost: a twin, a mother, a patient, a neighbor and a dog.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-4f9c30bc8b",
+      "title": "Call the Midwife",
+      "episode_title": "Series 12, Episode 4",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-07",
+          "time": "20:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 2016,
+      "country": "United States",
+      "language": "English",
+      "audience": "teens-and-up",
+      "themes": [
+        "Pregnancy and infant loss"
+      ],
+      "synopsis": "A stillbirth leaves a Poplar family grieving, and Sister Julienne sits with the mother through the night.",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [
+        "death of a child"
+      ],
+      "image": "",
+      "source_url": "https://www.tvmaze.com/",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    }
+  ],
+  "evergreen": [
+    {
+      "id": "ev-speaking-grief",
+      "title": "Speaking Grief",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2020,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Carried by PBS member stations; also distributed free for community screenings.",
+      "runtime_min": 56,
+      "audience": "teens-and-up",
+      "themes": [
+        "Rebuilding and finding meaning",
+        "Collective and community grief",
+        "Children and teens grieving"
+      ],
+      "synopsis": "A public television documentary that follows several grieving families and asks why American culture handles loss so poorly, and what genuine support actually looks like.",
+      "why_included": "It is the rare program made expressly for bereaved people and the people around them. It normalizes grief rather than resolving it, which is why we lead with it.",
+      "content_notes": [
+        "death of a child",
+        "sudden or accidental death",
+        "suicide loss"
+      ],
+      "source_url": "https://speakinggrief.org/"
+    },
+    {
+      "id": "ev-being-mortal",
+      "title": "Being Mortal (Frontline)",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2015,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Frontline episodes rerun on PBS member stations and stream free at pbs.org/frontline.",
+      "runtime_min": 54,
+      "audience": "adults",
+      "themes": [
+        "Anticipatory grief and caregiving",
+        "Hospice and end-of-life care"
+      ],
+      "synopsis": "Surgeon and writer Atul Gawande examines how doctors talk, and fail to talk, with patients who are dying, and what families carry afterward.",
+      "why_included": "The single most useful program we know of for anticipatory grief. It gives families language for conversations they are dreading.",
+      "content_notes": [
+        "medical and hospital scenes",
+        "on-screen death"
+      ],
+      "source_url": "https://www.pbs.org/wgbh/frontline/documentary/being-mortal/"
+    },
+    {
+      "id": "ev-caring-for-mom-and-dad",
+      "title": "Caring for Mom & Dad",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2015,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Periodically rebroadcast by PBS member stations.",
+      "runtime_min": 56,
+      "audience": "family",
+      "themes": [
+        "Anticipatory grief and caregiving",
+        "Grief in later life"
+      ],
+      "synopsis": "A look at the millions of adults caring for aging parents, the strain it places on them, and the grief that begins long before a death.",
+      "why_included": "Names anticipatory grief directly and treats exhausted caregivers as people worth caring for.",
+      "content_notes": [
+        "dementia and cognitive decline",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/"
+    },
+    {
+      "id": "ev-alzheimers-every-minute",
+      "title": "Alzheimer's: Every Minute Counts",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2017,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Rebroadcast by PBS member stations, often around awareness months.",
+      "runtime_min": 56,
+      "audience": "teens-and-up",
+      "themes": [
+        "Dementia and the long goodbye",
+        "Anticipatory grief and caregiving"
+      ],
+      "synopsis": "A documentary on the scale of Alzheimer's disease in the United States, told through families living inside the long goodbye.",
+      "why_included": "For families grieving a person who is still here. The 'ambiguous loss' of dementia rarely gets named on television.",
+      "content_notes": [
+        "dementia and cognitive decline"
+      ],
+      "source_url": "https://www.pbs.org/"
+    },
+    {
+      "id": "ev-genius-of-marian",
+      "title": "The Genius of Marian (POV)",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2014,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "A POV season entry; POV reruns on PBS member stations.",
+      "runtime_min": 85,
+      "audience": "teens-and-up",
+      "themes": [
+        "Dementia and the long goodbye",
+        "Loss of a parent",
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "A son films his mother as early-onset Alzheimer's takes hold, while she tries to finish a book about her own mother, a painter.",
+      "why_included": "A first-person family record of losing someone by degrees, made with unusual tenderness.",
+      "content_notes": [
+        "dementia and cognitive decline"
+      ],
+      "source_url": "https://www.pbs.org/pov/"
+    },
+    {
+      "id": "ev-call-the-midwife",
+      "title": "Call the Midwife",
+      "kind": "drama",
+      "priority_tier": 2,
+      "year": 2012,
+      "country": "United Kingdom",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Runs on PBS member stations; check your local schedule for the current series and repeats.",
+      "runtime_min": 60,
+      "audience": "teens-and-up",
+      "themes": [
+        "Pregnancy and infant loss",
+        "Loss of a child",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Nurse-midwives in London's East End meet families at the edges of birth and death across two decades of post-war change.",
+      "why_included": "One of the few long-running dramas that lets a loss sit unresolved for a whole episode, particularly around stillbirth and infant death.",
+      "content_notes": [
+        "death of a child",
+        "medical and hospital scenes",
+        "religious ritual depicted"
+      ],
+      "source_url": "https://www.pbs.org/show/call-midwife/"
+    },
+    {
+      "id": "ev-last-tango",
+      "title": "Last Tango in Halifax",
+      "kind": "drama",
+      "priority_tier": 2,
+      "year": 2012,
+      "country": "United Kingdom",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Aired on PBS member stations; repeats vary by market.",
+      "runtime_min": 60,
+      "audience": "adults",
+      "themes": [
+        "Loss of a spouse or partner",
+        "Grief in later life",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Two widowed people in their seventies reconnect sixty years after they first knew each other, and their grown families have to make room for it.",
+      "why_included": "Treats late-life widowhood as the start of something rather than only an ending, without pretending the grief is finished.",
+      "content_notes": [
+        "sudden or accidental death"
+      ],
+      "source_url": "https://www.pbs.org/"
+    },
+    {
+      "id": "ev-stories-from-the-stage",
+      "title": "Stories from the Stage",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2017,
+      "country": "United States",
+      "language": "English",
+      "network": "World Channel",
+      "availability": "World Channel is a free subchannel carried by most public television stations.",
+      "runtime_min": 27,
+      "audience": "teens-and-up",
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Ordinary people tell true stories from their own lives in front of a live audience. Episodes regularly circle loss, caregiving and remembrance.",
+      "why_included": "Short, first-person and true. A good entry point for someone who cannot sit with a feature-length film yet.",
+      "content_notes": [
+        "sudden or accidental death",
+        "suicide loss"
+      ],
+      "source_url": "https://worldchannel.org/show/stories-from-stage/"
+    },
+    {
+      "id": "ev-america-reframed",
+      "title": "America ReFramed",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2012,
+      "country": "United States",
+      "language": "English",
+      "network": "World Channel",
+      "availability": "World Channel, a free over-the-air public television subchannel.",
+      "runtime_min": 60,
+      "audience": "adults",
+      "themes": [
+        "Collective and community grief",
+        "Overdose loss",
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "An independent documentary series on American life. Several seasons include films on overdose loss, caregiving, hospice work and community mourning.",
+      "why_included": "Reliably returns to grief that communities carry together, not only grief inside one household.",
+      "content_notes": [
+        "overdose loss",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://worldchannel.org/show/america-reframed/"
+    },
+    {
+      "id": "ev-independent-lens",
+      "title": "Independent Lens",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 2002,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Weekly on PBS member stations; episode subjects change each week.",
+      "runtime_min": 60,
+      "audience": "adults",
+      "themes": [
+        "Collective and community grief",
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "PBS's independent documentary showcase. Look for episodes on hospice work, caregiving, memorial-making and families after a loss.",
+      "why_included": "An anthology worth watching the listings for. Our weekly feed flags the specific episodes that fit.",
+      "content_notes": [
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/independentlens/"
+    },
+    {
+      "id": "ev-pov",
+      "title": "POV",
+      "kind": "documentary",
+      "priority_tier": 1,
+      "year": 1988,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Seasonal on PBS member stations. Many international films, English subtitled.",
+      "runtime_min": 90,
+      "audience": "adults",
+      "themes": [
+        "Memory, legacy and remembrance",
+        "Loss of a parent",
+        "Collective and community grief"
+      ],
+      "synopsis": "Television's longest-running independent documentary series, including international work presented with English subtitles.",
+      "why_included": "The most consistent source of first-person films about loss available free over the air.",
+      "content_notes": [
+        "on-screen death",
+        "medical and hospital scenes"
+      ],
+      "source_url": "https://www.pbs.org/pov/"
+    },
+    {
+      "id": "ev-finding-your-roots",
+      "title": "Finding Your Roots",
+      "kind": "documentary",
+      "priority_tier": 2,
+      "year": 2012,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Runs in season on PBS member stations with frequent repeats.",
+      "runtime_min": 60,
+      "audience": "family",
+      "themes": [
+        "Memory, legacy and remembrance",
+        "Loss of a parent"
+      ],
+      "synopsis": "Guests learn the histories of ancestors they never met, and often meet their own grief partway through.",
+      "why_included": "Gentle, often hopeful, and good company for anyone whose grief has turned toward legacy and family memory.",
+      "content_notes": [],
+      "source_url": "https://www.pbs.org/weta/finding-your-roots/"
+    },
+    {
+      "id": "ev-sesame-mr-hooper",
+      "title": "Sesame Street: Farewell, Mr. Hooper",
+      "kind": "true-story",
+      "priority_tier": 1,
+      "year": 1983,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "A landmark episode, periodically revisited by PBS and widely used by child-bereavement programs.",
+      "runtime_min": 10,
+      "audience": "family",
+      "themes": [
+        "Children and teens grieving",
+        "Loss of a parent"
+      ],
+      "synopsis": "After the death of actor Will Lee, the program told children plainly that Mr. Hooper was not coming back, and let Big Bird be sad about it.",
+      "why_included": "Still the clearest model we have for telling a child the truth about death without softening it into confusion.",
+      "content_notes": [],
+      "source_url": "https://www.sesameworkshop.org/"
+    },
+    {
+      "id": "ev-mister-rogers-death",
+      "title": "Mister Rogers' Neighborhood: episodes on death and loss",
+      "kind": "true-story",
+      "priority_tier": 1,
+      "year": 1970,
+      "country": "United States",
+      "language": "English",
+      "network": "PBS",
+      "availability": "Classic episodes return to PBS and public television schedules; your local station can confirm.",
+      "runtime_min": 28,
+      "audience": "family",
+      "themes": [
+        "Children and teens grieving",
+        "Pet loss"
+      ],
+      "synopsis": "Fred Rogers addressed the death of a pet goldfish, and later death more broadly, in his ordinary unhurried register.",
+      "why_included": "Written for frightened children and, as many bereaved adults discover, for them too.",
+      "content_notes": [
+        "pet loss"
+      ],
+      "source_url": "https://www.misterrogers.org/"
+    }
+  ]
+}

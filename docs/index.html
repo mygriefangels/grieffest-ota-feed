@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grief On Free TV This Week - feed status</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{color-scheme:light}
+  body{margin:0;background:#FDFBF8;color:#26222B;
+       font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
+  main{max-width:60rem;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:1.6rem;margin:0 0 6px}
+  p.lead{color:#55505C;margin:0 0 28px}
+  .box{background:#fff;border:1px solid #E2DAD2;border-radius:14px;padding:20px 22px;margin-bottom:18px}
+  code{background:#EDE7E0;border-radius:5px;padding:2px 6px;font-size:.9em}
+  a{color:#3D5A6C}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  td{padding:7px 10px;border-bottom:1px solid #EDE7E0}
+  td:first-child{color:#55505C;width:14rem}
+  .ok{color:#2F4A3A;font-weight:700}.bad{color:#8A3324;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>Grief On Free TV This Week &mdash; feed status</h1>
+  <p class="lead">This page is for the people who maintain the guide. The public version lives on the site you embed it in.</p>
+
+  <div class="box">
+    <h2 style="font-size:1.05rem;margin:0 0 12px">Current feed</h2>
+    <table id="status"><tr><td>Loading&hellip;</td><td></td></tr></table>
+    <p style="margin:14px 0 0"><a href="./feed/listings.json">listings.json</a> &middot;
+       <a href="./feed/review-queue.json">review-queue.json</a></p>
+  </div>
+
+  <div class="box">
+    <h2 style="font-size:1.05rem;margin:0 0 12px">Previews</h2>
+    <p style="margin:0"><a href="./preview-live.html">Live feed</a> &middot;
+       <a href="./preview-fallback.html">Evergreen fallback (feed unreachable)</a></p>
+  </div>
+
+  <div class="box">
+    <h2 style="font-size:1.05rem;margin:0 0 12px">Feed URL for the website embed</h2>
+    <p style="margin:0"><code id="feedurl"></code></p>
+  </div>
+</main>
+<script>
+document.getElementById('feedurl').textContent =
+  location.origin + location.pathname.replace(/index\.html$/,'') + 'feed/listings.json';
+
+fetch('./feed/listings.json', {cache:'no-cache'}).then(r=>r.json()).then(f=>{
+  const rows = [
+    ['Week', f.week_label || '-'],
+    ['Generated', f.generated_at || '-'],
+    ['Upstream schedule reachable', f.upstream_ok
+       ? '<span class="ok">yes</span>'
+       : '<span class="bad">no &mdash; evergreen fallback in use</span>'],
+    ['Published this week', f.counts ? f.counts.weekly : '-'],
+    ['Documentaries / true stories', f.counts ? f.counts.documentary_or_true_story : '-'],
+    ['Held for human review', f.counts ? f.counts.review_queue : '-'],
+    ['Evergreen safety net', f.counts ? f.counts.evergreen : '-'],
+    ['Disclaimer present', f.disclaimer ? '<span class="ok">yes</span>' : '<span class="bad">MISSING</span>']
+  ];
+  document.getElementById('status').innerHTML =
+    rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+}).catch(e=>{
+  document.getElementById('status').innerHTML =
+    '<tr><td>Status</td><td class="bad">Could not load listings.json ('+e.message+')</td></tr>';
+});
+</script>
+</body>
+</html>

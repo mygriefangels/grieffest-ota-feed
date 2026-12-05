@@ -1,0 +1,275 @@
+{
+  "schema": "grieffest-curation-rules/v1",
+  "version": "2026.12.04",
+  "philosophy": "Deny by default. A program is published only if it (a) airs on an allowlisted free over-the-air network, (b) triggers at least one INCLUSION signal, (c) triggers ZERO exclusion signals, and (d) reaches the auto-publish confidence threshold. Anything that passes (a)-(c) but not (d) goes to a human review queue and is NOT published.",
+
+  "thresholds": {
+    "auto_publish_confidence": 0.72,
+    "review_queue_floor": 0.40,
+    "max_items_per_week": 24,
+    "max_items_per_title_per_week": 2,
+    "lookahead_days": 8
+  },
+
+  "network_allowlist": {
+    "_comment": "Free over-the-air only. Matched case-insensitively against the network name, with loose matching for local subchannel naming such as 'WXYZ-DT2 (MeTV)'. No cable, no subscription streaming.",
+    "tier_a_documentary_and_public": [
+      "PBS", "PBS Kids", "Create", "Create TV", "World", "World Channel",
+      "APT", "American Public Television", "NETA", "PBS Books",
+      "First Nations Experience", "FNX", "Link TV", "MHz Choice Select", "MHz Worldview"
+    ],
+    "tier_b_general_entertainment_diginets": [
+      "MeTV", "MeTV+", "MeTV Plus", "Catchy Comedy", "Heroes & Icons", "Story Television",
+      "Antenna TV", "Cozi TV", "getTV", "Movies!", "Start TV", "Dabl", "Laff",
+      "Bounce", "Bounce TV", "Grit", "Ion Television", "Ion Plus", "The CW",
+      "ABC", "CBS", "NBC", "Fox", "The Grio", "TheGrio", "Rewind TV", "Circle",
+      "Outlaw", "QVC Over the Air", "Shop LC"
+    ],
+    "tier_c_conditional": {
+      "_comment": "Allowed ONLY when the specific title is on the title_allowlist. These networks carry a high share of excluded genres, so nothing from them is auto-included on keywords alone.",
+      "networks": ["Defy", "Ion Mystery", "Court TV", "Buzzr", "Comet", "Charge!", "Retro TV", "This TV"]
+    }
+  },
+
+  "network_blocklist": {
+    "_comment": "Not free over-the-air in the U.S., or editorially out of scope. Anything matching here is dropped before any other test.",
+    "patterns": [
+      "netflix", "hulu", "max", "hbo", "disney+", "disney plus", "paramount+", "peacock",
+      "apple tv+", "amazon", "prime video", "showtime", "starz", "amc", "a&e", "history",
+      "lifetime", "tlc", "discovery", "oxygen", "investigation discovery", "id",
+      "tnt", "tbs", "usa network", "bravo", "e!", "mtv", "vh1", "hallmark", "up tv",
+      "cnn", "fox news", "msnbc", "newsmax", "oan", "newsnation", "c-span",
+      "tbn", "daystar", "ewtn", "inspiration tv", "hillsong", "god tv", "3abn", "jbs",
+      "cbn", "hope channel", "smile", "lifetime movie network", "crime & investigation"
+    ]
+  },
+
+  "inclusion_signals": {
+    "_comment": "Weighted. Matched against title + synopsis + genre list. A program must reach at least one strong signal or two moderate signals.",
+    "strong": {
+      "weight": 0.45,
+      "terms": [
+        "grief", "grieving", "bereavement", "bereaved", "mourning", "mourns",
+        "widow", "widower", "widowed", "hospice", "palliative care",
+        "end of life", "end-of-life", "terminal illness", "terminally ill",
+        "anticipatory grief", "death of a child", "loss of a child",
+        "stillbirth", "miscarriage", "infant loss", "pregnancy loss",
+        "grief counseling", "bereavement support", "funeral director",
+        "死", "memorial service", "condolence"
+      ]
+    },
+    "moderate": {
+      "weight": 0.26,
+      "terms": [
+        "loss of a parent", "loss of a spouse", "loss of a sibling", "losing a loved one",
+        "after the death", "following the death", "since her death", "since his death",
+        "caregiver", "caregiving", "family caregiver", "dementia", "alzheimer",
+        "als", "cancer journey", "chronic illness", "organ donation", "donor family",
+        "funeral", "funerals", "cemetery", "obituary", "eulogy", "memorial",
+        "healing", "healing journey", "resilience", "coping", "support group",
+        "legacy", "letters to", "remembering", "in memory of", "life review",
+        "survivor", "survivors", "veterans memorial", "gold star family",
+        "elder care", "nursing home", "assisted living", "last days", "final chapter"
+      ]
+    },
+    "supporting": {
+      "weight": 0.12,
+      "terms": [
+        "family drama", "true story", "based on a true story", "biography", "portrait of",
+        "documentary", "oral history", "first person", "intergenerational",
+        "reunion", "homecoming", "estranged", "forgiveness", "reconciliation",
+        "letting go", "second chance", "starting over", "moving forward"
+      ]
+    },
+    "format_bonus": {
+      "_comment": "Priority ranking requirement: true stories and documentaries rank above narrative drama.",
+      "documentary": 0.22,
+      "true_story": 0.18,
+      "biography": 0.16,
+      "news_magazine_segment": 0.10,
+      "drama": 0.06,
+      "anthology": 0.04
+    }
+  },
+
+  "exclusion_signals": {
+    "_comment": "ANY match here sets confidence to 0 and removes the program permanently from the candidate pool. These are hard vetoes, not penalties. Matched against title, synopsis, genres, and show type.",
+    "horror_and_supernatural_terror": [
+      "horror", "slasher", "haunted", "haunting", "poltergeist", "demonic", "demon",
+      "possession", "exorcism", "zombie", "undead", "vampire", "werewolf",
+      "gore", "terror", "nightmare on", "paranormal", "ghost hunt", "ghost hunters",
+      "occult", "cursed", "creepy", "monster movie", "supernatural thriller", "scream",
+      "massacre", "chainsaw", "bloodbath", "evil dead", "conjuring"
+    ],
+    "crime_murder_and_procedural": [
+      "murder", "murdered", "homicide", "killer", "serial killer", "manhunt",
+      "cold case", "unsolved", "crime scene", "forensic", "forensics", "autopsy",
+      "detective", "police procedural", "law enforcement drama", "precinct",
+      "csi", "law & order", "law and order", "ncis", "criminal minds", "dateline",
+      "48 hours", "20/20 crime", "snapped", "forensic files", "the first 48",
+      "true crime", "crime drama", "mystery", "whodunit", "sleuth", "investigation",
+      "kidnapping", "abduction", "hostage", "assault", "stabbing", "shooting spree",
+      "mass shooting", "gang", "cartel", "trafficking", "convicted", "death row",
+      "executed", "prison drama", "courtroom thriller", "vigilante", "revenge thriller",
+      "bounty hunter", "swat", "fbi", "undercover", "interrogation", "wrongful conviction"
+    ],
+    "graphic_violence_and_war_action": [
+      "graphic violence", "brutal", "torture", "mutilation", "carnage",
+      "shootout", "gunfight", "firefight", "combat action", "war epic",
+      "terrorist", "terrorism", "bombing", "explosion thriller", "assassin",
+      "martial arts action", "survival horror"
+    ],
+    "political_and_partisan": [
+      "republican", "democrat", "democratic party", "gop", "liberal", "conservative",
+      "left-wing", "right-wing", "partisan", "campaign trail", "election coverage",
+      "presidential debate", "political commentary", "pundit", "op-ed",
+      "culture war", "immigration debate", "abortion debate", "gun control debate",
+      "town hall debate", "political rally", "impeachment", "filibuster",
+      "congressional hearing", "lobbying", "legislation", "ballot measure",
+      "voter", "candidate", "senator", "congressman", "congresswoman", "parliament"
+    ],
+    "religious_proselytizing_and_sectarian": [
+      "ministry", "ministries", "evangelism", "evangelistic", "evangelize",
+      "crusade", "revival service", "worship service", "praise and worship",
+      "sermon", "preaching", "preacher", "pastor's", "televangelist",
+      "accept jesus", "born again", "salvation message", "gospel message",
+      "bible study", "scripture study", "prophecy update", "end times",
+      "convert", "conversion to", "missionary", "mission trip", "witnessing",
+      "church service", "mass from", "rosary", "devotional", "prayer line",
+      "faith healing", "tithe", "offering appeal", "doctrine", "denominational",
+      "halacha", "dawah", "proselytiz"
+    ],
+    "other_out_of_scope": [
+      "reality competition", "dating show", "game show", "pawn", "auction",
+      "storage locker", "home renovation", "cooking competition", "talent competition",
+      "infomercial", "paid programming", "home shopping", "jewelry",
+      "wrestling", "mixed martial arts", "boxing", "live sports",
+      "stand-up comedy special", "sitcom", "cartoon", "anime", "soap opera",
+      "erotic", "nudity", "explicit sexual"
+    ]
+  },
+
+  "exclusion_exemptions": {
+    "_comment": "Narrow, deliberate carve-outs. A title listed here survives the named exclusion because the program's subject is bereavement itself, not the excluded genre. Each exemption must name the exact title and the exact exclusion category it overrides, and must be approved by a human editor before it is added. This list is intentionally short.",
+    "entries": [
+      {
+        "title_exact": "Gold Star Families: After the Flag",
+        "overrides": ["graphic_violence_and_war_action"],
+        "reason": "Documentary about surviving military families, not combat content.",
+        "approved_by": "editorial",
+        "approved_on": "2026-12-04"
+      },
+      {
+        "title_exact": "The Donor Family",
+        "overrides": ["crime_murder_and_procedural"],
+        "reason": "The word 'investigation' appears only in reference to a medical review board.",
+        "approved_by": "editorial",
+        "approved_on": "2026-12-04"
+      }
+    ]
+  },
+
+  "language_and_origin": {
+    "accepted_languages": ["English"],
+    "accepted_if_subtitled_or_dubbed": true,
+    "subtitle_note": "International productions are welcome when broadcast in English, English-dubbed, or with English subtitles. The pipeline accepts a non-English original language only when the TVmaze record or the editorial entry explicitly marks English subtitles or dubbing.",
+    "origin_policy": "Open to productions from any country."
+  },
+
+  "audience_rating_map": {
+    "_comment": "Drives the audience badge and the children's advisory on each card.",
+    "TV-G": "family",
+    "TV-PG": "teens-and-up",
+    "TV-14": "adults",
+    "TV-MA": "excluded",
+    "G": "family",
+    "PG": "teens-and-up",
+    "PG-13": "adults",
+    "R": "excluded",
+    "NR": "adults"
+  },
+
+  "content_note_triggers": {
+    "_comment": "These do NOT exclude a program. They attach a gentle, collapsible content note to the card so a viewer can choose. Trauma-informed practice: name the territory, do not describe it graphically.",
+    "on-screen death": ["dies on camera", "final moments", "deathbed", "last breath"],
+    "death of a child": ["death of a child", "loss of a child", "infant loss", "stillbirth", "miscarriage", "pediatric"],
+    "suicide loss": ["suicide", "took their own life", "survivor of suicide loss"],
+    "overdose loss": ["overdose", "opioid", "addiction death", "fentanyl"],
+    "medical and hospital scenes": ["hospital", "icu", "intensive care", "hospice", "ventilator", "chemotherapy", "surgery"],
+    "dementia and cognitive decline": ["dementia", "alzheimer", "memory loss", "cognitive decline"],
+    "sudden or accidental death": ["car accident", "accidental death", "sudden death", "drowning"],
+    "military loss": ["killed in action", "fallen soldier", "gold star", "memorial day"],
+    "pet loss": ["pet loss", "euthanasia", "put down", "beloved dog", "beloved cat"],
+    "religious ritual depicted": ["funeral mass", "shiva", "janazah", "wake", "last rites"]
+  },
+
+  "theme_taxonomy": [
+    "Loss of a spouse or partner",
+    "Loss of a parent",
+    "Loss of a child",
+    "Loss of a sibling",
+    "Pregnancy and infant loss",
+    "Anticipatory grief and caregiving",
+    "Hospice and end-of-life care",
+    "Dementia and the long goodbye",
+    "Sudden loss",
+    "Suicide loss",
+    "Overdose loss",
+    "Military and line-of-duty loss",
+    "Pet loss",
+    "Collective and community grief",
+    "Grief in later life",
+    "Children and teens grieving",
+    "Rebuilding and finding meaning",
+    "Memory, legacy and remembrance"
+  ],
+
+  "title_allowlist": {
+    "_comment": "Known-good recurring series and specials. A title here skips the keyword gate and publishes at confidence 0.95 when it appears on an allowlisted network, but it still faces every exclusion test on the specific episode synopsis.",
+    "entries": [
+      "Independent Lens", "POV", "American Masters", "American Experience",
+      "Frontline", "Nature", "NOVA", "Great Performances",
+      "Local, USA", "America ReFramed", "Stories from the Stage",
+      "Doc World", "Reel South", "Pacific Heartbeat", "Afropop: The Ultimate Cultural Exchange",
+      "Our Time", "Roadtrip Nation", "Articulate", "Craft in America",
+      "Call the Midwife", "Finding Your Roots", "The Caregivers' Circle",
+      "Second Opinion with Joan Lunden", "Healthy Minds with Dr. Jeffrey Borenstein",
+      "Aging Matters", "Caring for Mom & Dad", "Being Mortal",
+      "End Game", "Extremis", "Defining Hope", "Fatal Flaw", "Alzheimer's: Every Minute Counts",
+      "Dementia: A Love Story", "Life (and Death) on the Farm"
+    ]
+  },
+
+  "title_blocklist": {
+    "_comment": "Hard-blocked by exact or partial title match regardless of network, synopsis or score. Pure veto list for franchises that keyword matching may otherwise let slip through.",
+    "entries": [
+      "CSI", "CSI: Miami", "CSI: NY", "CSI: Cyber", "CSI: Vegas",
+      "Law & Order", "Law & Order: SVU", "Law & Order: Special Victims Unit",
+      "Law & Order: Criminal Intent", "Law & Order: Organized Crime",
+      "NCIS", "NCIS: Los Angeles", "NCIS: New Orleans", "NCIS: Hawai'i",
+      "Criminal Minds", "Cold Case", "Without a Trace", "Bones", "Rizzoli & Isles",
+      "Forensic Files", "The First 48", "Snapped", "Dateline", "48 Hours",
+      "American Greed", "Unsolved Mysteries", "City Confidential", "Cops",
+      "Ghost Adventures", "Ghost Hunters", "The Dead Files", "Paranormal Witness",
+      "Fear Factor", "The Twilight Zone", "Night Gallery", "Tales from the Darkside",
+      "Alfred Hitchcock Presents", "Thriller", "One Step Beyond",
+      "Perry Mason", "Matlock", "Columbo", "Murder, She Wrote", "Diagnosis Murder",
+      "Quincy, M.E.", "Hawaii Five-O", "Adam-12", "Dragnet", "Emergency!",
+      "In the Heat of the Night", "Walker, Texas Ranger", "The Rockford Files",
+      "Kojak", "Cannon", "Barnaby Jones", "The Streets of San Francisco",
+      "Pawn Stars", "American Pickers", "Storage Wars", "Forged in Fire",
+      "Swamp People", "Counting Cars", "Intervention", "Hoarders",
+      "The 700 Club", "Hour of Power", "In Touch", "Life Today", "Joel Osteen",
+      "Jewelry Television", "Shop LC", "Paid Programming"
+    ]
+  },
+
+  "attribution_required": [
+    {
+      "source": "TVmaze",
+      "url": "https://www.tvmaze.com/",
+      "license": "CC BY-SA 4.0",
+      "requirement": "Credit TVmaze as the source and link back. The generated feed and the widget footer both carry this credit. Do not remove it."
+    }
+  ]
+}
