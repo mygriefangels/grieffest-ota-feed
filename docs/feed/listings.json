@@ -1,13 +1,13 @@
 {
   "schema": "grieffest-ota-feed/v1",
-  "generated_at": "2026-12-05T14:33:35+00:00",
+  "generated_at": "2026-12-06T18:00:46+00:00",
   "week_of": "2026-11-30",
   "week_label": "Week of November 30 - December 6, 2026",
   "upstream_ok": true,
   "counts": {
     "weekly": 0,
     "documentary_or_true_story": 0,
-    "review_queue": 2,
+    "review_queue": 3,
     "evergreen": 20
   },
   "timezone_note": "Times are those published by the source and are shown in your local station's time. Digital subchannel numbers differ in every market, so always confirm against your own on-screen guide.",

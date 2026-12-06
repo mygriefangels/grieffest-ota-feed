@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:33:35+00:00",
+  "generated_at": "2026-12-06T18:00:46+00:00",
   "items": [
     {
       "id": "wk-bb98d5c7de",
@@ -62,6 +62,38 @@
       "source_url": "https://www.tvmaze.com/shows/72930/gma3",
       "source_credit": "TVmaze (CC BY-SA 4.0)",
       "confidence": 0.62
+    },
+    {
+      "id": "wk-105f83e957",
+      "title": "Heisman Trophy Presentation",
+      "episode_title": "92nd Annual Heisman Trophy Presentation",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "ABC",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2026-12-12",
+          "time": "19:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 1977,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Memory, legacy and remembrance",
+        "Collective and community grief"
+      ],
+      "synopsis": "The Heisman Trophy Presentation is an annual event that awards the greatest trophy in NCAA College Football history to the athlete designated as the most outstanding college football player in all of North America for the current season. Known initially as the DAC Trophy, it was first presented on 9 December 1935. Following the death of John Heisman in 1936, the DAC Trophy was renamed the Heisman Memorial Trophy...",
+      "why_included": "Selected because this episode deals with following the death and memorial.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/602/1507233.jpg",
+      "source_url": "https://www.tvmaze.com/shows/8983/heisman-trophy-presentation",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.58
     }
   ]
 }
