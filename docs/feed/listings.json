@@ -1,12 +1,12 @@
 {
   "schema": "grieffest-ota-feed/v1",
-  "generated_at": "2026-12-16T19:31:14+00:00",
+  "generated_at": "2026-12-20T15:20:24+00:00",
   "week_of": "2026-12-14",
   "week_label": "Week of December 14 - December 20, 2026",
   "upstream_ok": true,
   "counts": {
-    "weekly": 4,
-    "documentary_or_true_story": 4,
+    "weekly": 1,
+    "documentary_or_true_story": 1,
     "review_queue": 0,
     "evergreen": 20
   },
@@ -21,68 +21,6 @@
     }
   ],
   "items": [
-    {
-      "id": "wk-3d15456535",
-      "title": "Craft in America",
-      "episode_title": "North",
-      "kind": "documentary",
-      "priority_tier": 1,
-      "network": "PBS",
-      "network_note": "Free over-the-air. Channel number varies by market.",
-      "airs": [
-        {
-          "date": "2026-12-18",
-          "time": "21:00",
-          "tz": "local station time"
-        }
-      ],
-      "runtime_min": 60,
-      "year": 2007,
-      "country": "United States",
-      "language": "English",
-      "audience": "adults",
-      "themes": [
-        "Rebuilding and finding meaning"
-      ],
-      "synopsis": "We have a deep sense of longing for the handmade. Perhaps because each of us, in our own way, has had a craft experience. Sometimes it's an object passed down to us, or one that crosses our path, and connects us to others in traditions, heritage, and rituals. Craft is all around us. You'll find it wherever you look – hiding in plain sight. Craft in America offers you a place to explore these connections and to...",
-      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
-      "content_notes": [],
-      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/514/1287261.jpg",
-      "source_url": "https://www.tvmaze.com/shows/8752/craft-in-america",
-      "source_credit": "TVmaze (CC BY-SA 4.0)",
-      "confidence": 0.95
-    },
-    {
-      "id": "wk-7449b2dac8",
-      "title": "Craft in America",
-      "episode_title": "South",
-      "kind": "documentary",
-      "priority_tier": 1,
-      "network": "PBS",
-      "network_note": "Free over-the-air. Channel number varies by market.",
-      "airs": [
-        {
-          "date": "2026-12-18",
-          "time": "22:00",
-          "tz": "local station time"
-        }
-      ],
-      "runtime_min": 60,
-      "year": 2007,
-      "country": "United States",
-      "language": "English",
-      "audience": "adults",
-      "themes": [
-        "Rebuilding and finding meaning"
-      ],
-      "synopsis": "We have a deep sense of longing for the handmade. Perhaps because each of us, in our own way, has had a craft experience. Sometimes it's an object passed down to us, or one that crosses our path, and connects us to others in traditions, heritage, and rituals. Craft is all around us. You'll find it wherever you look – hiding in plain sight. Craft in America offers you a place to explore these connections and to...",
-      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
-      "content_notes": [],
-      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/514/1287261.jpg",
-      "source_url": "https://www.tvmaze.com/shows/8752/craft-in-america",
-      "source_credit": "TVmaze (CC BY-SA 4.0)",
-      "confidence": 0.95
-    },
     {
       "id": "wk-249ed95963",
       "title": "Frontline",
@@ -111,37 +49,6 @@
       "content_notes": [],
       "image": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603947.jpg",
       "source_url": "https://www.tvmaze.com/shows/1837/frontline",
-      "source_credit": "TVmaze (CC BY-SA 4.0)",
-      "confidence": 0.95
-    },
-    {
-      "id": "wk-9ed89325c2",
-      "title": "NOVA",
-      "episode_title": "Universe in Motion",
-      "kind": "documentary",
-      "priority_tier": 1,
-      "network": "PBS",
-      "network_note": "Free over-the-air. Channel number varies by market.",
-      "airs": [
-        {
-          "date": "2026-12-16",
-          "time": "21:00",
-          "tz": "local station time"
-        }
-      ],
-      "runtime_min": 57,
-      "year": 1974,
-      "country": "United States",
-      "language": "English",
-      "audience": "adults",
-      "themes": [
-        "Rebuilding and finding meaning"
-      ],
-      "synopsis": "High on a mountaintop in northern Chile, a remarkable new eye on the sky is poised to transform our understanding of the universe. The groundbreaking Vera Rubin Observatory, featuring massive mirrors and the largest digital camera on Earth, will collect more data in its first year than all previous optical telescopes combined.",
-      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
-      "content_notes": [],
-      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/513/1284742.jpg",
-      "source_url": "https://www.tvmaze.com/shows/3321/nova",
       "source_credit": "TVmaze (CC BY-SA 4.0)",
       "confidence": 0.95
     }
