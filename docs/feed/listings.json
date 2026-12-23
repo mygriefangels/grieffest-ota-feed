@@ -1,8 +1,8 @@
 {
   "schema": "grieffest-ota-feed/v1",
-  "generated_at": "2026-12-20T15:20:24+00:00",
-  "week_of": "2026-12-14",
-  "week_label": "Week of December 14 - December 20, 2026",
+  "generated_at": "2026-12-23T16:44:31+00:00",
+  "week_of": "2026-12-21",
+  "week_label": "Week of December 21 - December 27, 2026",
   "upstream_ok": true,
   "counts": {
     "weekly": 1,
@@ -22,33 +22,33 @@
   ],
   "items": [
     {
-      "id": "wk-249ed95963",
-      "title": "Frontline",
-      "episode_title": "The Deportation Project",
+      "id": "wk-e51ed986fe",
+      "title": "American Masters",
+      "episode_title": "Wilder",
       "kind": "documentary",
       "priority_tier": 1,
       "network": "PBS",
       "network_note": "Free over-the-air. Channel number varies by market.",
       "airs": [
         {
-          "date": "2026-12-22",
-          "time": "22:00",
+          "date": "2026-12-29",
+          "time": "21:00",
           "tz": "local station time"
         }
       ],
-      "runtime_min": 60,
-      "year": 1983,
+      "runtime_min": 90,
+      "year": 1986,
       "country": "United States",
       "language": "English",
       "audience": "adults",
       "themes": [
         "Rebuilding and finding meaning"
       ],
-      "synopsis": "Since it began in 1983, Frontline has been airing public-affairs documentaries that explore a wide scope of the complex human experience. Frontline's goal is to extend the impact of the documentary beyond its initial broadcast by serving as a catalyst for change. .",
+      "synopsis": "Now in its 30th year, American Masters has produced an exceptional library of more than 160 television programs, bringing unique originality and perspective to exploring the lives and illuminating the creative journeys of our most enduring writers, musicians, visual and performing artists, dramatists and filmmakers – those who have \"left an indelible impression on our cultural landscape\". Balancing a broad cast...",
       "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
       "content_notes": [],
-      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603947.jpg",
-      "source_url": "https://www.tvmaze.com/shows/1837/frontline",
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1537387.jpg",
+      "source_url": "https://www.tvmaze.com/shows/3524/american-masters",
       "source_credit": "TVmaze (CC BY-SA 4.0)",
       "confidence": 0.95
     }
