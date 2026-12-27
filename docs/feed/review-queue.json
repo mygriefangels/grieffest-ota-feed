@@ -1,4 +1,36 @@
 {
-  "generated_at": "2026-12-23T16:44:31+00:00",
-  "items": []
+  "generated_at": "2026-12-27T16:23:25+00:00",
+  "items": [
+    {
+      "id": "wk-b4987307e9",
+      "title": "Liberty Bowl",
+      "episode_title": "2026 Liberty Bowl: LSU Tigers vs. Iowa State Cyclones",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "ABC",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2027-01-02",
+          "time": "19:30",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 210,
+      "year": 1959,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Memory, legacy and remembrance"
+      ],
+      "synopsis": "Live from Simmons Bank Liberty Stadium – Memphis, TN.",
+      "why_included": "Selected because this episode deals with als and memorial.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/437/1093343.jpg",
+      "source_url": "https://www.tvmaze.com/shows/11100/liberty-bowl",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.58
+    }
+  ]
 }

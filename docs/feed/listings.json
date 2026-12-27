@@ -1,13 +1,13 @@
 {
   "schema": "grieffest-ota-feed/v1",
-  "generated_at": "2026-12-23T16:44:31+00:00",
+  "generated_at": "2026-12-27T16:23:25+00:00",
   "week_of": "2026-12-21",
   "week_label": "Week of December 21 - December 27, 2026",
   "upstream_ok": true,
   "counts": {
-    "weekly": 1,
+    "weekly": 2,
     "documentary_or_true_story": 1,
-    "review_queue": 0,
+    "review_queue": 1,
     "evergreen": 20
   },
   "timezone_note": "Times are those published by the source and are shown in your local station's time. Digital subchannel numbers differ in every market, so always confirm against your own on-screen guide.",
@@ -42,13 +42,44 @@
       "language": "English",
       "audience": "adults",
       "themes": [
-        "Rebuilding and finding meaning"
+        "Memory, legacy and remembrance"
       ],
-      "synopsis": "Now in its 30th year, American Masters has produced an exceptional library of more than 160 television programs, bringing unique originality and perspective to exploring the lives and illuminating the creative journeys of our most enduring writers, musicians, visual and performing artists, dramatists and filmmakers – those who have \"left an indelible impression on our cultural landscape\". Balancing a broad cast...",
+      "synopsis": "Follow the journey of actor Gene Wilder, known for his performances in Willy Wonka & the Chocolate Factory and Young Frankenstein, from his collaborative relationship with Mel Brooks to his rise as a Hollywood leading man and comedic visionary. Featuring never-before-seen interviews with Wilder, archival clips, and an intimate look into Wilder's legacy from his nephew, Jordan Walker-Pearlman.",
       "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
       "content_notes": [],
       "image": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1537387.jpg",
       "source_url": "https://www.tvmaze.com/shows/3524/american-masters",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 0.95
+    },
+    {
+      "id": "wk-3711a61baa",
+      "title": "Great Performances",
+      "episode_title": "From Vienna: The New Year's Celebration 2027",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "PBS",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2027-01-01",
+          "time": "21:00",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 60,
+      "year": 1972,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Rebuilding and finding meaning"
+      ],
+      "synopsis": "Great Performances is a television series devoted to the performing arts, has been telecast on PBS since 1972. The show is produced by WNET in New York City. It is one of the longest running performing arts anthologies on television, second only to Hallmark Hall of Fame. Great Performances presents concerts, ballet, opera, an occasional documentary, and plays. The series has also won many television awards,...",
+      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/514/1285838.jpg",
+      "source_url": "https://www.tvmaze.com/shows/6629/great-performances",
       "source_credit": "TVmaze (CC BY-SA 4.0)",
       "confidence": 0.95
     }
