@@ -1,12 +1,12 @@
 {
   "schema": "grieffest-ota-feed/v1",
-  "generated_at": "2026-12-27T16:23:25+00:00",
-  "week_of": "2026-12-21",
-  "week_label": "Week of December 21 - December 27, 2026",
+  "generated_at": "2026-12-30T17:09:24+00:00",
+  "week_of": "2026-12-28",
+  "week_label": "Week of December 28 - January 3, 2027",
   "upstream_ok": true,
   "counts": {
-    "weekly": 2,
-    "documentary_or_true_story": 1,
+    "weekly": 3,
+    "documentary_or_true_story": 0,
     "review_queue": 1,
     "evergreen": 20
   },
@@ -22,35 +22,68 @@
   ],
   "items": [
     {
-      "id": "wk-e51ed986fe",
-      "title": "American Masters",
-      "episode_title": "Wilder",
-      "kind": "documentary",
-      "priority_tier": 1,
-      "network": "PBS",
+      "id": "wk-9f30d9d577",
+      "title": "Shifting Gears",
+      "episode_title": "Expectations",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "ABC",
       "network_note": "Free over-the-air. Channel number varies by market.",
       "airs": [
         {
-          "date": "2026-12-29",
-          "time": "21:00",
+          "date": "2027-01-06",
+          "time": "20:00",
           "tz": "local station time"
         }
       ],
-      "runtime_min": 90,
-      "year": 1986,
+      "runtime_min": 30,
+      "year": 2025,
       "country": "United States",
       "language": "English",
       "audience": "adults",
       "themes": [
-        "Memory, legacy and remembrance"
+        "Loss of a spouse or partner",
+        "Children and teens grieving"
       ],
-      "synopsis": "Follow the journey of actor Gene Wilder, known for his performances in Willy Wonka & the Chocolate Factory and Young Frankenstein, from his collaborative relationship with Mel Brooks to his rise as a Hollywood leading man and comedic visionary. Featuring never-before-seen interviews with Wilder, archival clips, and an intimate look into Wilder's legacy from his nephew, Jordan Walker-Pearlman.",
-      "why_included": "From a documentary strand we follow because it returns often to loss, caregiving and remembrance.",
+      "synopsis": "Riley must decide whether to pursue a relationship with Gabe or Andy; Matt learns how to keep the romance alive with Eve as they navigate a long-distance relationship.",
+      "why_included": "Selected because this episode deals with widow.",
       "content_notes": [],
-      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1537387.jpg",
-      "source_url": "https://www.tvmaze.com/shows/3524/american-masters",
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/659/1649446.jpg",
+      "source_url": "https://www.tvmaze.com/shows/75183/shifting-gears",
       "source_credit": "TVmaze (CC BY-SA 4.0)",
-      "confidence": 0.95
+      "confidence": 1.0
+    },
+    {
+      "id": "wk-3623fbb536",
+      "title": "Shifting Gears",
+      "episode_title": "Accidents",
+      "kind": "drama",
+      "priority_tier": 2,
+      "network": "ABC",
+      "network_note": "Free over-the-air. Channel number varies by market.",
+      "airs": [
+        {
+          "date": "2027-01-06",
+          "time": "20:30",
+          "tz": "local station time"
+        }
+      ],
+      "runtime_min": 30,
+      "year": 2025,
+      "country": "United States",
+      "language": "English",
+      "audience": "adults",
+      "themes": [
+        "Loss of a spouse or partner",
+        "Children and teens grieving"
+      ],
+      "synopsis": "Riley's new relationship hits a speed bump when Matt struggles to give his blessing; Georgia makes a school documentary about Matt.",
+      "why_included": "Selected because this episode deals with widow.",
+      "content_notes": [],
+      "image": "https://static.tvmaze.com/uploads/images/medium_portrait/659/1649446.jpg",
+      "source_url": "https://www.tvmaze.com/shows/75183/shifting-gears",
+      "source_credit": "TVmaze (CC BY-SA 4.0)",
+      "confidence": 1.0
     },
     {
       "id": "wk-3711a61baa",
